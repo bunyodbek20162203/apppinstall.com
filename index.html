@@ -719,8 +719,6 @@
             <span class="tg-stat-label" id="lbl-channel-subs">📢 Kanalga obuna bo‘lganlar</span>
             <div class="tg-stat-value" id="channel-subs-count">0</div>
             <div class="tg-stat-controls">
-              <button type="button" class="btn-ghost" id="ch-dec-btn">-</button>
-              <button type="button" class="btn-ghost" id="ch-inc-btn">+</button>
               <input type="number" min="0" class="tg-stat-input" id="channel-subs-input" placeholder="0" />
             </div>
           </div>
@@ -729,8 +727,6 @@
             <span class="tg-stat-label" id="lbl-group-members">💬 Guruhga qo‘shilganlar</span>
             <div class="tg-stat-value" id="group-members-count">0</div>
             <div class="tg-stat-controls">
-              <button type="button" class="btn-ghost" id="gr-dec-btn">-</button>
-              <button type="button" class="btn-ghost" id="gr-inc-btn">+</button>
               <input type="number" min="0" class="tg-stat-input" id="group-members-input" placeholder="0" />
             </div>
           </div>
@@ -1009,16 +1005,16 @@
         phDevPhoto: "Файл или ссылка фото разработчика (например: dev.jpg)",
         saveBtn: "Сохранить",
         dropTitle: "Перетащите APK или EXE файл сюда или нажмите для выбора",
-        dropSub: "Примечание: загрузите сам .apk или .exe файл в репозиторий GitHub",
+        dropSub: "Примечание: также загрузите сам .apk или .exe файл в репозиторий GitHub",
         phName: "Название приложения или программы",
         phDesc: "Краткое описание",
         phVer: "Версия (например: v1.0)",
         phFile: "Имя файла (например: app.apk или setup.exe) или ссылка",
         addBtn: "Добавить и сохранить в облако",
         usersHeading: "Пользователи и управление админами",
-        emptyUsers: "Пользователи пока не записаны.",
+        emptyUsers: "Пользователей пока нет.",
         makeAdminBtn: "Сделать админом",
-        revokeAdminBtn: "Снять админа",
+        revokeAdminBtn: "Снять админку",
         superAdminTag: "ГЛАВНЫЙ АДМИН",
         adminMsgsHeading: "Сообщения от пользователей",
         emptyMsgs: "Сообщений пока нет.",
@@ -1028,12 +1024,12 @@
         adminLabel: "Ответ админа:",
         myMsgsHeading: "Мои сообщения и ответы админа",
         emptyMyMsgs: "Вы ещё не отправляли сообщений.",
-        feedbackTitle: "Написать админу запрос или отзыв",
-        phFeedback: "Напишите, какой APK или EXE вам нужен, предложения или другое сообщение...",
+        feedbackTitle: "Отправить сообщение / запрос админу",
+        phFeedback: "Напишите, какой APK или EXE вам нужен, предложения или отзывы...",
         sendFeedbackBtn: "Отправить админу",
         feedbackSent: "Ваше сообщение отправлено админу!",
         feedbackEmpty: "Пожалуйста, сначала напишите сообщение.",
-        siteTitle: "Приложения и программы (APK / EXE)",
+        siteTitle: "Приложения (APK / EXE)",
         siteSub: "Выберите APK или EXE файл для скачивания.",
         dlBtn: "⬇ Скачать",
         delBtn: "Удалить",
@@ -1041,87 +1037,595 @@
       }
     };
 
-    function applySocialLinks() {
-      const chEl = document.getElementById("channel-link");
-      const grEl = document.getElementById("group-link");
-      if (chEl) chEl.href = CHANNEL_URL;
-      if (grEl) grEl.href = GROUP_URL;
+    const loginScreen = document.getElementById("login-screen");
+    const mainScreen = document.getElementById("main-screen");
+    const loginEmailInput = document.getElementById("login-email");
+    const loginPasswordInput = document.getElementById("login-password");
+    const registerPasswordConfirmInput = document.getElementById("register-password-confirm");
+    const passAuthBtn = document.getElementById("pass-auth-btn");
+    const tabLoginBtn = document.getElementById("tab-login");
+    const tabRegisterBtn = document.getElementById("tab-register");
+    const emailLinkBtn = document.getElementById("email-link-btn");
+    const loginInfo = document.getElementById("login-info");
+    const loginError = document.getElementById("login-error");
+    const currentEmailEl = document.getElementById("current-email");
+    const adminBadge = document.getElementById("admin-badge");
+    const adminPanel = document.getElementById("admin-panel");
+    const logoutBtn = document.getElementById("logout-btn");
+    const apkListEl = document.getElementById("apk-list");
+    const addApkBtn = document.getElementById("add-apk-btn");
+    const adminInfo = document.getElementById("admin-info");
+    const adminError = document.getElementById("admin-error");
+    const dropZone = document.getElementById("drop-zone");
+    const apkFileInput = document.getElementById("apk-file-input");
+    const selectedFilePill = document.getElementById("selected-file-pill");
+    const devAvatarEl = document.getElementById("dev-avatar");
+    const devPhotoInput = document.getElementById("dev-photo-input");
+    const saveDevPhotoBtn = document.getElementById("save-dev-photo-btn");
+    const usersListEl = document.getElementById("users-list");
+    const feedbackInput = document.getElementById("feedback-input");
+    const sendFeedbackBtn = document.getElementById("send-feedback-btn");
+    const feedbackInfo = document.getElementById("feedback-info");
+    const feedbackError = document.getElementById("feedback-error");
+    const adminMessagesListEl = document.getElementById("admin-messages-list");
+    const userMessagesListEl = document.getElementById("user-messages-list");
+    const channelLinkEl = document.getElementById("channel-link");
+    const groupLinkEl = document.getElementById("group-link");
+    const channelSubsCountEl = document.getElementById("channel-subs-count");
+    const groupMembersCountEl = document.getElementById("group-members-count");
+    const channelSubsInput = document.getElementById("channel-subs-input");
+    const groupMembersInput = document.getElementById("group-members-input");
+    const saveTgStatsBtn = document.getElementById("save-tg-stats-btn");
+    const phoneBox = document.getElementById("phone-box");
+    const phoneInput = document.getElementById("phone-input");
+    const sendSmsBtn = document.getElementById("send-sms-btn");
+    const smsCodeInput = document.getElementById("sms-code-input");
+    const verifySmsBtn = document.getElementById("verify-sms-btn");
+
+    channelLinkEl.href = CHANNEL_URL;
+    groupLinkEl.href = GROUP_URL;
+
+    let currentLang = localStorage.getItem("site_lang") || "uz";
+    let currentTheme = localStorage.getItem("site_theme") || "dark";
+
+    function normalizeEmail(email) {
+      return (email || "").trim().toLowerCase();
     }
 
-    function renderTgStats() {
-      const chCountEl = document.getElementById("channel-subs-count");
-      const grCountEl = document.getElementById("group-members-count");
-      const chInpEl = document.getElementById("channel-subs-input");
-      const grInpEl = document.getElementById("group-members-input");
-
-      if (chCountEl) chCountEl.textContent = Number(channelSubscribersCount || 0).toLocaleString();
-      if (grCountEl) grCountEl.textContent = Number(groupMembersCount || 0).toLocaleString();
-      if (chInpEl && document.activeElement !== chInpEl) chInpEl.value = String(channelSubscribersCount || 0);
-      if (grInpEl && document.activeElement !== grInpEl) grInpEl.value = String(groupMembersCount || 0);
+    function isSuperAdmin(email) {
+      return normalizeEmail(email) === normalizeEmail(SUPER_ADMIN_EMAIL);
     }
 
-    async function persistTgStats(nextChannel, nextGroup) {
-      if (!isAdminUser()) return;
-      const cleanChannel = Math.max(0, Math.floor(Number(nextChannel) || 0));
-      const cleanGroup = Math.max(0, Math.floor(Number(nextGroup) || 0));
-      const t = i18n[getLang()] || i18n.uz;
-      const infoEl = document.getElementById("admin-info");
-      const errEl = document.getElementById("admin-error");
-      infoEl.classList.add("hidden");
-      errEl.classList.add("hidden");
+    function isAdminEmail(email) {
+      const normalized = normalizeEmail(email);
+      if (!normalized) return false;
+      if (isSuperAdmin(normalized)) return true;
+      return usersCache.some((u) => normalizeEmail(u.email) === normalized && u.isAdmin === true);
+    }
 
+    function renderTgStatsUI() {
+      channelSubsCountEl.textContent = String(channelSubscribersCount);
+      groupMembersCountEl.textContent = String(groupMembersCount);
+      if (document.activeElement !== channelSubsInput) {
+        channelSubsInput.value = String(channelSubscribersCount);
+      }
+      if (document.activeElement !== groupMembersInput) {
+        groupMembersInput.value = String(groupMembersCount);
+      }
+    }
+
+    function applyTheme(theme) {
+      currentTheme = theme;
+      localStorage.setItem("site_theme", theme);
+      document.body.classList.remove("theme-light", "theme-cyber");
+      if (theme === "light") document.body.classList.add("theme-light");
+      if (theme === "cyber") document.body.classList.add("theme-cyber");
+      document.querySelectorAll("[data-theme]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.theme === theme);
+      });
+    }
+
+    function applyLang(lang) {
+      currentLang = i18n[lang] ? lang : "uz";
+      localStorage.setItem("site_lang", currentLang);
+      document.documentElement.lang = currentLang;
+      document.querySelectorAll("[data-lang]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === currentLang);
+      });
+
+      const t = i18n[currentLang];
+      document.getElementById("lbl-theme").textContent = t.lblTheme;
+      document.getElementById("lbl-lang").textContent = t.lblLang;
+      document.getElementById("t-dark").textContent = t.tDark;
+      document.getElementById("t-light").textContent = t.tLight;
+      document.getElementById("t-cyber").textContent = t.tCyber;
+      document.getElementById("dev-role").textContent = t.devRole;
+      channelLinkEl.textContent = t.channelBtn;
+      groupLinkEl.textContent = t.groupBtn;
+      document.getElementById("tg-stats-heading").textContent = t.tgStatsHeading;
+      document.getElementById("lbl-channel-subs").textContent = t.lblChannelSubs;
+      document.getElementById("lbl-group-members").textContent = t.lblGroupMembers;
+      saveTgStatsBtn.textContent = t.saveTgStatsBtn;
+      document.getElementById("auth-main-title").textContent = t.authTitle;
+      document.getElementById("auth-main-sub").textContent = t.authSub;
+      tabLoginBtn.textContent = t.tabLogin;
+      tabRegisterBtn.textContent = t.tabRegister;
+      loginPasswordInput.placeholder = t.phPass;
+      registerPasswordConfirmInput.placeholder = t.phPassConfirm;
+      passAuthBtn.textContent = authMode === "login" ? t.tabLogin : t.tabRegister;
+      emailLinkBtn.textContent = t.emailLinkBtn;
+      document.getElementById("or-text").textContent = t.orText;
+      logoutBtn.textContent = t.logout;
+      document.getElementById("admin-title").textContent = t.adminTitle;
+      devPhotoInput.placeholder = t.phDevPhoto;
+      saveDevPhotoBtn.textContent = t.saveBtn;
+      document.getElementById("drop-title").textContent = t.dropTitle;
+      document.getElementById("drop-sub").textContent = t.dropSub;
+      document.getElementById("new-name").placeholder = t.phName;
+      document.getElementById("new-desc").placeholder = t.phDesc;
+      document.getElementById("new-ver").placeholder = t.phVer;
+      document.getElementById("new-file").placeholder = t.phFile;
+      addApkBtn.textContent = t.addBtn;
+      document.getElementById("users-heading").textContent = t.usersHeading;
+      document.getElementById("admin-msgs-heading").textContent = t.adminMsgsHeading;
+      document.getElementById("feedback-title").textContent = t.feedbackTitle;
+      feedbackInput.placeholder = t.phFeedback;
+      sendFeedbackBtn.textContent = t.sendFeedbackBtn;
+      document.getElementById("my-msgs-heading").textContent = t.myMsgsHeading;
+      document.getElementById("site-title").textContent = t.siteTitle;
+      document.getElementById("site-sub").textContent = t.siteSub;
+
+      renderApps();
+      renderUsers();
+      renderMessages();
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      const t = i18n[currentLang];
+      tabLoginBtn.classList.toggle("active", mode === "login");
+      tabRegisterBtn.classList.toggle("active", mode === "register");
+      registerPasswordConfirmInput.classList.toggle("hidden", mode !== "register");
+      passAuthBtn.textContent = mode === "login" ? t.tabLogin : t.tabRegister;
+      loginInfo.classList.add("hidden");
+      loginError.classList.add("hidden");
+    }
+
+    tabLoginBtn.addEventListener("click", () => setAuthMode("login"));
+    tabRegisterBtn.addEventListener("click", () => setAuthMode("register"));
+
+    document.querySelectorAll("[data-theme]").forEach((btn) => {
+      btn.addEventListener("click", () => applyTheme(btn.dataset.theme));
+    });
+
+    document.querySelectorAll("[data-lang]").forEach((btn) => {
+      btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+    });
+
+    function showLoginError(msg) {
+      loginInfo.classList.add("hidden");
+      loginError.textContent = msg;
+      loginError.classList.remove("hidden");
+    }
+
+    function showLoginInfo(msg) {
+      loginError.classList.add("hidden");
+      loginInfo.textContent = msg;
+      loginInfo.classList.remove("hidden");
+    }
+
+    function showAdminError(msg) {
+      adminInfo.classList.add("hidden");
+      adminError.textContent = msg;
+      adminError.classList.remove("hidden");
+    }
+
+    function showAdminInfo(msg) {
+      adminError.classList.add("hidden");
+      adminInfo.textContent = msg;
+      adminInfo.classList.remove("hidden");
+    }
+
+    function showFeedbackError(msg) {
+      feedbackInfo.classList.add("hidden");
+      feedbackError.textContent = msg;
+      feedbackError.classList.remove("hidden");
+    }
+
+    function showFeedbackInfo(msg) {
+      feedbackError.classList.add("hidden");
+      feedbackInfo.textContent = msg;
+      feedbackInfo.classList.remove("hidden");
+    }
+
+    async function recordUserInFirestore(email, uid) {
+      const normalized = normalizeEmail(email);
+      if (!normalized) return;
+      const safeId = encodeURIComponent(normalized);
+      const userRef = doc(db, "users", safeId);
+      await setDoc(
+        userRef,
+        {
+          email: normalized,
+          uid: uid || "",
+          lastLoginAt: serverTimestamp()
+        },
+        { merge: true }
+      );
+    }
+
+    passAuthBtn.addEventListener("click", async () => {
+      const t = i18n[currentLang];
+      const email = normalizeEmail(loginEmailInput.value);
+      const password = loginPasswordInput.value;
+      const confirmPass = registerPasswordConfirmInput.value;
+
+      if (!email || !email.includes("@")) {
+        showLoginError(t.loginErr);
+        return;
+      }
+      if (!password || password.length < 6) {
+        showLoginError(t.passShortErr);
+        return;
+      }
+
+      try {
+        if (authMode === "register") {
+          if (password !== confirmPass) {
+            showLoginError(t.passMismatchErr);
+            return;
+          }
+          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          await recordUserInFirestore(cred.user.email, cred.user.uid);
+          showLoginInfo(t.regSuccess);
+        } else {
+          const cred = await signInWithEmailAndPassword(auth, email, password);
+          await recordUserInFirestore(cred.user.email, cred.user.uid);
+        }
+      } catch (err) {
+        showLoginError(err.message);
+      }
+    });
+
+    emailLinkBtn.addEventListener("click", async () => {
+      const t = i18n[currentLang];
+      const email = normalizeEmail(loginEmailInput.value);
+      if (!email || !email.includes("@")) {
+        showLoginError(t.loginErr);
+        return;
+      }
+      const actionCodeSettings = {
+        url: window.location.href.split("#")[0],
+        handleCodeInApp: true
+      };
+      try {
+        await sendSignInLinkToEmail(auth, email, actionCodeSettings);
+        window.localStorage.setItem("emailForSignIn", email);
+        showLoginInfo(t.linkSent(email));
+      } catch (err) {
+        showLoginError(err.message);
+      }
+    });
+
+    document.querySelectorAll("[data-provider]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const providerName = btn.dataset.provider;
+        loginError.classList.add("hidden");
+        loginInfo.classList.add("hidden");
+        try {
+          if (providerName === "google") {
+            const provider = new GoogleAuthProvider();
+            const cred = await signInWithPopup(auth, provider);
+            await recordUserInFirestore(cred.user.email || `google_${cred.user.uid}@user.local`, cred.user.uid);
+          } else if (providerName === "apple") {
+            const provider = new OAuthProvider("apple.com");
+            const cred = await signInWithPopup(auth, provider);
+            await recordUserInFirestore(cred.user.email || `apple_${cred.user.uid}@user.local`, cred.user.uid);
+          } else if (providerName === "gamecenter") {
+            const provider = new OAuthProvider("gc.apple.com");
+            const cred = await signInWithPopup(auth, provider);
+            await recordUserInFirestore(cred.user.email || `gamecenter_${cred.user.uid}@user.local`, cred.user.uid);
+          } else if (providerName === "phone") {
+            phoneBox.classList.toggle("hidden");
+          } else if (providerName === "anonymous") {
+            const cred = await signInAnonymously(auth);
+            await recordUserInFirestore(`anonymous_${cred.user.uid.slice(0, 6)}@guest.local`, cred.user.uid);
+          }
+        } catch (err) {
+          showLoginError(err.message);
+        }
+      });
+    });
+
+    sendSmsBtn.addEventListener("click", async () => {
+      const phoneNumber = phoneInput.value.trim();
+      if (!phoneNumber) return;
+      try {
+        if (!recaptchaVerifier) {
+          recaptchaVerifier = new RecaptchaVerifier(auth, "recaptcha-container", { size: "normal" });
+        }
+        confirmationResult = await signInWithPhoneNumber(auth, phoneNumber, recaptchaVerifier);
+        smsCodeInput.classList.remove("hidden");
+        verifySmsBtn.classList.remove("hidden");
+      } catch (err) {
+        showLoginError(err.message);
+      }
+    });
+
+    verifySmsBtn.addEventListener("click", async () => {
+      const code = smsCodeInput.value.trim();
+      if (!code || !confirmationResult) return;
+      try {
+        const cred = await confirmationResult.confirm(code);
+        await recordUserInFirestore(cred.user.phoneNumber || `phone_${cred.user.uid}@user.local`, cred.user.uid);
+      } catch (err) {
+        showLoginError(err.message);
+      }
+    });
+
+    if (isSignInWithEmailLink(auth, window.location.href)) {
+      let email = window.localStorage.getItem("emailForSignIn");
+      if (!email) {
+        email = window.prompt("Email manzilingizni kiriting:");
+      }
+      if (email) {
+        signInWithEmailLink(auth, email, window.location.href)
+          .then(async (result) => {
+            window.localStorage.removeItem("emailForSignIn");
+            await recordUserInFirestore(result.user.email, result.user.uid);
+          })
+          .catch((err) => showLoginError(err.message));
+      }
+    }
+
+    logoutBtn.addEventListener("click", async () => {
+      await signOut(auth);
+    });
+
+    saveTgStatsBtn.addEventListener("click", async () => {
+      const t = i18n[currentLang];
+      const nextCh = Math.max(0, parseInt(channelSubsInput.value, 10) || 0);
+      const nextGr = Math.max(0, parseInt(groupMembersInput.value, 10) || 0);
       try {
         await setDoc(
           doc(db, "settings", "telegram_stats"),
           {
-            channelSubscribers: cleanChannel,
-            groupMembers: cleanGroup,
+            channelSubscribers: nextCh,
+            groupMembers: nextGr,
             updatedAt: serverTimestamp()
           },
           { merge: true }
         );
-        channelSubscribersCount = cleanChannel;
-        groupMembersCount = cleanGroup;
-        renderTgStats();
-        infoEl.textContent = t.tgStatsSaved;
-        infoEl.classList.remove("hidden");
+        showAdminInfo(t.tgStatsSaved);
       } catch (err) {
-        errEl.textContent = err.message || "Statistikani saqlashda xatolik.";
-        errEl.classList.remove("hidden");
+        showAdminError(err.message);
       }
-    }
+    });
 
-    function getLang() {
-      return localStorage.getItem("site_lang") || "uz";
-    }
+    saveDevPhotoBtn.addEventListener("click", async () => {
+      const t = i18n[currentLang];
+      const photoUrl = devPhotoInput.value.trim() || DEFAULT_DEV_AVATAR;
+      try {
+        await setDoc(doc(db, "settings", "developer"), { photoUrl }, { merge: true });
+        showAdminInfo(t.saveBtn + "!");
+      } catch (err) {
+        showAdminError(err.message);
+      }
+    });
 
-    function applyDevAvatar(src) {
-      const img = document.getElementById("dev-avatar");
-      img.src = src && src.trim() ? src.trim() : DEFAULT_DEV_AVATAR;
-      img.onerror = () => {
-        img.src = DEFAULT_DEV_AVATAR;
-      };
-    }
+    dropZone.addEventListener("click", () => apkFileInput.click());
+    dropZone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropZone.classList.add("dragover");
+    });
+    dropZone.addEventListener("dragleave", () => dropZone.classList.remove("dragover"));
+    dropZone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropZone.classList.remove("dragover");
+      const file = e.dataTransfer.files?.[0];
+      if (file) {
+        document.getElementById("new-file").value = file.name;
+        selectedFilePill.textContent = file.name;
+        selectedFilePill.classList.remove("hidden");
+      }
+    });
 
-    function isSuperAdmin(email) {
-      return (email || "").trim().toLowerCase() === SUPER_ADMIN_EMAIL.trim().toLowerCase();
-    }
+    apkFileInput.addEventListener("change", () => {
+      const file = apkFileInput.files?.[0];
+      if (file) {
+        document.getElementById("new-file").value = file.name;
+        selectedFilePill.textContent = file.name;
+        selectedFilePill.classList.remove("hidden");
+      }
+    });
 
-    function isAdminUser() {
-      if (!verifiedEmail) return false;
-      if (isSuperAdmin(verifiedEmail)) return true;
-      const found = usersCache.find(u => (u.email || "").toLowerCase() === verifiedEmail.toLowerCase());
-      return Boolean(found && found.isAdmin === true);
-    }
+    addApkBtn.addEventListener("click", async () => {
+      const name = document.getElementById("new-name").value.trim();
+      const desc = document.getElementById("new-desc").value.trim();
+      const ver = document.getElementById("new-ver").value.trim() || "v1.0";
+      const file = document.getElementById("new-file").value.trim();
 
-    function applyTheme(theme) {
-      document.body.classList.remove("theme-light", "theme-cyber");
-      if (theme === "light") document.body.classList.add("theme-light");
-      if (theme === "cyber") document.body.classList.add("theme-cyber");
-      document.querySelectorAll("[data-theme]").forEach(b => {
-        b.classList.toggle("active", b.dataset.theme === theme);
+      if (!name || !file) {
+        showAdminError("Ilova nomi va fayl/havola majburiy.");
+        return;
+      }
+
+      try {
+        await addDoc(collection(db, "apps"), {
+          name,
+          desc,
+          ver,
+          file,
+          createdAt: serverTimestamp()
+        });
+        document.getElementById("new-name").value = "";
+        document.getElementById("new-desc").value = "";
+        document.getElementById("new-ver").value = "";
+        document.getElementById("new-file").value = "";
+        selectedFilePill.classList.add("hidden");
+        showAdminInfo("Saqlandi!");
+      } catch (err) {
+        showAdminError(err.message);
+      }
+    });
+
+    function renderApps() {
+      const t = i18n[currentLang];
+      const isAdmin = isAdminEmail(verifiedEmail);
+      if (!appsCache.length) {
+        apkListEl.innerHTML = `<p class="subtitle">${t.emptyList}</p>`;
+        return;
+      }
+      apkListEl.innerHTML = appsCache
+        .map((appItem) => {
+          const href = /^https?:\/\//i.test(appItem.file) ? appItem.file : appItem.file;
+          return `
+            <div class="apk-item">
+              <div class="apk-info">
+                <h3>${escapeHtml(appItem.name)} <small>(${escapeHtml(appItem.ver || "v1.0")})</small></h3>
+                <p>${escapeHtml(appItem.desc || "")}</p>
+                <small>${escapeHtml(appItem.file)}</small>
+              </div>
+              <div class="apk-actions">
+                <a class="btn" href="${escapeAttr(href)}" download>${t.dlBtn}</a>
+                ${isAdmin ? `<button type="button" class="btn-danger" data-del-app="${appItem.id}">${t.delBtn}</button>` : ""}
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      apkListEl.querySelectorAll("[data-del-app]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          await deleteDoc(doc(db, "apps", btn.dataset.delApp));
+        });
       });
-      localStorage.setItem("site_theme", theme);
+    }
+
+    function renderUsers() {
+      const t = i18n[currentLang];
+      if (!isAdminEmail(verifiedEmail)) return;
+      if (!usersCache.length) {
+        usersListEl.innerHTML = `<p class="user-row-meta">${t.emptyUsers}</p>`;
+        return;
+      }
+      usersListEl.innerHTML = usersCache
+        .map((u) => {
+          const mainAdmin = isSuperAdmin(u.email);
+          const uIsAdmin = mainAdmin || u.isAdmin === true;
+          return `
+            <div class="user-row">
+              <div>
+                <div class="user-row-email">${escapeHtml(u.email)}</div>
+                <div class="user-row-meta">${mainAdmin ? t.superAdminTag : uIsAdmin ? "ADMIN" : "USER"}</div>
+              </div>
+              <div class="user-row-actions">
+                ${
+                  mainAdmin
+                    ? ""
+                    : `<button type="button" class="btn-sm" data-toggle-admin="${u.id}" data-next-admin="${!uIsAdmin}">
+                        ${uIsAdmin ? t.revokeAdminBtn : t.makeAdminBtn}
+                      </button>`
+                }
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      usersListEl.querySelectorAll("[data-toggle-admin]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const nextState = btn.dataset.nextAdmin === "true";
+          await updateDoc(doc(db, "users", btn.dataset.toggleAdmin), { isAdmin: nextState });
+        });
+      });
+    }
+
+    sendFeedbackBtn.addEventListener("click", async () => {
+      const t = i18n[currentLang];
+      const text = feedbackInput.value.trim();
+      if (!text) {
+        showFeedbackError(t.feedbackEmpty);
+        return;
+      }
+      try {
+        await addDoc(collection(db, "messages"), {
+          email: verifiedEmail,
+          text,
+          reply: "",
+          createdAt: serverTimestamp()
+        });
+        feedbackInput.value = "";
+        showFeedbackInfo(t.feedbackSent);
+      } catch (err) {
+        showFeedbackError(err.message);
+      }
+    });
+
+    function renderMessages() {
+      const t = i18n[currentLang];
+      const isAdmin = isAdminEmail(verifiedEmail);
+
+      if (isAdmin) {
+        if (!messagesCache.length) {
+          adminMessagesListEl.innerHTML = `<p class="user-row-meta">${t.emptyMsgs}</p>`;
+        } else {
+          adminMessagesListEl.innerHTML = messagesCache
+            .map(
+              (m) => `
+                <div class="msg-card">
+                  <div class="msg-top">
+                    <span class="msg-sender">${escapeHtml(m.email)}</span>
+                  </div>
+                  <p class="msg-body">${escapeHtml(m.text)}</p>
+                  <div class="reply-form">
+                    <textarea class="reply-textarea" data-reply-input="${m.id}" placeholder="${escapeAttr(t.phReply)}">${escapeHtml(m.reply || "")}</textarea>
+                    <div class="msg-actions">
+                      <button type="button" class="btn-sm" data-save-reply="${m.id}">${t.sendReplyBtn}</button>
+                      <button type="button" class="btn-danger-sm" data-del-msg="${m.id}">${t.delBtn}</button>
+                    </div>
+                  </div>
+                </div>
+              `
+            )
+            .join("");
+
+          adminMessagesListEl.querySelectorAll("[data-save-reply]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              const id = btn.dataset.saveReply;
+              const ta = adminMessagesListEl.querySelector(`[data-reply-input="${id}"]`);
+              await updateDoc(doc(db, "messages", id), { reply: ta ? ta.value.trim() : "" });
+              showAdminInfo(t.replySaved);
+            });
+          });
+
+          adminMessagesListEl.querySelectorAll("[data-del-msg]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              await deleteDoc(doc(db, "messages", btn.dataset.delMsg));
+            });
+          });
+        }
+      }
+
+      const mine = messagesCache.filter((m) => normalizeEmail(m.email) === normalizeEmail(verifiedEmail));
+      if (!mine.length) {
+        userMessagesListEl.innerHTML = `<p class="user-row-meta">${t.emptyMyMsgs}</p>`;
+      } else {
+        userMessagesListEl.innerHTML = mine
+          .map(
+            (m) => `
+              <div class="msg-card">
+                <p class="msg-body">${escapeHtml(m.text)}</p>
+                ${
+                  m.reply
+                    ? `<div class="admin-reply-box"><span class="admin-reply-label">${t.adminLabel}</span>${escapeHtml(m.reply)}</div>`
+                    : ""
+                }
+              </div>
+            `
+          )
+          .join("");
+      }
     }
 
     function escapeHtml(str) {
@@ -1132,764 +1636,67 @@
         .replace(/"/g, "&quot;");
     }
 
-    function setPickedFile(file) {
-      if (!file) return;
-      const pill = document.getElementById("selected-file-pill");
-      const fileInput = document.getElementById("new-file");
-      const nameInput = document.getElementById("new-name");
-
-      const sizeMb = (file.size / (1024 * 1024)).toFixed(2);
-      pill.textContent = `${file.name} (${sizeMb} MB)`;
-      pill.classList.remove("hidden");
-
-      fileInput.value = file.name;
-      if (!nameInput.value.trim()) {
-        nameInput.value = file.name.replace(/\.(apk|exe)$/i, "");
-      }
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, "&#39;");
     }
 
-    function setAuthMode(mode) {
-      authMode = mode;
-      const t = i18n[getLang()] || i18n.uz;
-      document.getElementById("tab-login").classList.toggle("active", mode === "login");
-      document.getElementById("tab-register").classList.toggle("active", mode === "register");
-      document.getElementById("register-password-confirm").classList.toggle("hidden", mode !== "register");
-      document.getElementById("pass-auth-btn").textContent = mode === "login" ? t.tabLogin : t.tabRegister;
-      document.getElementById("login-error").classList.add("hidden");
-      document.getElementById("login-info").classList.add("hidden");
+    function syncRoleUI() {
+      const admin = isAdminEmail(verifiedEmail);
+      adminBadge.classList.toggle("hidden", !admin);
+      adminPanel.classList.toggle("hidden", !admin);
+      renderApps();
+      renderUsers();
+      renderMessages();
     }
 
-    async function recordUserEmail(user) {
-      if (!user || !user.email) return;
-      const cleanEmail = user.email.trim().toLowerCase();
-      const payload = {
-        email: cleanEmail,
-        lastLoginAt: serverTimestamp()
-      };
-      if (isSuperAdmin(cleanEmail)) {
-        payload.isAdmin = true;
+    onSnapshot(query(collection(db, "apps"), orderBy("createdAt", "desc")), (snap) => {
+      appsCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      renderApps();
+    });
+
+    onSnapshot(collection(db, "users"), (snap) => {
+      usersCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      syncRoleUI();
+    });
+
+    onSnapshot(query(collection(db, "messages"), orderBy("createdAt", "desc")), (snap) => {
+      messagesCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      renderMessages();
+    });
+
+    onSnapshot(doc(db, "settings", "developer"), (snap) => {
+      if (snap.exists() && snap.data().photoUrl) {
+        devAvatarEl.src = snap.data().photoUrl;
+        devPhotoInput.value = snap.data().photoUrl;
       }
-      try {
-        await setDoc(doc(db, "users", user.uid), payload, { merge: true });
-      } catch (_) {}
-    }
+    });
 
-    function formatMsgDate(ts) {
-      if (!ts || !ts.toDate) return "";
-      try {
-        return ts.toDate().toLocaleString();
-      } catch (_) {
-        return "";
+    onSnapshot(doc(db, "settings", "telegram_stats"), (snap) => {
+      if (snap.exists()) {
+        const data = snap.data();
+        channelSubscribersCount = Number(data.channelSubscribers) || 0;
+        groupMembersCount = Number(data.groupMembers) || 0;
+        renderTgStatsUI();
       }
-    }
+    });
 
-    function renderMessages() {
-      const t = i18n[getLang()] || i18n.uz;
-      const adminListEl = document.getElementById("admin-messages-list");
-      const userListEl = document.getElementById("user-messages-list");
-
-      if (adminListEl && isAdminUser()) {
-        adminListEl.innerHTML = "";
-        if (messagesCache.length === 0) {
-          adminListEl.innerHTML = `<div class="user-row"><span class="user-row-meta">${t.emptyMsgs}</span></div>`;
-        } else {
-          messagesCache.forEach(m => {
-            const card = document.createElement("div");
-            card.className = "msg-card";
-            const dateStr = formatMsgDate(m.createdAt);
-            const existingReply = m.reply ? escapeHtml(m.reply) : "";
-            card.innerHTML = `
-              <div class="msg-top">
-                <span class="msg-sender">${escapeHtml(m.sender || "user")}</span>
-                <span>${escapeHtml(dateStr)}</span>
-              </div>
-              <p class="msg-body">${escapeHtml(m.text)}</p>
-              ${m.reply ? `<div class="admin-reply-box"><span class="admin-reply-label">${t.adminLabel}</span>${existingReply}</div>` : ""}
-              <div class="reply-form">
-                <textarea class="reply-textarea" data-reply-input="${escapeHtml(m.docId)}" placeholder="${t.phReply}">${existingReply}</textarea>
-                <div class="msg-actions">
-                  <button type="button" class="btn-sm" data-send-reply="${escapeHtml(m.docId)}">${t.sendReplyBtn}</button>
-                  <button type="button" class="btn-danger-sm" data-del-msg="${escapeHtml(m.docId)}">${t.delBtn}</button>
-                </div>
-              </div>
-            `;
-            adminListEl.appendChild(card);
-          });
-
-          adminListEl.querySelectorAll("[data-send-reply]").forEach(btn => {
-            btn.addEventListener("click", async () => {
-              const docId = btn.dataset.sendReply;
-              const ta = adminListEl.querySelector(`[data-reply-input="${CSS.escape(docId)}"]`);
-              const replyText = ta ? ta.value.trim() : "";
-              const infoEl = document.getElementById("admin-info");
-              const errEl = document.getElementById("admin-error");
-              infoEl.classList.add("hidden");
-              errEl.classList.add("hidden");
-
-              try {
-                await updateDoc(doc(db, "messages", docId), {
-                  reply: replyText,
-                  repliedBy: verifiedEmail,
-                  repliedAt: serverTimestamp()
-                });
-                infoEl.textContent = t.replySaved;
-                infoEl.classList.remove("hidden");
-              } catch (err) {
-                errEl.textContent = err.message || "Javob yozishda xatolik.";
-                errEl.classList.remove("hidden");
-              }
-            });
-          });
-
-          adminListEl.querySelectorAll("[data-del-msg]").forEach(btn => {
-            btn.addEventListener("click", async () => {
-              try {
-                await deleteDoc(doc(db, "messages", btn.dataset.delMsg));
-              } catch (err) {
-                const errEl = document.getElementById("admin-error");
-                errEl.textContent = err.message || "O‘chirishda xatolik.";
-                errEl.classList.remove("hidden");
-              }
-            });
-          });
-        }
-      }
-
-      if (userListEl && !isAdminUser() && verifiedEmail) {
-        const mine = messagesCache.filter(m => (m.sender || "").toLowerCase() === verifiedEmail.toLowerCase());
-        userListEl.innerHTML = "";
-        if (mine.length === 0) {
-          userListEl.innerHTML = `<div class="user-row"><span class="user-row-meta">${t.emptyMyMsgs}</span></div>`;
-        } else {
-          mine.forEach(m => {
-            const card = document.createElement("div");
-            card.className = "msg-card";
-            const dateStr = formatMsgDate(m.createdAt);
-            card.innerHTML = `
-              <div class="msg-top">
-                <span class="msg-sender">${escapeHtml(m.sender)}</span>
-                <span>${escapeHtml(dateStr)}</span>
-              </div>
-              <p class="msg-body">${escapeHtml(m.text)}</p>
-              ${m.reply ? `<div class="admin-reply-box"><span class="admin-reply-label">${t.adminLabel}</span>${escapeHtml(m.reply)}</div>` : ""}
-            `;
-            userListEl.appendChild(card);
-          });
-        }
-      }
-    }
-
-    function renderUsers() {
-      const t = i18n[getLang()] || i18n.uz;
-      const usersEl = document.getElementById("users-list");
-      if (!usersEl) return;
-
-      usersEl.innerHTML = "";
-      if (usersCache.length === 0) {
-        usersEl.innerHTML = `<div class="user-row"><span class="user-row-meta">${t.emptyUsers}</span></div>`;
-        return;
-      }
-
-      usersCache.forEach(u => {
-        const row = document.createElement("div");
-        row.className = "user-row";
-        const superAdm = isSuperAdmin(u.email);
-        const hasAdmin = superAdm || u.isAdmin === true;
-
-        let actionHtml = "";
-        if (superAdm) {
-          actionHtml = `<span class="badge">${t.superAdminTag}</span>`;
-        } else if (hasAdmin) {
-          actionHtml = `
-            <span class="badge">ADMIN</span>
-            <button type="button" class="btn-danger-sm" data-toggle-admin="${escapeHtml(u.id)}" data-next-admin="false">${t.revokeAdminBtn}</button>
-          `;
-        } else {
-          actionHtml = `
-            <span class="user-row-meta">USER</span>
-            <button type="button" class="btn-sm" data-toggle-admin="${escapeHtml(u.id)}" data-next-admin="true">${t.makeAdminBtn}</button>
-          `;
-        }
-
-        row.innerHTML = `
-          <span class="user-row-email">${escapeHtml(u.email)}</span>
-          <div class="user-row-actions">${actionHtml}</div>
-        `;
-        usersEl.appendChild(row);
-      });
-
-      usersEl.querySelectorAll("[data-toggle-admin]").forEach(btn => {
-        btn.addEventListener("click", async () => {
-          if (!isAdminUser()) return;
-          const uid = btn.dataset.toggleAdmin;
-          const nextState = btn.dataset.nextAdmin === "true";
-          const infoEl = document.getElementById("admin-info");
-          const errEl = document.getElementById("admin-error");
-          infoEl.classList.add("hidden");
-          errEl.classList.add("hidden");
-
-          try {
-            await updateDoc(doc(db, "users", uid), { isAdmin: nextState });
-            infoEl.textContent = nextState
-              ? "Foydalanuvchiga admin huquqi berildi!"
-              : "Foydalanuvchidan admin huquqi olib tashlandi.";
-            infoEl.classList.remove("hidden");
-          } catch (err) {
-            errEl.textContent = "Admin huquqini o‘zgartirishda xatolik: " + err.message;
-            errEl.classList.remove("hidden");
-          }
-        });
-      });
-    }
-
-    function renderApps() {
-      const t = i18n[getLang()] || i18n.uz;
-      const listEl = document.getElementById("apk-list");
-      const admin = isAdminUser();
-
-      listEl.innerHTML = "";
-      if (appsCache.length === 0) {
-        listEl.innerHTML = `<p class="subtitle">${t.emptyList}</p>`;
-        return;
-      }
-
-      appsCache.forEach(appItem => {
-        const item = document.createElement("div");
-        item.className = "apk-item";
-        item.innerHTML = `
-          <div class="apk-info">
-            <h3>${escapeHtml(appItem.name)}</h3>
-            <p>${escapeHtml(appItem.desc)}</p>
-            <small>${escapeHtml(appItem.ver)} • ${escapeHtml(appItem.file)}</small>
-          </div>
-          <div class="apk-actions">
-            <a class="btn" href="${escapeHtml(appItem.file)}" download>${t.dlBtn}</a>
-            ${admin ? `<button type="button" class="btn-danger" data-del="${escapeHtml(appItem.docId)}">${t.delBtn}</button>` : ""}
-          </div>
-        `;
-        listEl.appendChild(item);
-      });
-
-      if (admin) {
-        listEl.querySelectorAll("[data-del]").forEach(btn => {
-          btn.addEventListener("click", async () => {
-            try {
-              await deleteDoc(doc(db, "apks", btn.dataset.del));
-            } catch (err) {
-              const errEl = document.getElementById("admin-error");
-              errEl.textContent = err.message || "O‘chirishda xatolik.";
-              errEl.classList.remove("hidden");
-            }
-          });
-        });
-      }
-    }
-
-    function updateUI() {
-      const lang = getLang();
-      const t = i18n[lang] || i18n.uz;
-
-      document.documentElement.lang = lang;
-      document.getElementById("lbl-theme").textContent = t.lblTheme;
-      document.getElementById("lbl-lang").textContent = t.lblLang;
-      document.getElementById("t-dark").textContent = t.tDark;
-      document.getElementById("t-light").textContent = t.tLight;
-      document.getElementById("t-cyber").textContent = t.tCyber;
-      document.getElementById("dev-role").textContent = t.devRole;
-      document.getElementById("channel-link").textContent = t.channelBtn;
-      document.getElementById("group-link").textContent = t.groupBtn;
-      applySocialLinks();
-
-      document.getElementById("auth-main-title").textContent = t.authTitle;
-      document.getElementById("auth-main-sub").textContent = t.authSub;
-      document.getElementById("tab-login").textContent = t.tabLogin;
-      document.getElementById("tab-register").textContent = t.tabRegister;
-      document.getElementById("login-password").placeholder = t.phPass;
-      document.getElementById("register-password-confirm").placeholder = t.phPassConfirm;
-      document.getElementById("pass-auth-btn").textContent = authMode === "login" ? t.tabLogin : t.tabRegister;
-      document.getElementById("email-link-btn").textContent = t.emailLinkBtn;
-      document.getElementById("or-text").textContent = t.orText;
-      document.getElementById("logout-btn").textContent = t.logout;
-
-      document.getElementById("tg-stats-heading").textContent = t.tgStatsHeading;
-      document.getElementById("lbl-channel-subs").textContent = t.lblChannelSubs;
-      document.getElementById("lbl-group-members").textContent = t.lblGroupMembers;
-      document.getElementById("save-tg-stats-btn").textContent = t.saveTgStatsBtn;
-      renderTgStats();
-
-      document.getElementById("admin-title").textContent = t.adminTitle;
-      document.getElementById("dev-photo-input").placeholder = t.phDevPhoto;
-      document.getElementById("save-dev-photo-btn").textContent = t.saveBtn;
-      document.getElementById("drop-title").textContent = t.dropTitle;
-      document.getElementById("drop-sub").textContent = t.dropSub;
-      document.getElementById("new-name").placeholder = t.phName;
-      document.getElementById("new-desc").placeholder = t.phDesc;
-      document.getElementById("new-ver").placeholder = t.phVer;
-      document.getElementById("new-file").placeholder = t.phFile;
-      document.getElementById("add-apk-btn").textContent = t.addBtn;
-      document.getElementById("users-heading").textContent = t.usersHeading;
-      document.getElementById("admin-msgs-heading").textContent = t.adminMsgsHeading;
-
-      document.getElementById("feedback-title").textContent = t.feedbackTitle;
-      document.getElementById("feedback-input").placeholder = t.phFeedback;
-      document.getElementById("send-feedback-btn").textContent = t.sendFeedbackBtn;
-      document.getElementById("my-msgs-heading").textContent = t.myMsgsHeading;
-
-      document.getElementById("site-title").textContent = t.siteTitle;
-      document.getElementById("site-sub").textContent = t.siteSub;
-
-      document.querySelectorAll("[data-lang]").forEach(b => {
-        b.classList.toggle("active", b.dataset.lang === lang);
-      });
-
-      const loginScreen = document.getElementById("login-screen");
-      const mainScreen = document.getElementById("main-screen");
-      const adminPanel = document.getElementById("admin-panel");
-      const adminBadge = document.getElementById("admin-badge");
-      const feedbackBox = document.getElementById("user-feedback-box");
-
-      if (!verifiedEmail) {
-        loginScreen.classList.remove("hidden");
-        mainScreen.classList.add("hidden");
-      } else {
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        verifiedEmail = normalizeEmail(user.email || user.phoneNumber || `user_${user.uid.slice(0, 6)}`);
+        currentEmailEl.textContent = verifiedEmail;
         loginScreen.classList.add("hidden");
         mainScreen.classList.remove("hidden");
-        document.getElementById("current-email").textContent = verifiedEmail;
-
-        if (isAdminUser()) {
-          adminPanel.classList.remove("hidden");
-          adminBadge.classList.remove("hidden");
-          feedbackBox.classList.add("hidden");
-        } else {
-          adminPanel.classList.add("hidden");
-          adminBadge.classList.add("hidden");
-          feedbackBox.classList.remove("hidden");
-        }
-        renderApps();
-        renderUsers();
-        renderMessages();
-      }
-    }
-
-    function startCloudSync() {
-      const q = query(collection(db, "apks"), orderBy("createdAt", "desc"));
-      onSnapshot(
-        q,
-        (snap) => {
-          appsCache = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
-          renderApps();
-        },
-        (err) => {
-          const errEl = document.getElementById("admin-error");
-          if (errEl) {
-            errEl.textContent = "Firestore xatosi (Firestore Database yoqilganini tekshiring): " + err.message;
-            errEl.classList.remove("hidden");
-          }
-        }
-      );
-
-      onSnapshot(collection(db, "users"), (snap) => {
-        usersCache = snap.docs
-          .map(d => ({ id: d.id, ...d.data() }))
-          .filter(u => !!u.email);
-        updateUI();
-      });
-
-      const mq = query(collection(db, "messages"), orderBy("createdAt", "desc"));
-      onSnapshot(
-        mq,
-        (snap) => {
-          messagesCache = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
-          renderMessages();
-        },
-        (_) => {}
-      );
-
-      onSnapshot(doc(db, "settings", "profile"), (snap) => {
-        if (snap.exists() && snap.data().avatarUrl) {
-          const url = snap.data().avatarUrl;
-          applyDevAvatar(url);
-          const inp = document.getElementById("dev-photo-input");
-          if (inp && !inp.value) inp.value = url;
-        }
-      });
-
-      onSnapshot(doc(db, "settings", "telegram_stats"), (snap) => {
-        if (snap.exists()) {
-          const d = snap.data();
-          channelSubscribersCount = Math.max(0, Math.floor(Number(d.channelSubscribers) || 0));
-          groupMembersCount = Math.max(0, Math.floor(Number(d.groupMembers) || 0));
-          renderTgStats();
-        }
-      });
-    }
-
-    document.getElementById("ch-dec-btn").addEventListener("click", () => {
-      const next = Math.max(0, channelSubscribersCount - 1);
-      document.getElementById("channel-subs-input").value = String(next);
-      persistTgStats(next, groupMembersCount);
-    });
-
-    document.getElementById("ch-inc-btn").addEventListener("click", () => {
-      const next = channelSubscribersCount + 1;
-      document.getElementById("channel-subs-input").value = String(next);
-      persistTgStats(next, groupMembersCount);
-    });
-
-    document.getElementById("gr-dec-btn").addEventListener("click", () => {
-      const next = Math.max(0, groupMembersCount - 1);
-      document.getElementById("group-members-input").value = String(next);
-      persistTgStats(channelSubscribersCount, next);
-    });
-
-    document.getElementById("gr-inc-btn").addEventListener("click", () => {
-      const next = groupMembersCount + 1;
-      document.getElementById("group-members-input").value = String(next);
-      persistTgStats(channelSubscribersCount, next);
-    });
-
-    document.getElementById("save-tg-stats-btn").addEventListener("click", () => {
-      const chVal = document.getElementById("channel-subs-input").value;
-      const grVal = document.getElementById("group-members-input").value;
-      persistTgStats(chVal, grVal);
-    });
-
-    document.getElementById("send-feedback-btn").addEventListener("click", async () => {
-      const t = i18n[getLang()] || i18n.uz;
-      const inputEl = document.getElementById("feedback-input");
-      const errEl = document.getElementById("feedback-error");
-      const infoEl = document.getElementById("feedback-info");
-      errEl.classList.add("hidden");
-      infoEl.classList.add("hidden");
-
-      const text = inputEl.value.trim();
-      if (!text) {
-        errEl.textContent = t.feedbackEmpty;
-        errEl.classList.remove("hidden");
-        return;
-      }
-
-      try {
-        await addDoc(collection(db, "messages"), {
-          sender: verifiedEmail || "user",
-          text,
-          reply: "",
-          createdAt: serverTimestamp()
-        });
-        inputEl.value = "";
-        infoEl.textContent = t.feedbackSent;
-        infoEl.classList.remove("hidden");
-      } catch (err) {
-        errEl.textContent = err.message || "Xabar yuborishda xatolik.";
-        errEl.classList.remove("hidden");
-      }
-    });
-
-    async function handlePasswordAuth() {
-      const t = i18n[getLang()] || i18n.uz;
-      const email = document.getElementById("login-email").value.trim().toLowerCase();
-      const pass = document.getElementById("login-password").value;
-      const passConfirm = document.getElementById("register-password-confirm").value;
-      const errEl = document.getElementById("login-error");
-      const infoEl = document.getElementById("login-info");
-
-      errEl.classList.add("hidden");
-      infoEl.classList.add("hidden");
-
-      if (!email || !email.includes("@") || !email.includes(".")) {
-        errEl.textContent = t.loginErr;
-        errEl.classList.remove("hidden");
-        return;
-      }
-
-      if (!pass || pass.length < 6) {
-        errEl.textContent = t.passShortErr;
-        errEl.classList.remove("hidden");
-        return;
-      }
-
-      if (authMode === "register" && pass !== passConfirm) {
-        errEl.textContent = t.passMismatchErr;
-        errEl.classList.remove("hidden");
-        return;
-      }
-
-      try {
-        if (authMode === "register") {
-          await createUserWithEmailAndPassword(auth, email, pass);
-          infoEl.textContent = t.regSuccess;
-          infoEl.classList.remove("hidden");
-        } else {
-          await signInWithEmailAndPassword(auth, email, pass);
-        }
-      } catch (err) {
-        errEl.textContent = err.message || "Avtorizatsiyada xatolik yuz berdi.";
-        errEl.classList.remove("hidden");
-      }
-    }
-
-    async function completeEmailLinkSignIn() {
-      if (!isSignInWithEmailLink(auth, window.location.href)) return;
-
-      let emailForSignIn = window.localStorage.getItem("emailForSignIn") || "";
-      if (!emailForSignIn) {
-        emailForSignIn = window.prompt("Tasdiqlash uchun emailingizni qayta kiriting:") || "";
-      }
-      emailForSignIn = emailForSignIn.trim().toLowerCase();
-      if (!emailForSignIn) return;
-
-      try {
-        await signInWithEmailLink(auth, emailForSignIn, window.location.href);
-        window.localStorage.removeItem("emailForSignIn");
-        window.history.replaceState({}, document.title, window.location.pathname);
-      } catch (err) {
-        const errEl = document.getElementById("login-error");
-        errEl.textContent = err.message || "Havola eskirgan yoki noto‘g‘ri.";
-        errEl.classList.remove("hidden");
-      }
-    }
-
-    async function handleSendLink() {
-      const t = i18n[getLang()] || i18n.uz;
-      const email = document.getElementById("login-email").value.trim().toLowerCase();
-      const errEl = document.getElementById("login-error");
-      const infoEl = document.getElementById("login-info");
-
-      errEl.classList.add("hidden");
-      infoEl.classList.add("hidden");
-
-      if (!email || !email.includes("@") || !email.includes(".")) {
-        errEl.textContent = t.loginErr;
-        errEl.classList.remove("hidden");
-        return;
-      }
-
-      const actionCodeSettings = {
-        url: window.location.href.split("?")[0],
-        handleCodeInApp: true
-      };
-
-      try {
-        await sendSignInLinkToEmail(auth, email, actionCodeSettings);
-        window.localStorage.setItem("emailForSignIn", email);
-        infoEl.textContent = t.linkSent(email);
-        infoEl.classList.remove("hidden");
-      } catch (err) {
-        errEl.textContent = err.message || "Xat yuborishda xatolik yuz berdi.";
-        errEl.classList.remove("hidden");
-      }
-    }
-
-    function getProviderInstance(name) {
-      switch (name) {
-        case "google": return new GoogleAuthProvider();
-        case "apple": return new OAuthProvider("apple.com");
-        case "gamecenter": return new OAuthProvider("gc.apple.com");
-        default: return null;
-      }
-    }
-
-    async function handleProviderClick(name) {
-      const errEl = document.getElementById("login-error");
-      const infoEl = document.getElementById("login-info");
-      const phoneBox = document.getElementById("phone-box");
-      errEl.classList.add("hidden");
-      infoEl.classList.add("hidden");
-
-      if (name === "phone") {
-        phoneBox.classList.toggle("hidden");
-        if (!recaptchaVerifier) {
-          recaptchaVerifier = new RecaptchaVerifier(auth, "recaptcha-container", { size: "normal" });
-          await recaptchaVerifier.render();
-        }
-        return;
-      }
-
-      if (name === "anonymous") {
-        try {
-          await signInAnonymously(auth);
-        } catch (err) {
-          errEl.textContent = err.message;
-          errEl.classList.remove("hidden");
-        }
-        return;
-      }
-
-      const provider = getProviderInstance(name);
-      if (!provider) return;
-
-      try {
-        await signInWithPopup(auth, provider);
-      } catch (err) {
-        errEl.textContent = err.message || "Kirishda xatolik yuz berdi.";
-        errEl.classList.remove("hidden");
-      }
-    }
-
-    document.getElementById("save-dev-photo-btn").addEventListener("click", async () => {
-      if (!isAdminUser()) return;
-      const val = document.getElementById("dev-photo-input").value.trim();
-      try {
-        await setDoc(doc(db, "settings", "profile"), { avatarUrl: val }, { merge: true });
-        applyDevAvatar(val);
-        const infoEl = document.getElementById("admin-info");
-        infoEl.textContent = "Dasturchi rasmi barcha qurilmalar uchun saqlandi!";
-        infoEl.classList.remove("hidden");
-      } catch (err) {
-        const errEl = document.getElementById("admin-error");
-        errEl.textContent = err.message;
-        errEl.classList.remove("hidden");
-      }
-    });
-
-    const dropZone = document.getElementById("drop-zone");
-    const fileInputEl = document.getElementById("apk-file-input");
-
-    dropZone.addEventListener("click", () => fileInputEl.click());
-    fileInputEl.addEventListener("change", () => {
-      if (fileInputEl.files && fileInputEl.files[0]) {
-        setPickedFile(fileInputEl.files[0]);
-      }
-    });
-
-    ["dragenter", "dragover"].forEach(evt => {
-      dropZone.addEventListener(evt, (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        dropZone.classList.add("dragover");
-      });
-    });
-
-    ["dragleave", "drop"].forEach(evt => {
-      dropZone.addEventListener(evt, (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        dropZone.classList.remove("dragover");
-      });
-    });
-
-    dropZone.addEventListener("drop", (e) => {
-      const files = e.dataTransfer && e.dataTransfer.files;
-      if (files && files[0]) {
-        setPickedFile(files[0]);
-      }
-    });
-
-    document.getElementById("add-apk-btn").addEventListener("click", async () => {
-      if (!isAdminUser()) return;
-      const name = document.getElementById("new-name").value.trim();
-      const desc = document.getElementById("new-desc").value.trim();
-      const ver = document.getElementById("new-ver").value.trim() || "v1.0";
-      const file = document.getElementById("new-file").value.trim();
-      const errEl = document.getElementById("admin-error");
-      const infoEl = document.getElementById("admin-info");
-      errEl.classList.add("hidden");
-      infoEl.classList.add("hidden");
-
-      if (!name || !file) return;
-
-      try {
-        await addDoc(collection(db, "apks"), {
-          name,
-          desc: desc || "APK / EXE",
-          ver,
-          file,
-          createdAt: serverTimestamp()
-        });
-
-        document.getElementById("new-name").value = "";
-        document.getElementById("new-desc").value = "";
-        document.getElementById("new-ver").value = "";
-        document.getElementById("new-file").value = "";
-        fileInputEl.value = "";
-        document.getElementById("selected-file-pill").classList.add("hidden");
-
-        infoEl.textContent = "Fayl bulutga saqlandi — endi barcha qurilmalarda ko‘rinadi!";
-        infoEl.classList.remove("hidden");
-      } catch (err) {
-        errEl.textContent = "Saqlashda xatolik: " + err.message;
-        errEl.classList.remove("hidden");
-      }
-    });
-
-    document.getElementById("tab-login").addEventListener("click", () => setAuthMode("login"));
-    document.getElementById("tab-register").addEventListener("click", () => setAuthMode("register"));
-    document.getElementById("pass-auth-btn").addEventListener("click", handlePasswordAuth);
-    document.getElementById("email-link-btn").addEventListener("click", handleSendLink);
-    document.getElementById("login-password").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") handlePasswordAuth();
-    });
-
-    document.getElementById("send-sms-btn").addEventListener("click", async () => {
-      const errEl = document.getElementById("login-error");
-      const infoEl = document.getElementById("login-info");
-      errEl.classList.add("hidden");
-      infoEl.classList.add("hidden");
-
-      const phoneNumber = document.getElementById("phone-input").value.trim();
-      if (!phoneNumber) return;
-
-      try {
-        confirmationResult = await signInWithPhoneNumber(auth, phoneNumber, recaptchaVerifier);
-        document.getElementById("sms-code-input").classList.remove("hidden");
-        document.getElementById("verify-sms-btn").classList.remove("hidden");
-        infoEl.textContent = "SMS kod yuborildi.";
-        infoEl.classList.remove("hidden");
-      } catch (err) {
-        errEl.textContent = err.message || "SMS yuborishda xatolik.";
-        errEl.classList.remove("hidden");
-      }
-    });
-
-    document.getElementById("verify-sms-btn").addEventListener("click", async () => {
-      const errEl = document.getElementById("login-error");
-      errEl.classList.add("hidden");
-      const code = document.getElementById("sms-code-input").value.trim();
-      if (!confirmationResult || !code) return;
-
-      try {
-        await confirmationResult.confirm(code);
-      } catch (err) {
-        errEl.textContent = err.message || "Kod noto‘g‘ri.";
-        errEl.classList.remove("hidden");
-      }
-    });
-
-    document.querySelectorAll("[data-provider]").forEach(btn => {
-      btn.addEventListener("click", () => handleProviderClick(btn.dataset.provider));
-    });
-
-    document.getElementById("logout-btn").addEventListener("click", async () => {
-      await signOut(auth);
-      verifiedEmail = "";
-      updateUI();
-    });
-
-    document.querySelectorAll("[data-theme]").forEach(btn => {
-      btn.addEventListener("click", () => applyTheme(btn.dataset.theme));
-    });
-
-    document.querySelectorAll("[data-lang]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        localStorage.setItem("site_lang", btn.dataset.lang);
-        updateUI();
-      });
-    });
-
-    onAuthStateChanged(auth, async (user) => {
-      if (user) {
-        verifiedEmail = (user.email || user.phoneNumber || (user.isAnonymous ? "anonymous@user" : "user")).trim().toLowerCase();
-        await recordUserEmail(user);
+        syncRoleUI();
       } else {
         verifiedEmail = "";
+        loginScreen.classList.remove("hidden");
+        mainScreen.classList.add("hidden");
       }
-      updateUI();
     });
 
-    applyTheme(localStorage.getItem("site_theme") || "dark");
-    updateUI();
-    startCloudSync();
-    completeEmailLinkSignIn();
+    applyTheme(currentTheme);
+    applyLang(currentLang);
+    renderTgStatsUI();
   </script>
 </body>
 </html>
