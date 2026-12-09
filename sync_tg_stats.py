@@ -1,9 +1,11 @@
 import os
 import requests
 
-BOT_TOKEN = os.environ["7474988653:AAFWBTuj7MxavUxbutdl6XF9vx7T7dPJEKs"]
-CHANNEL_CHAT_ID = os.environ["-1002395777330"]
-PROJECT_ID = os.environ["appsinstall-4a0b5"]
+BOT_TOKEN = os.environ["TG_BOT_TOKEN"]
+
+CHANNEL_CHAT_ID = os.environ["TG_CHANNEL_ID"]
+
+PROJECT_ID = os.environ["FIREBASE_PROJECT_ID"]
 
 
 def get_member_count(chat_id: str) -> int:
