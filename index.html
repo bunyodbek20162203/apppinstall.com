@@ -423,6 +423,54 @@
     .admin-box h3, .feedback-box h3 { margin: 16px 0 8px; font-size: 14px; }
     .grid-inputs { display: grid; gap: 10px; }
 
+    .tg-stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .tg-stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tg-stat-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .tg-stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .tg-stat-value {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .tg-stat-controls {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .tg-stat-input {
+      padding: 7px 9px !important;
+      font-size: 13px !important;
+      min-width: 0;
+      flex: 1;
+    }
+
     .users-list, .messages-list {
       display: grid;
       gap: 10px;
@@ -665,6 +713,30 @@
       </div>
 
       <div class="admin-box hidden" id="admin-panel">
+        <h3 id="tg-stats-heading">Kanal obunachilari va Guruh a’zolari soni</h3>
+        <div class="tg-stats-grid">
+          <div class="tg-stat-card">
+            <span class="tg-stat-label" id="lbl-channel-subs">📢 Kanalga obuna bo‘lganlar</span>
+            <div class="tg-stat-value" id="channel-subs-count">0</div>
+            <div class="tg-stat-controls">
+              <button type="button" class="btn-ghost" id="ch-dec-btn">-</button>
+              <button type="button" class="btn-ghost" id="ch-inc-btn">+</button>
+              <input type="number" min="0" class="tg-stat-input" id="channel-subs-input" placeholder="0" />
+            </div>
+          </div>
+
+          <div class="tg-stat-card">
+            <span class="tg-stat-label" id="lbl-group-members">💬 Guruhga qo‘shilganlar</span>
+            <div class="tg-stat-value" id="group-members-count">0</div>
+            <div class="tg-stat-controls">
+              <button type="button" class="btn-ghost" id="gr-dec-btn">-</button>
+              <button type="button" class="btn-ghost" id="gr-inc-btn">+</button>
+              <input type="number" min="0" class="tg-stat-input" id="group-members-input" placeholder="0" />
+            </div>
+          </div>
+        </div>
+        <button type="button" class="btn-secondary" id="save-tg-stats-btn">Statistikani saqlash</button>
+
         <h2 id="admin-title">+ Yangi APK yoki EXE qo‘shish (Barcha qurilmalar uchun)</h2>
         <div class="grid-inputs">
           <div style="display:flex; gap:8px;">
@@ -775,6 +847,8 @@
     let appsCache = [];
     let usersCache = [];
     let messagesCache = [];
+    let channelSubscribersCount = 0;
+    let groupMembersCount = 0;
     let confirmationResult = null;
     let recaptchaVerifier = null;
 
@@ -788,6 +862,11 @@
         devRole: "Android & Robotics Developer",
         channelBtn: "📢 Kanal",
         groupBtn: "💬 Kanal Guruhi",
+        tgStatsHeading: "Kanal obunachilari va Guruh a’zolari soni",
+        lblChannelSubs: "📢 Kanalga obuna bo‘lganlar",
+        lblGroupMembers: "💬 Guruhga qo‘shilganlar",
+        saveTgStatsBtn: "Statistikani saqlash",
+        tgStatsSaved: "Kanal va guruh statistikasi saqlandi!",
         authTitle: "Hisobga kirish",
         authSub: "Email va parol orqali kiring yoki yangi hisob yarating.",
         tabLogin: "Kirish",
@@ -845,6 +924,11 @@
         devRole: "Android & Robotics Developer",
         channelBtn: "📢 Channel",
         groupBtn: "💬 Channel Group",
+        tgStatsHeading: "Channel Subscribers & Group Members",
+        lblChannelSubs: "📢 Channel subscribers",
+        lblGroupMembers: "💬 Group members",
+        saveTgStatsBtn: "Save statistics",
+        tgStatsSaved: "Channel and group statistics saved!",
         authTitle: "Account Access",
         authSub: "Sign in with email & password or create a new account.",
         tabLogin: "Sign In",
@@ -902,6 +986,11 @@
         devRole: "Android & Robotics Developer",
         channelBtn: "📢 Канал",
         groupBtn: "💬 Группа канала",
+        tgStatsHeading: "Подписчики канала и участники группы",
+        lblChannelSubs: "📢 Подписчиков в канале",
+        lblGroupMembers: "💬 Участников в группе",
+        saveTgStatsBtn: "Сохранить статистику",
+        tgStatsSaved: "Статистика канала и группы сохранена!",
         authTitle: "Вход в аккаунт",
         authSub: "Войдите по email и паролю или создайте новый аккаунт.",
         tabLogin: "Вход",
@@ -957,6 +1046,49 @@
       const grEl = document.getElementById("group-link");
       if (chEl) chEl.href = CHANNEL_URL;
       if (grEl) grEl.href = GROUP_URL;
+    }
+
+    function renderTgStats() {
+      const chCountEl = document.getElementById("channel-subs-count");
+      const grCountEl = document.getElementById("group-members-count");
+      const chInpEl = document.getElementById("channel-subs-input");
+      const grInpEl = document.getElementById("group-members-input");
+
+      if (chCountEl) chCountEl.textContent = Number(channelSubscribersCount || 0).toLocaleString();
+      if (grCountEl) grCountEl.textContent = Number(groupMembersCount || 0).toLocaleString();
+      if (chInpEl && document.activeElement !== chInpEl) chInpEl.value = String(channelSubscribersCount || 0);
+      if (grInpEl && document.activeElement !== grInpEl) grInpEl.value = String(groupMembersCount || 0);
+    }
+
+    async function persistTgStats(nextChannel, nextGroup) {
+      if (!isAdminUser()) return;
+      const cleanChannel = Math.max(0, Math.floor(Number(nextChannel) || 0));
+      const cleanGroup = Math.max(0, Math.floor(Number(nextGroup) || 0));
+      const t = i18n[getLang()] || i18n.uz;
+      const infoEl = document.getElementById("admin-info");
+      const errEl = document.getElementById("admin-error");
+      infoEl.classList.add("hidden");
+      errEl.classList.add("hidden");
+
+      try {
+        await setDoc(
+          doc(db, "settings", "telegram_stats"),
+          {
+            channelSubscribers: cleanChannel,
+            groupMembers: cleanGroup,
+            updatedAt: serverTimestamp()
+          },
+          { merge: true }
+        );
+        channelSubscribersCount = cleanChannel;
+        groupMembersCount = cleanGroup;
+        renderTgStats();
+        infoEl.textContent = t.tgStatsSaved;
+        infoEl.classList.remove("hidden");
+      } catch (err) {
+        errEl.textContent = err.message || "Statistikani saqlashda xatolik.";
+        errEl.classList.remove("hidden");
+      }
     }
 
     function getLang() {
@@ -1279,6 +1411,12 @@
       document.getElementById("or-text").textContent = t.orText;
       document.getElementById("logout-btn").textContent = t.logout;
 
+      document.getElementById("tg-stats-heading").textContent = t.tgStatsHeading;
+      document.getElementById("lbl-channel-subs").textContent = t.lblChannelSubs;
+      document.getElementById("lbl-group-members").textContent = t.lblGroupMembers;
+      document.getElementById("save-tg-stats-btn").textContent = t.saveTgStatsBtn;
+      renderTgStats();
+
       document.getElementById("admin-title").textContent = t.adminTitle;
       document.getElementById("dev-photo-input").placeholder = t.phDevPhoto;
       document.getElementById("save-dev-photo-btn").textContent = t.saveBtn;
@@ -1375,7 +1513,46 @@
           if (inp && !inp.value) inp.value = url;
         }
       });
+
+      onSnapshot(doc(db, "settings", "telegram_stats"), (snap) => {
+        if (snap.exists()) {
+          const d = snap.data();
+          channelSubscribersCount = Math.max(0, Math.floor(Number(d.channelSubscribers) || 0));
+          groupMembersCount = Math.max(0, Math.floor(Number(d.groupMembers) || 0));
+          renderTgStats();
+        }
+      });
     }
+
+    document.getElementById("ch-dec-btn").addEventListener("click", () => {
+      const next = Math.max(0, channelSubscribersCount - 1);
+      document.getElementById("channel-subs-input").value = String(next);
+      persistTgStats(next, groupMembersCount);
+    });
+
+    document.getElementById("ch-inc-btn").addEventListener("click", () => {
+      const next = channelSubscribersCount + 1;
+      document.getElementById("channel-subs-input").value = String(next);
+      persistTgStats(next, groupMembersCount);
+    });
+
+    document.getElementById("gr-dec-btn").addEventListener("click", () => {
+      const next = Math.max(0, groupMembersCount - 1);
+      document.getElementById("group-members-input").value = String(next);
+      persistTgStats(channelSubscribersCount, next);
+    });
+
+    document.getElementById("gr-inc-btn").addEventListener("click", () => {
+      const next = groupMembersCount + 1;
+      document.getElementById("group-members-input").value = String(next);
+      persistTgStats(channelSubscribersCount, next);
+    });
+
+    document.getElementById("save-tg-stats-btn").addEventListener("click", () => {
+      const chVal = document.getElementById("channel-subs-input").value;
+      const grVal = document.getElementById("group-members-input").value;
+      persistTgStats(chVal, grVal);
+    });
 
     document.getElementById("send-feedback-btn").addEventListener("click", async () => {
       const t = i18n[getLang()] || i18n.uz;
