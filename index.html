@@ -183,7 +183,7 @@
       gap: 10px;
     }
 
-    input {
+    input, textarea {
       width: 100%;
       padding: 11px 13px;
       border-radius: 11px;
@@ -191,10 +191,16 @@
       background: var(--bg);
       color: var(--text);
       font-size: 14px;
+      font-family: inherit;
       outline: none;
     }
 
-    input:focus { border-color: var(--accent); }
+    textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    input:focus, textarea:focus { border-color: var(--accent); }
 
     .btn {
       display: inline-block;
@@ -344,7 +350,7 @@
       margin-left: 6px;
     }
 
-    .admin-box {
+    .admin-box, .feedback-box {
       border: 1px dashed var(--accent);
       background: var(--pill-bg);
       border-radius: 16px;
@@ -352,11 +358,11 @@
       margin-bottom: 20px;
     }
 
-    .admin-box h2 { margin: 0 0 12px; font-size: 16px; }
+    .admin-box h2, .feedback-box h2 { margin: 0 0 12px; font-size: 16px; }
     .admin-box h3 { margin: 16px 0 8px; font-size: 14px; }
     .grid-inputs { display: grid; gap: 10px; }
 
-    .users-list {
+    .users-list, .messages-list {
       display: grid;
       gap: 8px;
       margin-top: 8px;
@@ -373,6 +379,38 @@
       padding: 9px 12px;
       font-size: 12.5px;
       flex-wrap: wrap;
+    }
+
+    .msg-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .msg-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .msg-sender {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .msg-body {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
     }
 
     .user-row-email {
@@ -417,7 +455,7 @@
       font-weight: 600;
     }
 
-    .apk-list { display: grid; gap: 12px; }
+    .apk-list { display: grid; gap: 12px; margin-bottom: 20px; }
 
     .apk-item {
       background: var(--pill-bg);
@@ -545,12 +583,28 @@
 
         <h3 id="users-heading">Tizimdagi foydalanuvchilar (Email)</h3>
         <div class="users-list" id="users-list"></div>
+
+        <h3 id="admin-msgs-heading">Foydalanuvchilardan kelgan xabarlar</h3>
+        <div class="messages-list" id="admin-messages-list"></div>
       </div>
 
       <h1 id="site-title">Ilovalar (APK)</h1>
       <p class="subtitle" id="site-sub">Kerakli ilovani tanlab yuklab oling.</p>
 
       <div class="apk-list" id="apk-list"></div>
+
+      <div class="feedback-box" id="user-feedback-box">
+        <h2 id="feedback-title">Adminga xabar / so‘rov yuborish</h2>
+        <div class="grid-inputs">
+          <textarea
+            id="feedback-input"
+            placeholder="Sizga qanday APK kerak, nimani o‘zgartirish kerak yoki boshqa fikrlaringizni yozing..."
+          ></textarea>
+          <button type="button" class="btn" id="send-feedback-btn">Adminga yuborish</button>
+          <div class="info-text hidden" id="feedback-info"></div>
+          <div class="error-text hidden" id="feedback-error"></div>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -607,6 +661,7 @@
     let authMode = "login";
     let appsCache = [];
     let usersCache = [];
+    let messagesCache = [];
     let confirmationResult = null;
     let recaptchaVerifier = null;
 
@@ -644,6 +699,13 @@
         addBtn: "Qo‘shish va Bulutga Saqlash",
         usersHeading: "Tizimdagi foydalanuvchilar (Email)",
         emptyUsers: "Hozircha foydalanuvchi qayd etilmagan.",
+        adminMsgsHeading: "Foydalanuvchilardan kelgan xabarlar",
+        emptyMsgs: "Hozircha xabar kelmagan.",
+        feedbackTitle: "Adminga xabar / so‘rov yuborish",
+        phFeedback: "Sizga qanday APK kerak, nimani o‘zgartirish kerak yoki boshqa fikrlaringizni yozing...",
+        sendFeedbackBtn: "Adminga yuborish",
+        feedbackSent: "Xabaringiz adminga yuborildi!",
+        feedbackEmpty: "Iltimos, avval biror narsa yozing.",
         siteTitle: "Ilovalar (APK)",
         siteSub: "Kerakli ilovani tanlab yuklab oling.",
         dlBtn: "⬇ Yuklab olish",
@@ -683,6 +745,13 @@
         addBtn: "Add & Save to Cloud",
         usersHeading: "Registered Users (Email)",
         emptyUsers: "No users recorded yet.",
+        adminMsgsHeading: "Messages from Users",
+        emptyMsgs: "No messages yet.",
+        feedbackTitle: "Send a Message / Request to Admin",
+        phFeedback: "Write what APK you need, suggestions, or anything else...",
+        sendFeedbackBtn: "Send to Admin",
+        feedbackSent: "Your message has been sent to the admin!",
+        feedbackEmpty: "Please write a message first.",
         siteTitle: "Apps (APK)",
         siteSub: "Choose an app to download.",
         dlBtn: "⬇ Download",
@@ -722,6 +791,13 @@
         addBtn: "Добавить и сохранить в облако",
         usersHeading: "Пользователи в системе (Email)",
         emptyUsers: "Пользователи пока не записаны.",
+        adminMsgsHeading: "Сообщения от пользователей",
+        emptyMsgs: "Сообщений пока нет.",
+        feedbackTitle: "Написать админу запрос или отзыв",
+        phFeedback: "Напишите, какой APK вам нужен, предложения или другое сообщение...",
+        sendFeedbackBtn: "Отправить админу",
+        feedbackSent: "Ваше сообщение отправлено админу!",
+        feedbackEmpty: "Пожалуйста, сначала напишите сообщение.",
         siteTitle: "Приложения (APK)",
         siteSub: "Выберите приложение для скачивания.",
         dlBtn: "⬇ Скачать",
@@ -804,6 +880,56 @@
           { merge: true }
         );
       } catch (_) {}
+    }
+
+    function formatMsgDate(ts) {
+      if (!ts || !ts.toDate) return "";
+      try {
+        return ts.toDate().toLocaleString();
+      } catch (_) {
+        return "";
+      }
+    }
+
+    function renderMessages() {
+      const t = i18n[getLang()] || i18n.uz;
+      const listEl = document.getElementById("admin-messages-list");
+      if (!listEl || !isAdminUser()) return;
+
+      listEl.innerHTML = "";
+      if (messagesCache.length === 0) {
+        listEl.innerHTML = `<div class="user-row"><span class="user-row-meta">${t.emptyMsgs}</span></div>`;
+        return;
+      }
+
+      messagesCache.forEach(m => {
+        const card = document.createElement("div");
+        card.className = "msg-card";
+        const dateStr = formatMsgDate(m.createdAt);
+        card.innerHTML = `
+          <div class="msg-top">
+            <span class="msg-sender">${escapeHtml(m.sender || "user")}</span>
+            <span>${escapeHtml(dateStr)}</span>
+          </div>
+          <p class="msg-body">${escapeHtml(m.text)}</p>
+          <div style="display:flex; justify-content:flex-end;">
+            <button type="button" class="btn-danger" data-del-msg="${escapeHtml(m.docId)}">${t.delBtn}</button>
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+
+      listEl.querySelectorAll("[data-del-msg]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          try {
+            await deleteDoc(doc(db, "messages", btn.dataset.delMsg));
+          } catch (err) {
+            const errEl = document.getElementById("admin-error");
+            errEl.textContent = err.message || "O‘chirishda xatolik.";
+            errEl.classList.remove("hidden");
+          }
+        });
+      });
     }
 
     function renderUsers() {
@@ -906,6 +1032,11 @@
       document.getElementById("new-file").placeholder = t.phFile;
       document.getElementById("add-apk-btn").textContent = t.addBtn;
       document.getElementById("users-heading").textContent = t.usersHeading;
+      document.getElementById("admin-msgs-heading").textContent = t.adminMsgsHeading;
+
+      document.getElementById("feedback-title").textContent = t.feedbackTitle;
+      document.getElementById("feedback-input").placeholder = t.phFeedback;
+      document.getElementById("send-feedback-btn").textContent = t.sendFeedbackBtn;
 
       document.getElementById("site-title").textContent = t.siteTitle;
       document.getElementById("site-sub").textContent = t.siteSub;
@@ -918,6 +1049,7 @@
       const mainScreen = document.getElementById("main-screen");
       const adminPanel = document.getElementById("admin-panel");
       const adminBadge = document.getElementById("admin-badge");
+      const feedbackBox = document.getElementById("user-feedback-box");
 
       if (!verifiedEmail) {
         loginScreen.classList.remove("hidden");
@@ -930,12 +1062,15 @@
         if (isAdminUser()) {
           adminPanel.classList.remove("hidden");
           adminBadge.classList.remove("hidden");
+          feedbackBox.classList.add("hidden");
         } else {
           adminPanel.classList.add("hidden");
           adminBadge.classList.add("hidden");
+          feedbackBox.classList.remove("hidden");
         }
         renderApps();
         renderUsers();
+        renderMessages();
       }
     }
 
@@ -963,6 +1098,16 @@
         renderUsers();
       });
 
+      const mq = query(collection(db, "messages"), orderBy("createdAt", "desc"));
+      onSnapshot(
+        mq,
+        (snap) => {
+          messagesCache = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
+          renderMessages();
+        },
+        (_) => {}
+      );
+
       onSnapshot(doc(db, "settings", "profile"), (snap) => {
         if (snap.exists() && snap.data().avatarUrl) {
           const url = snap.data().avatarUrl;
@@ -972,6 +1117,36 @@
         }
       });
     }
+
+    document.getElementById("send-feedback-btn").addEventListener("click", async () => {
+      const t = i18n[getLang()] || i18n.uz;
+      const inputEl = document.getElementById("feedback-input");
+      const errEl = document.getElementById("feedback-error");
+      const infoEl = document.getElementById("feedback-info");
+      errEl.classList.add("hidden");
+      infoEl.classList.add("hidden");
+
+      const text = inputEl.value.trim();
+      if (!text) {
+        errEl.textContent = t.feedbackEmpty;
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      try {
+        await addDoc(collection(db, "messages"), {
+          sender: verifiedEmail || "user",
+          text,
+          createdAt: serverTimestamp()
+        });
+        inputEl.value = "";
+        infoEl.textContent = t.feedbackSent;
+        infoEl.classList.remove("hidden");
+      } catch (err) {
+        errEl.textContent = err.message || "Xabar yuborishda xatolik.";
+        errEl.classList.remove("hidden");
+      }
+    });
 
     async function handlePasswordAuth() {
       const t = i18n[getLang()] || i18n.uz;
