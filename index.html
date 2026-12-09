@@ -62,7 +62,7 @@
 
     .container {
       width: 100%;
-      max-width: 540px;
+      max-width: 560px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 20px;
@@ -75,7 +75,7 @@
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
@@ -109,20 +109,73 @@
       font-weight: 600;
     }
 
-    .hidden { display: none !important; }
-
-    h1 {
-      margin: 0 0 8px;
-      font-size: 24px;
-      text-align: center;
+    .dev-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--pill-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
     }
 
+    .dev-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      background: var(--bg);
+      flex-shrink: 0;
+    }
+
+    .dev-meta { min-width: 0; }
+    .dev-name { font-size: 14px; font-weight: 700; margin: 0 0 2px; }
+    .dev-role { font-size: 12px; color: var(--muted); margin: 0; }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+      background: var(--pill-bg);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .auth-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .auth-tab.active {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .hidden { display: none !important; }
+
+    h1 { margin: 0 0 8px; font-size: 24px; text-align: center; }
+
     .subtitle {
-      margin: 0 0 20px;
+      margin: 0 0 18px;
       color: var(--muted);
       text-align: center;
       font-size: 14.5px;
       line-height: 1.5;
+    }
+
+    .form-stack {
+      display: grid;
+      gap: 10px;
     }
 
     input {
@@ -136,9 +189,7 @@
       outline: none;
     }
 
-    input:focus {
-      border-color: var(--accent);
-    }
+    input:focus { border-color: var(--accent); }
 
     .btn {
       display: inline-block;
@@ -160,9 +211,73 @@
       transform: translateY(-1px);
     }
 
-    .btn-full {
+    .btn-secondary {
       width: 100%;
+      border: 1px solid var(--border);
+      background: var(--pill-bg);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover { border-color: var(--accent); }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 16px 0;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .providers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn-provider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--pill-bg);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-provider:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .phone-box {
       margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--pill-bg);
+      display: grid;
+      gap: 8px;
     }
 
     .btn-ghost {
@@ -185,11 +300,20 @@
       cursor: pointer;
     }
 
+    .info-text {
+      color: var(--accent);
+      font-size: 13px;
+      margin-top: 10px;
+      text-align: center;
+      line-height: 1.45;
+    }
+
     .error-text {
       color: #f87171;
       font-size: 13px;
-      margin-top: 8px;
+      margin-top: 10px;
       text-align: center;
+      line-height: 1.45;
     }
 
     .user-bar {
@@ -223,20 +347,42 @@
       margin-bottom: 20px;
     }
 
-    .admin-box h2 {
-      margin: 0 0 12px;
-      font-size: 16px;
+    .admin-box h2 { margin: 0 0 12px; font-size: 16px; }
+    .grid-inputs { display: grid; gap: 10px; }
+
+    .drop-zone {
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      padding: 16px 14px;
+      text-align: center;
+      background: var(--bg);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
     }
 
-    .grid-inputs {
-      display: grid;
-      gap: 10px;
+    .drop-zone:hover,
+    .drop-zone.dragover {
+      border-color: var(--accent);
+      background: var(--pill-bg);
+      transform: translateY(-1px);
     }
 
-    .apk-list {
-      display: grid;
-      gap: 12px;
+    .drop-zone p { margin: 0 0 6px; font-size: 13.5px; font-weight: 600; }
+    .drop-zone small { display: block; font-size: 12px; color: var(--muted); }
+
+    .selected-file-pill {
+      margin-top: 8px;
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
     }
+
+    .apk-list { display: grid; gap: 12px; }
 
     .apk-item {
       background: var(--pill-bg);
@@ -250,32 +396,15 @@
       flex-wrap: wrap;
     }
 
-    .apk-info h3 {
-      margin: 0 0 4px;
-      font-size: 16px;
-    }
+    .apk-info h3 { margin: 0 0 4px; font-size: 16px; }
+    .apk-info p { margin: 0 0 4px; font-size: 13px; color: var(--muted); }
+    .apk-info small { font-size: 11.5px; color: var(--muted); }
 
-    .apk-info p {
-      margin: 0 0 4px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .apk-info small {
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-
-    .apk-actions {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
+    .apk-actions { display: flex; gap: 8px; align-items: center; }
   </style>
 </head>
 <body>
   <main class="container">
-    <!-- Yuqori panel: Dizayn va Til -->
     <div class="topbar">
       <div class="control-group">
         <span class="group-label" id="lbl-theme">Dizayn:</span>
@@ -292,18 +421,60 @@
       </div>
     </div>
 
-    <!-- 1-BOSQICH: Boshida Email kiritish -->
+    <div class="dev-card">
+      <img
+        id="dev-avatar"
+        class="dev-avatar"
+        alt="Dasturchi rasmi"
+        src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><rect width='80' height='80' rx='40' fill='%231e293b'/><circle cx='40' cy='31' r='14' fill='%2322c55e'/><path d='M16 68c2-13 12-21 24-21s22 8 24 21' fill='%2322c55e'/></svg>"
+      />
+      <div class="dev-meta">
+        <p class="dev-name" id="dev-name">Bunyodbek</p>
+        <p class="dev-role" id="dev-role">Android &amp; Robotics Developer</p>
+      </div>
+    </div>
+
     <section id="login-screen">
-      <h1 id="login-title">Xush kelibsiz</h1>
-      <p class="subtitle" id="login-sub">
-        Davom etish uchun emailingizni kiriting. Admin emaili kiritilsa, boshqaruv paneli ochiladi.
+      <h1 id="auth-main-title">Hisobga kirish</h1>
+      <p class="subtitle" id="auth-main-sub">
+        Email va parol orqali kiring yoki yangi hisob yarating.
       </p>
-      <input type="email" id="login-email" placeholder="email@example.com" />
-      <button type="button" class="btn btn-full" id="login-btn">Kirish</button>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tab-login">Kirish</button>
+        <button type="button" class="auth-tab" id="tab-register">Ro‘yxatdan o‘tish</button>
+      </div>
+
+      <div class="form-stack">
+        <input type="email" id="login-email" placeholder="email@example.com" />
+        <input type="password" id="login-password" placeholder="Parol (kamida 6 belgi)" />
+        <input type="password" id="register-password-confirm" class="hidden" placeholder="Parolni qayta kiriting" />
+        <button type="button" class="btn" id="pass-auth-btn">Kirish</button>
+        <button type="button" class="btn-secondary" id="email-link-btn">Pochtaga havola yuborish (Passwordless)</button>
+      </div>
+
+      <div class="divider"><span id="or-text">boshqa usullar bilan kirish</span></div>
+
+      <div class="providers-grid">
+        <button type="button" class="btn-provider" data-provider="google">Google</button>
+        <button type="button" class="btn-provider" data-provider="apple">Apple</button>
+        <button type="button" class="btn-provider" data-provider="gamecenter">Game Center</button>
+        <button type="button" class="btn-provider" data-provider="phone">Phone</button>
+        <button type="button" class="btn-provider" data-provider="anonymous">Anonymous</button>
+      </div>
+
+      <div class="phone-box hidden" id="phone-box">
+        <input type="tel" id="phone-input" placeholder="+998901234567" />
+        <button type="button" class="btn" id="send-sms-btn">SMS kod yuborish</button>
+        <div id="recaptcha-container"></div>
+        <input type="text" class="hidden" id="sms-code-input" placeholder="SMS kodni kiriting" />
+        <button type="button" class="btn hidden" id="verify-sms-btn">Kodni tasdiqlash</button>
+      </div>
+
+      <div class="info-text hidden" id="login-info"></div>
       <div class="error-text hidden" id="login-error"></div>
     </section>
 
-    <!-- 2-BOSQICH: Asosiy sayt va Admin panel -->
     <section id="main-screen" class="hidden">
       <div class="user-bar">
         <div>
@@ -313,15 +484,28 @@
         <button type="button" class="btn-ghost" id="logout-btn">Chiqish</button>
       </div>
 
-      <!-- Faqat ADMIN_EMAIL kirganda ko'rinadigan Qo'shish bo'limi -->
       <div class="admin-box hidden" id="admin-panel">
-        <h2 id="admin-title">+ Yangi APK qo‘shish</h2>
+        <h2 id="admin-title">+ Yangi APK qo‘shish (Barcha telefonlar uchun)</h2>
         <div class="grid-inputs">
-          <input type="text" id="new-name" placeholder="Ilova nomi (masalan: RC Controller)" />
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="dev-photo-input" placeholder="Dasturchi rasm fayli yoki havolasi (masalan: dev.jpg)" />
+            <button type="button" class="btn" id="save-dev-photo-btn">Saqlash</button>
+          </div>
+
+          <div class="drop-zone" id="drop-zone">
+            <input type="file" id="apk-file-input" accept=".apk,application/vnd.android.package-archive,*/*" class="hidden" />
+            <p id="drop-title">APK faylni shu yerga tortib tashlang yoki bosing</p>
+            <small id="drop-sub">Eslatma: haqiqiy .apk faylni GitHub repozitoriyasiga ham yuklang</small>
+            <span class="selected-file-pill hidden" id="selected-file-pill"></span>
+          </div>
+
+          <input type="text" id="new-name" placeholder="Ilova nomi" />
           <input type="text" id="new-desc" placeholder="Qisqacha izoh" />
           <input type="text" id="new-ver" placeholder="Versiya (masalan: v1.0)" />
-          <input type="text" id="new-file" placeholder="APK fayl nomi yoki havola (masalan: controller.apk)" />
-          <button type="button" class="btn" id="add-apk-btn">Qo‘shish va Saqlash</button>
+          <input type="text" id="new-file" placeholder="APK fayl nomi (masalan: controller.apk) yoki havola" />
+          <button type="button" class="btn" id="add-apk-btn">Qo‘shish va Bulutga Saqlash</button>
+          <div class="info-text hidden" id="admin-info"></div>
+          <div class="error-text hidden" id="admin-error"></div>
         </div>
       </div>
 
@@ -332,20 +516,60 @@
     </section>
   </main>
 
-  <script>
-    // YAGONA ADMIN EMAIL — o'zingizning emailingizni shu yerga yozing
-    const ADMIN_EMAIL = "admin@example.com";
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      sendSignInLinkToEmail,
+      isSignInWithEmailLink,
+      signInWithEmailLink,
+      GoogleAuthProvider,
+      OAuthProvider,
+      signInWithPopup,
+      signInAnonymously,
+      RecaptchaVerifier,
+      signInWithPhoneNumber,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      deleteDoc,
+      doc,
+      setDoc,
+      onSnapshot,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // Boshlang'ich tayyor ilova (birinchi marta ochilganda ko'rinadi)
-    const INITIAL_APPS = [
-      {
-        id: 1,
-        name: "Bluetooth RC Controller",
-        desc: "HC-05 / HC-06 robot mashina boshqaruv pulti",
-        ver: "v1.0",
-        file: "controller.apk"
-      }
-    ];
+    const ADMIN_EMAIL = "bunyodbek20162203@gmail.com";
+    const DEFAULT_DEV_AVATAR =
+      "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><rect width='80' height='80' rx='40' fill='%231e293b'/><circle cx='40' cy='31' r='14' fill='%2322c55e'/><path d='M16 68c2-13 12-21 24-21s22 8 24 21' fill='%2322c55e'/></svg>";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAyDbKMx869VCknIBB0SgI49bvE0uVB5gE",
+      authDomain: "appsinstall-4a0b5.firebaseapp.com",
+      projectId: "appsinstall-4a0b5",
+      storageBucket: "appsinstall-4a0b5.firebasestorage.app",
+      messagingSenderId: "118208179742",
+      appId: "1:118208179742:web:a9927e647c9ae7a9ee480f",
+      measurementId: "G-71556E1HP1"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let verifiedEmail = "";
+    let authMode = "login";
+    let appsCache = [];
+    let confirmationResult = null;
+    let recaptchaVerifier = null;
 
     const i18n = {
       uz: {
@@ -354,17 +578,31 @@
         tDark: "Tungi",
         tLight: "Yorug‘",
         tCyber: "Kiber",
-        loginTitle: "Xush kelibsiz",
-        loginSub: "Davom etish uchun emailingizni kiriting. Admin emaili kiritilsa, boshqaruv paneli ochiladi.",
-        loginBtn: "Kirish",
+        devRole: "Android & Robotics Developer",
+        authTitle: "Hisobga kirish",
+        authSub: "Email va parol orqali kiring yoki yangi hisob yarating.",
+        tabLogin: "Kirish",
+        tabRegister: "Ro‘yxatdan o‘tish",
+        phPass: "Parol (kamida 6 belgi)",
+        phPassConfirm: "Parolni qayta kiriting",
+        emailLinkBtn: "Pochtaga havola yuborish (Passwordless)",
+        orText: "boshqa usullar bilan kirish",
         loginErr: "Iltimos, to‘g‘ri email manzilini kiriting.",
+        passShortErr: "Parol kamida 6 ta belgidan iborat bo‘lishi kerak.",
+        passMismatchErr: "Parollar bir xil emas.",
+        regSuccess: "Hisob muvaffaqiyatli yaratildi!",
+        linkSent: (mail) => `Tasdiqlash havolasi ${mail} manziliga yuborildi. Pochtani (va Spam papkani) tekshiring.`,
         logout: "Chiqish",
-        adminTitle: "+ Yangi APK qo‘shish",
-        phName: "Ilova nomi (masalan: RC Controller)",
+        adminTitle: "+ Yangi APK qo‘shish (Barcha telefonlar uchun)",
+        phDevPhoto: "Dasturchi rasm fayli yoki havolasi (masalan: dev.jpg)",
+        saveBtn: "Saqlash",
+        dropTitle: "APK faylni shu yerga tortib tashlang yoki bosing",
+        dropSub: "Eslatma: haqiqiy .apk faylni GitHub repozitoriyasiga ham yuklang",
+        phName: "Ilova nomi",
         phDesc: "Qisqacha izoh",
         phVer: "Versiya (masalan: v1.0)",
-        phFile: "APK fayl nomi yoki havola (masalan: controller.apk)",
-        addBtn: "Qo‘shish va Saqlash",
+        phFile: "APK fayl nomi (masalan: controller.apk) yoki havola",
+        addBtn: "Qo‘shish va Bulutga Saqlash",
         siteTitle: "Ilovalar (APK)",
         siteSub: "Kerakli ilovani tanlab yuklab oling.",
         dlBtn: "⬇ Yuklab olish",
@@ -377,17 +615,31 @@
         tDark: "Dark",
         tLight: "Light",
         tCyber: "Cyber",
-        loginTitle: "Welcome",
-        loginSub: "Enter your email to continue. Entering the admin email unlocks the admin panel.",
-        loginBtn: "Continue",
+        devRole: "Android & Robotics Developer",
+        authTitle: "Account Access",
+        authSub: "Sign in with email & password or create a new account.",
+        tabLogin: "Sign In",
+        tabRegister: "Register",
+        phPass: "Password (min 6 chars)",
+        phPassConfirm: "Confirm password",
+        emailLinkBtn: "Send sign-in link (Passwordless)",
+        orText: "other sign-in methods",
         loginErr: "Please enter a valid email address.",
+        passShortErr: "Password must be at least 6 characters.",
+        passMismatchErr: "Passwords do not match.",
+        regSuccess: "Account created successfully!",
+        linkSent: (mail) => `Sign-in link sent to ${mail}. Check your inbox (and Spam folder).`,
         logout: "Log out",
-        adminTitle: "+ Add New APK",
-        phName: "App name (e.g. RC Controller)",
+        adminTitle: "+ Add New APK (Synced to all phones)",
+        phDevPhoto: "Developer image file or URL (e.g. dev.jpg)",
+        saveBtn: "Save",
+        dropTitle: "Drag & drop APK file here or click to choose",
+        dropSub: "Note: also upload the actual .apk file to your GitHub repo",
+        phName: "App name",
         phDesc: "Short description",
         phVer: "Version (e.g. v1.0)",
-        phFile: "APK file name or URL (e.g. controller.apk)",
-        addBtn: "Add & Save",
+        phFile: "APK file name (e.g. controller.apk) or URL",
+        addBtn: "Add & Save to Cloud",
         siteTitle: "Apps (APK)",
         siteSub: "Choose an app to download.",
         dlBtn: "⬇ Download",
@@ -400,17 +652,31 @@
         tDark: "Тёмная",
         tLight: "Светлая",
         tCyber: "Кибер",
-        loginTitle: "Добро пожаловать",
-        loginSub: "Введите email для входа. Если ввести email админа, откроется панель управления.",
-        loginBtn: "Войти",
+        devRole: "Android & Robotics Developer",
+        authTitle: "Вход в аккаунт",
+        authSub: "Войдите по email и паролю или создайте новый аккаунт.",
+        tabLogin: "Вход",
+        tabRegister: "Регистрация",
+        phPass: "Пароль (минимум 6 символов)",
+        phPassConfirm: "Повторите пароль",
+        emailLinkBtn: "Отправить ссылку на почту",
+        orText: "другие способы входа",
         loginErr: "Пожалуйста, введите корректный email.",
+        passShortErr: "Пароль должен содержать минимум 6 символов.",
+        passMismatchErr: "Пароли не совпадают.",
+        regSuccess: "Аккаунт успешно создан!",
+        linkSent: (mail) => `Ссылка для входа отправлена на ${mail}. Проверьте почту и папку Спам.`,
         logout: "Выйти",
-        adminTitle: "+ Добавить новый APK",
-        phName: "Название (например: RC Controller)",
+        adminTitle: "+ Добавить новый APK (Для всех телефонов)",
+        phDevPhoto: "Файл или ссылка фото разработчика (например: dev.jpg)",
+        saveBtn: "Сохранить",
+        dropTitle: "Перетащите APK-файл сюда или нажмите для выбора",
+        dropSub: "Примечание: загрузите сам .apk файл в репозиторий GitHub",
+        phName: "Название приложения",
         phDesc: "Краткое описание",
         phVer: "Версия (например: v1.0)",
-        phFile: "Имя APK-файла или ссылка (controller.apk)",
-        addBtn: "Добавить и сохранить",
+        phFile: "Имя APK-файла (например: controller.apk) или ссылка",
+        addBtn: "Добавить и сохранить в облако",
         siteTitle: "Приложения (APK)",
         siteSub: "Выберите приложение для скачивания.",
         dlBtn: "⬇ Скачать",
@@ -423,26 +689,16 @@
       return localStorage.getItem("site_lang") || "uz";
     }
 
-    function getApps() {
-      const saved = localStorage.getItem("saved_apks");
-      if (!saved) {
-        localStorage.setItem("saved_apks", JSON.stringify(INITIAL_APPS));
-        return INITIAL_APPS;
-      }
-      try {
-        return JSON.parse(saved);
-      } catch {
-        return INITIAL_APPS;
-      }
-    }
-
-    function saveApps(list) {
-      localStorage.setItem("saved_apks", JSON.stringify(list));
+    function applyDevAvatar(src) {
+      const img = document.getElementById("dev-avatar");
+      img.src = src && src.trim() ? src.trim() : DEFAULT_DEV_AVATAR;
+      img.onerror = () => {
+        img.src = DEFAULT_DEV_AVATAR;
+      };
     }
 
     function isAdminUser() {
-      const user = (localStorage.getItem("active_user_email") || "").trim().toLowerCase();
-      return user !== "" && user === ADMIN_EMAIL.trim().toLowerCase();
+      return verifiedEmail !== "" && verifiedEmail.toLowerCase() === ADMIN_EMAIL.trim().toLowerCase();
     }
 
     function applyTheme(theme) {
@@ -455,30 +711,64 @@
       localStorage.setItem("site_theme", theme);
     }
 
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function setPickedFile(file) {
+      if (!file) return;
+      const pill = document.getElementById("selected-file-pill");
+      const fileInput = document.getElementById("new-file");
+      const nameInput = document.getElementById("new-name");
+
+      const sizeMb = (file.size / (1024 * 1024)).toFixed(2);
+      pill.textContent = `${file.name} (${sizeMb} MB)`;
+      pill.classList.remove("hidden");
+
+      fileInput.value = file.name;
+      if (!nameInput.value.trim()) {
+        nameInput.value = file.name.replace(/\.apk$/i, "");
+      }
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      const t = i18n[getLang()] || i18n.uz;
+      document.getElementById("tab-login").classList.toggle("active", mode === "login");
+      document.getElementById("tab-register").classList.toggle("active", mode === "register");
+      document.getElementById("register-password-confirm").classList.toggle("hidden", mode !== "register");
+      document.getElementById("pass-auth-btn").textContent = mode === "login" ? t.tabLogin : t.tabRegister;
+      document.getElementById("login-error").classList.add("hidden");
+      document.getElementById("login-info").classList.add("hidden");
+    }
+
     function renderApps() {
       const t = i18n[getLang()] || i18n.uz;
       const listEl = document.getElementById("apk-list");
-      const apps = getApps();
       const admin = isAdminUser();
 
       listEl.innerHTML = "";
-      if (apps.length === 0) {
+      if (appsCache.length === 0) {
         listEl.innerHTML = `<p class="subtitle">${t.emptyList}</p>`;
         return;
       }
 
-      apps.forEach(app => {
+      appsCache.forEach(appItem => {
         const item = document.createElement("div");
         item.className = "apk-item";
         item.innerHTML = `
           <div class="apk-info">
-            <h3>${escapeHtml(app.name)}</h3>
-            <p>${escapeHtml(app.desc)}</p>
-            <small>${escapeHtml(app.ver)} • ${escapeHtml(app.file)}</small>
+            <h3>${escapeHtml(appItem.name)}</h3>
+            <p>${escapeHtml(appItem.desc)}</p>
+            <small>${escapeHtml(appItem.ver)} • ${escapeHtml(appItem.file)}</small>
           </div>
           <div class="apk-actions">
-            <a class="btn" href="${escapeHtml(app.file)}" download>${t.dlBtn}</a>
-            ${admin ? `<button type="button" class="btn-danger" data-del="${app.id}">${t.delBtn}</button>` : ""}
+            <a class="btn" href="${escapeHtml(appItem.file)}" download>${t.dlBtn}</a>
+            ${admin ? `<button type="button" class="btn-danger" data-del="${escapeHtml(appItem.docId)}">${t.delBtn}</button>` : ""}
           </div>
         `;
         listEl.appendChild(item);
@@ -486,22 +776,17 @@
 
       if (admin) {
         listEl.querySelectorAll("[data-del]").forEach(btn => {
-          btn.addEventListener("click", () => {
-            const id = Number(btn.dataset.del);
-            const updated = getApps().filter(a => a.id !== id);
-            saveApps(updated);
-            renderApps();
+          btn.addEventListener("click", async () => {
+            try {
+              await deleteDoc(doc(db, "apks", btn.dataset.del));
+            } catch (err) {
+              const errEl = document.getElementById("admin-error");
+              errEl.textContent = err.message || "O‘chirishda xatolik.";
+              errEl.classList.remove("hidden");
+            }
           });
         });
       }
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
     }
 
     function updateUI() {
@@ -514,13 +799,24 @@
       document.getElementById("t-dark").textContent = t.tDark;
       document.getElementById("t-light").textContent = t.tLight;
       document.getElementById("t-cyber").textContent = t.tCyber;
+      document.getElementById("dev-role").textContent = t.devRole;
 
-      document.getElementById("login-title").textContent = t.loginTitle;
-      document.getElementById("login-sub").textContent = t.loginSub;
-      document.getElementById("login-btn").textContent = t.loginBtn;
+      document.getElementById("auth-main-title").textContent = t.authTitle;
+      document.getElementById("auth-main-sub").textContent = t.authSub;
+      document.getElementById("tab-login").textContent = t.tabLogin;
+      document.getElementById("tab-register").textContent = t.tabRegister;
+      document.getElementById("login-password").placeholder = t.phPass;
+      document.getElementById("register-password-confirm").placeholder = t.phPassConfirm;
+      document.getElementById("pass-auth-btn").textContent = authMode === "login" ? t.tabLogin : t.tabRegister;
+      document.getElementById("email-link-btn").textContent = t.emailLinkBtn;
+      document.getElementById("or-text").textContent = t.orText;
       document.getElementById("logout-btn").textContent = t.logout;
 
       document.getElementById("admin-title").textContent = t.adminTitle;
+      document.getElementById("dev-photo-input").placeholder = t.phDevPhoto;
+      document.getElementById("save-dev-photo-btn").textContent = t.saveBtn;
+      document.getElementById("drop-title").textContent = t.dropTitle;
+      document.getElementById("drop-sub").textContent = t.dropSub;
       document.getElementById("new-name").placeholder = t.phName;
       document.getElementById("new-desc").placeholder = t.phDesc;
       document.getElementById("new-ver").placeholder = t.phVer;
@@ -534,19 +830,18 @@
         b.classList.toggle("active", b.dataset.lang === lang);
       });
 
-      const activeEmail = localStorage.getItem("active_user_email");
       const loginScreen = document.getElementById("login-screen");
       const mainScreen = document.getElementById("main-screen");
       const adminPanel = document.getElementById("admin-panel");
       const adminBadge = document.getElementById("admin-badge");
 
-      if (!activeEmail) {
+      if (!verifiedEmail) {
         loginScreen.classList.remove("hidden");
         mainScreen.classList.add("hidden");
       } else {
         loginScreen.classList.add("hidden");
         mainScreen.classList.remove("hidden");
-        document.getElementById("current-email").textContent = activeEmail;
+        document.getElementById("current-email").textContent = verifiedEmail;
 
         if (isAdminUser()) {
           adminPanel.classList.remove("hidden");
@@ -559,57 +854,311 @@
       }
     }
 
-    function handleLogin() {
-      const t = i18n[getLang()] || i18n.uz;
-      const val = document.getElementById("login-email").value.trim().toLowerCase();
-      const errEl = document.getElementById("login-error");
+    function startCloudSync() {
+      const q = query(collection(db, "apks"), orderBy("createdAt", "desc"));
+      onSnapshot(
+        q,
+        (snap) => {
+          appsCache = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
+          renderApps();
+        },
+        (err) => {
+          const errEl = document.getElementById("admin-error");
+          if (errEl) {
+            errEl.textContent = "Firestore xatosi (Firestore Database yoqilganini tekshiring): " + err.message;
+            errEl.classList.remove("hidden");
+          }
+        }
+      );
 
-      if (!val || !val.includes("@") || !val.includes(".")) {
+      onSnapshot(doc(db, "settings", "profile"), (snap) => {
+        if (snap.exists() && snap.data().avatarUrl) {
+          const url = snap.data().avatarUrl;
+          applyDevAvatar(url);
+          const inp = document.getElementById("dev-photo-input");
+          if (inp && !inp.value) inp.value = url;
+        }
+      });
+    }
+
+    async function handlePasswordAuth() {
+      const t = i18n[getLang()] || i18n.uz;
+      const email = document.getElementById("login-email").value.trim().toLowerCase();
+      const pass = document.getElementById("login-password").value;
+      const passConfirm = document.getElementById("register-password-confirm").value;
+      const errEl = document.getElementById("login-error");
+      const infoEl = document.getElementById("login-info");
+
+      errEl.classList.add("hidden");
+      infoEl.classList.add("hidden");
+
+      if (!email || !email.includes("@") || !email.includes(".")) {
         errEl.textContent = t.loginErr;
         errEl.classList.remove("hidden");
         return;
       }
 
-      errEl.classList.add("hidden");
-      localStorage.setItem("active_user_email", val);
-      updateUI();
+      if (!pass || pass.length < 6) {
+        errEl.textContent = t.passShortErr;
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      if (authMode === "register" && pass !== passConfirm) {
+        errEl.textContent = t.passMismatchErr;
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      try {
+        if (authMode === "register") {
+          await createUserWithEmailAndPassword(auth, email, pass);
+          infoEl.textContent = t.regSuccess;
+          infoEl.classList.remove("hidden");
+        } else {
+          await signInWithEmailAndPassword(auth, email, pass);
+        }
+      } catch (err) {
+        errEl.textContent = err.message || "Avtorizatsiyada xatolik yuz berdi.";
+        errEl.classList.remove("hidden");
+      }
     }
 
-    document.getElementById("login-btn").addEventListener("click", handleLogin);
-    document.getElementById("login-email").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") handleLogin();
+    async function completeEmailLinkSignIn() {
+      if (!isSignInWithEmailLink(auth, window.location.href)) return;
+
+      let emailForSignIn = window.localStorage.getItem("emailForSignIn") || "";
+      if (!emailForSignIn) {
+        emailForSignIn = window.prompt("Tasdiqlash uchun emailingizni qayta kiriting:") || "";
+      }
+      emailForSignIn = emailForSignIn.trim().toLowerCase();
+      if (!emailForSignIn) return;
+
+      try {
+        await signInWithEmailLink(auth, emailForSignIn, window.location.href);
+        window.localStorage.removeItem("emailForSignIn");
+        window.history.replaceState({}, document.title, window.location.pathname);
+      } catch (err) {
+        const errEl = document.getElementById("login-error");
+        errEl.textContent = err.message || "Havola eskirgan yoki noto‘g‘ri.";
+        errEl.classList.remove("hidden");
+      }
+    }
+
+    async function handleSendLink() {
+      const t = i18n[getLang()] || i18n.uz;
+      const email = document.getElementById("login-email").value.trim().toLowerCase();
+      const errEl = document.getElementById("login-error");
+      const infoEl = document.getElementById("login-info");
+
+      errEl.classList.add("hidden");
+      infoEl.classList.add("hidden");
+
+      if (!email || !email.includes("@") || !email.includes(".")) {
+        errEl.textContent = t.loginErr;
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      const actionCodeSettings = {
+        url: window.location.href.split("?")[0],
+        handleCodeInApp: true
+      };
+
+      try {
+        await sendSignInLinkToEmail(auth, email, actionCodeSettings);
+        window.localStorage.setItem("emailForSignIn", email);
+        infoEl.textContent = t.linkSent(email);
+        infoEl.classList.remove("hidden");
+      } catch (err) {
+        errEl.textContent = err.message || "Xat yuborishda xatolik yuz berdi.";
+        errEl.classList.remove("hidden");
+      }
+    }
+
+    function getProviderInstance(name) {
+      switch (name) {
+        case "google": return new GoogleAuthProvider();
+        case "apple": return new OAuthProvider("apple.com");
+        case "gamecenter": return new OAuthProvider("gc.apple.com");
+        default: return null;
+      }
+    }
+
+    async function handleProviderClick(name) {
+      const errEl = document.getElementById("login-error");
+      const infoEl = document.getElementById("login-info");
+      const phoneBox = document.getElementById("phone-box");
+      errEl.classList.add("hidden");
+      infoEl.classList.add("hidden");
+
+      if (name === "phone") {
+        phoneBox.classList.toggle("hidden");
+        if (!recaptchaVerifier) {
+          recaptchaVerifier = new RecaptchaVerifier(auth, "recaptcha-container", { size: "normal" });
+          await recaptchaVerifier.render();
+        }
+        return;
+      }
+
+      if (name === "anonymous") {
+        try {
+          await signInAnonymously(auth);
+        } catch (err) {
+          errEl.textContent = err.message;
+          errEl.classList.remove("hidden");
+        }
+        return;
+      }
+
+      const provider = getProviderInstance(name);
+      if (!provider) return;
+
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        errEl.textContent = err.message || "Kirishda xatolik yuz berdi.";
+        errEl.classList.remove("hidden");
+      }
+    }
+
+    document.getElementById("save-dev-photo-btn").addEventListener("click", async () => {
+      if (!isAdminUser()) return;
+      const val = document.getElementById("dev-photo-input").value.trim();
+      try {
+        await setDoc(doc(db, "settings", "profile"), { avatarUrl: val }, { merge: true });
+        applyDevAvatar(val);
+        const infoEl = document.getElementById("admin-info");
+        infoEl.textContent = "Dasturchi rasmi barcha qurilmalar uchun saqlandi!";
+        infoEl.classList.remove("hidden");
+      } catch (err) {
+        const errEl = document.getElementById("admin-error");
+        errEl.textContent = err.message;
+        errEl.classList.remove("hidden");
+      }
     });
 
-    document.getElementById("logout-btn").addEventListener("click", () => {
-      localStorage.removeItem("active_user_email");
-      document.getElementById("login-email").value = "";
-      updateUI();
+    const dropZone = document.getElementById("drop-zone");
+    const fileInputEl = document.getElementById("apk-file-input");
+
+    dropZone.addEventListener("click", () => fileInputEl.click());
+    fileInputEl.addEventListener("change", () => {
+      if (fileInputEl.files && fileInputEl.files[0]) {
+        setPickedFile(fileInputEl.files[0]);
+      }
     });
 
-    document.getElementById("add-apk-btn").addEventListener("click", () => {
+    ["dragenter", "dragover"].forEach(evt => {
+      dropZone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dropZone.classList.add("dragover");
+      });
+    });
+
+    ["dragleave", "drop"].forEach(evt => {
+      dropZone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dropZone.classList.remove("dragover");
+      });
+    });
+
+    dropZone.addEventListener("drop", (e) => {
+      const files = e.dataTransfer && e.dataTransfer.files;
+      if (files && files[0]) {
+        setPickedFile(files[0]);
+      }
+    });
+
+    document.getElementById("add-apk-btn").addEventListener("click", async () => {
       if (!isAdminUser()) return;
       const name = document.getElementById("new-name").value.trim();
       const desc = document.getElementById("new-desc").value.trim();
       const ver = document.getElementById("new-ver").value.trim() || "v1.0";
       const file = document.getElementById("new-file").value.trim();
+      const errEl = document.getElementById("admin-error");
+      const infoEl = document.getElementById("admin-info");
+      errEl.classList.add("hidden");
+      infoEl.classList.add("hidden");
 
       if (!name || !file) return;
 
-      const apps = getApps();
-      apps.unshift({
-        id: Date.now(),
-        name,
-        desc: desc || "Android APK",
-        ver,
-        file
-      });
-      saveApps(apps);
+      try {
+        await addDoc(collection(db, "apks"), {
+          name,
+          desc: desc || "Android APK",
+          ver,
+          file,
+          createdAt: serverTimestamp()
+        });
 
-      document.getElementById("new-name").value = "";
-      document.getElementById("new-desc").value = "";
-      document.getElementById("new-ver").value = "";
-      document.getElementById("new-file").value = "";
-      renderApps();
+        document.getElementById("new-name").value = "";
+        document.getElementById("new-desc").value = "";
+        document.getElementById("new-ver").value = "";
+        document.getElementById("new-file").value = "";
+        fileInputEl.value = "";
+        document.getElementById("selected-file-pill").classList.add("hidden");
+
+        infoEl.textContent = "Ilova bulutga saqlandi — endi barcha telefonlarda ko‘rinadi!";
+        infoEl.classList.remove("hidden");
+      } catch (err) {
+        errEl.textContent = "Saqlashda xatolik: " + err.message;
+        errEl.classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("tab-login").addEventListener("click", () => setAuthMode("login"));
+    document.getElementById("tab-register").addEventListener("click", () => setAuthMode("register"));
+    document.getElementById("pass-auth-btn").addEventListener("click", handlePasswordAuth);
+    document.getElementById("email-link-btn").addEventListener("click", handleSendLink);
+    document.getElementById("login-password").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") handlePasswordAuth();
+    });
+
+    document.getElementById("send-sms-btn").addEventListener("click", async () => {
+      const errEl = document.getElementById("login-error");
+      const infoEl = document.getElementById("login-info");
+      errEl.classList.add("hidden");
+      infoEl.classList.add("hidden");
+
+      const phoneNumber = document.getElementById("phone-input").value.trim();
+      if (!phoneNumber) return;
+
+      try {
+        confirmationResult = await signInWithPhoneNumber(auth, phoneNumber, recaptchaVerifier);
+        document.getElementById("sms-code-input").classList.remove("hidden");
+        document.getElementById("verify-sms-btn").classList.remove("hidden");
+        infoEl.textContent = "SMS kod yuborildi.";
+        infoEl.classList.remove("hidden");
+      } catch (err) {
+        errEl.textContent = err.message || "SMS yuborishda xatolik.";
+        errEl.classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("verify-sms-btn").addEventListener("click", async () => {
+      const errEl = document.getElementById("login-error");
+      errEl.classList.add("hidden");
+      const code = document.getElementById("sms-code-input").value.trim();
+      if (!confirmationResult || !code) return;
+
+      try {
+        await confirmationResult.confirm(code);
+      } catch (err) {
+        errEl.textContent = err.message || "Kod noto‘g‘ri.";
+        errEl.classList.remove("hidden");
+      }
+    });
+
+    document.querySelectorAll("[data-provider]").forEach(btn => {
+      btn.addEventListener("click", () => handleProviderClick(btn.dataset.provider));
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", async () => {
+      await signOut(auth);
+      verifiedEmail = "";
+      updateUI();
     });
 
     document.querySelectorAll("[data-theme]").forEach(btn => {
@@ -623,8 +1172,19 @@
       });
     });
 
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        verifiedEmail = (user.email || user.phoneNumber || (user.isAnonymous ? "anonymous@user" : "user")).trim().toLowerCase();
+      } else {
+        verifiedEmail = "";
+      }
+      updateUI();
+    });
+
     applyTheme(localStorage.getItem("site_theme") || "dark");
     updateUI();
+    startCloudSync();
+    completeEmailLinkSignIn();
   </script>
 </body>
 </html>
