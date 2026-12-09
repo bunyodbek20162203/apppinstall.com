@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>APK Hub — Yuklab Olish</title>
+  <title>APK &amp; EXE Hub — Yuklab Olish</title>
   <link
     rel="icon"
     type="image/svg+xml"
@@ -627,7 +627,7 @@
       </div>
 
       <div class="admin-box hidden" id="admin-panel">
-        <h2 id="admin-title">+ Yangi APK qo‘shish (Barcha telefonlar uchun)</h2>
+        <h2 id="admin-title">+ Yangi APK yoki EXE qo‘shish (Barcha qurilmalar uchun)</h2>
         <div class="grid-inputs">
           <div style="display:flex; gap:8px;">
             <input type="text" id="dev-photo-input" placeholder="Dasturchi rasm fayli yoki havolasi (masalan: dev.jpg)" />
@@ -635,16 +635,16 @@
           </div>
 
           <div class="drop-zone" id="drop-zone">
-            <input type="file" id="apk-file-input" accept=".apk,application/vnd.android.package-archive,*/*" class="hidden" />
-            <p id="drop-title">APK faylni shu yerga tortib tashlang yoki bosing</p>
-            <small id="drop-sub">Eslatma: haqiqiy .apk faylni GitHub repozitoriyasiga ham yuklang</small>
+            <input type="file" id="apk-file-input" accept=".apk,.exe,application/vnd.android.package-archive,application/x-msdownload,*/*" class="hidden" />
+            <p id="drop-title">APK yoki EXE faylni shu yerga tortib tashlang yoki bosing</p>
+            <small id="drop-sub">Eslatma: haqiqiy .apk yoki .exe faylni GitHub repozitoriyasiga ham yuklang</small>
             <span class="selected-file-pill hidden" id="selected-file-pill"></span>
           </div>
 
-          <input type="text" id="new-name" placeholder="Ilova nomi" />
+          <input type="text" id="new-name" placeholder="Ilova yoki dastur nomi" />
           <input type="text" id="new-desc" placeholder="Qisqacha izoh" />
           <input type="text" id="new-ver" placeholder="Versiya (masalan: v1.0)" />
-          <input type="text" id="new-file" placeholder="APK fayl nomi (masalan: controller.apk) yoki havola" />
+          <input type="text" id="new-file" placeholder="Fayl nomi (masalan: app.apk yoki setup.exe) yoki havola" />
           <button type="button" class="btn" id="add-apk-btn">Qo‘shish va Bulutga Saqlash</button>
           <div class="info-text hidden" id="admin-info"></div>
           <div class="error-text hidden" id="admin-error"></div>
@@ -657,8 +657,8 @@
         <div class="messages-list" id="admin-messages-list"></div>
       </div>
 
-      <h1 id="site-title">Ilovalar (APK)</h1>
-      <p class="subtitle" id="site-sub">Kerakli ilovani tanlab yuklab oling.</p>
+      <h1 id="site-title">Ilovalar (APK / EXE)</h1>
+      <p class="subtitle" id="site-sub">Kerakli APK yoki EXE faylni tanlab yuklab oling.</p>
 
       <div class="apk-list" id="apk-list"></div>
 
@@ -667,7 +667,7 @@
         <div class="grid-inputs">
           <textarea
             id="feedback-input"
-            placeholder="Sizga qanday APK kerak, nimani o‘zgartirish kerak yoki boshqa fikrlaringizni yozing..."
+            placeholder="Sizga qanday APK yoki EXE kerak, nimani o‘zgartirish kerak yoki boshqa fikrlaringizni yozing..."
           ></textarea>
           <button type="button" class="btn" id="send-feedback-btn">Adminga yuborish</button>
           <div class="info-text hidden" id="feedback-info"></div>
@@ -760,15 +760,15 @@
         regSuccess: "Hisob muvaffaqiyatli yaratildi!",
         linkSent: (mail) => `Tasdiqlash havolasi ${mail} manziliga yuborildi. Pochtani (va Spam papkani) tekshiring.`,
         logout: "Chiqish",
-        adminTitle: "+ Yangi APK qo‘shish (Barcha telefonlar uchun)",
+        adminTitle: "+ Yangi APK yoki EXE qo‘shish (Barcha qurilmalar uchun)",
         phDevPhoto: "Dasturchi rasm fayli yoki havolasi (masalan: dev.jpg)",
         saveBtn: "Saqlash",
-        dropTitle: "APK faylni shu yerga tortib tashlang yoki bosing",
-        dropSub: "Eslatma: haqiqiy .apk faylni GitHub repozitoriyasiga ham yuklang",
-        phName: "Ilova nomi",
+        dropTitle: "APK yoki EXE faylni shu yerga tortib tashlang yoki bosing",
+        dropSub: "Eslatma: haqiqiy .apk yoki .exe faylni GitHub repozitoriyasiga ham yuklang",
+        phName: "Ilova yoki dastur nomi",
         phDesc: "Qisqacha izoh",
         phVer: "Versiya (masalan: v1.0)",
-        phFile: "APK fayl nomi (masalan: controller.apk) yoki havola",
+        phFile: "Fayl nomi (masalan: app.apk yoki setup.exe) yoki havola",
         addBtn: "Qo‘shish va Bulutga Saqlash",
         usersHeading: "Tizimdagi foydalanuvchilar va Admin boshqaruvi",
         emptyUsers: "Hozircha foydalanuvchi qayd etilmagan.",
@@ -784,15 +784,15 @@
         myMsgsHeading: "Mening xabarlarim va Admin javoblari",
         emptyMyMsgs: "Siz hali xabar yubormagansiz.",
         feedbackTitle: "Adminga xabar / so‘rov yuborish",
-        phFeedback: "Sizga qanday APK kerak, nimani o‘zgartirish kerak yoki boshqa fikrlaringizni yozing...",
+        phFeedback: "Sizga qanday APK yoki EXE kerak, nimani o‘zgartirish kerak yoki boshqa fikrlaringizni yozing...",
         sendFeedbackBtn: "Adminga yuborish",
         feedbackSent: "Xabaringiz adminga yuborildi!",
         feedbackEmpty: "Iltimos, avval biror narsa yozing.",
-        siteTitle: "Ilovalar (APK)",
-        siteSub: "Kerakli ilovani tanlab yuklab oling.",
+        siteTitle: "Ilovalar (APK / EXE)",
+        siteSub: "Kerakli APK yoki EXE faylni tanlab yuklab oling.",
         dlBtn: "⬇ Yuklab olish",
         delBtn: "O‘chirish",
-        emptyList: "Hozircha ilova qo‘shilmagan."
+        emptyList: "Hozircha fayl qo‘shilmagan."
       },
       en: {
         lblTheme: "Theme:",
@@ -815,15 +815,15 @@
         regSuccess: "Account created successfully!",
         linkSent: (mail) => `Sign-in link sent to ${mail}. Check your inbox (and Spam folder).`,
         logout: "Log out",
-        adminTitle: "+ Add New APK (Synced to all phones)",
+        adminTitle: "+ Add New APK or EXE (Synced to all devices)",
         phDevPhoto: "Developer image file or URL (e.g. dev.jpg)",
         saveBtn: "Save",
-        dropTitle: "Drag & drop APK file here or click to choose",
-        dropSub: "Note: also upload the actual .apk file to your GitHub repo",
-        phName: "App name",
+        dropTitle: "Drag & drop APK or EXE file here or click to choose",
+        dropSub: "Note: also upload the actual .apk or .exe file to your GitHub repo",
+        phName: "App or program name",
         phDesc: "Short description",
         phVer: "Version (e.g. v1.0)",
-        phFile: "APK file name (e.g. controller.apk) or URL",
+        phFile: "File name (e.g. app.apk or setup.exe) or URL",
         addBtn: "Add & Save to Cloud",
         usersHeading: "Registered Users & Admin Management",
         emptyUsers: "No users recorded yet.",
@@ -839,15 +839,15 @@
         myMsgsHeading: "My Messages & Admin Replies",
         emptyMyMsgs: "You haven't sent any messages yet.",
         feedbackTitle: "Send a Message / Request to Admin",
-        phFeedback: "Write what APK you need, suggestions, or anything else...",
+        phFeedback: "Write what APK or EXE you need, suggestions, or anything else...",
         sendFeedbackBtn: "Send to Admin",
         feedbackSent: "Your message has been sent to the admin!",
         feedbackEmpty: "Please write a message first.",
-        siteTitle: "Apps (APK)",
-        siteSub: "Choose an app to download.",
+        siteTitle: "Apps & Programs (APK / EXE)",
+        siteSub: "Choose an APK or EXE file to download.",
         dlBtn: "⬇ Download",
         delBtn: "Delete",
-        emptyList: "No apps added yet."
+        emptyList: "No files added yet."
       },
       ru: {
         lblTheme: "Тема:",
@@ -870,15 +870,15 @@
         regSuccess: "Аккаунт успешно создан!",
         linkSent: (mail) => `Ссылка для входа отправлена на ${mail}. Проверьте почту и папку Спам.`,
         logout: "Выйти",
-        adminTitle: "+ Добавить новый APK (Для всех телефонов)",
+        adminTitle: "+ Добавить новый APK или EXE (Для всех устройств)",
         phDevPhoto: "Файл или ссылка фото разработчика (например: dev.jpg)",
         saveBtn: "Сохранить",
-        dropTitle: "Перетащите APK-файл сюда или нажмите для выбора",
-        dropSub: "Примечание: загрузите сам .apk файл в репозиторий GitHub",
-        phName: "Название приложения",
+        dropTitle: "Перетащите APK или EXE файл сюда или нажмите для выбора",
+        dropSub: "Примечание: загрузите сам .apk или .exe файл в репозиторий GitHub",
+        phName: "Название приложения или программы",
         phDesc: "Краткое описание",
         phVer: "Версия (например: v1.0)",
-        phFile: "Имя APK-файла (например: controller.apk) или ссылка",
+        phFile: "Имя файла (например: app.apk или setup.exe) или ссылка",
         addBtn: "Добавить и сохранить в облако",
         usersHeading: "Пользователи и управление админами",
         emptyUsers: "Пользователи пока не записаны.",
@@ -894,15 +894,15 @@
         myMsgsHeading: "Мои сообщения и ответы админа",
         emptyMyMsgs: "Вы ещё не отправляли сообщений.",
         feedbackTitle: "Написать админу запрос или отзыв",
-        phFeedback: "Напишите, какой APK вам нужен, предложения или другое сообщение...",
+        phFeedback: "Напишите, какой APK или EXE вам нужен, предложения или другое сообщение...",
         sendFeedbackBtn: "Отправить админу",
         feedbackSent: "Ваше сообщение отправлено админу!",
         feedbackEmpty: "Пожалуйста, сначала напишите сообщение.",
-        siteTitle: "Приложения (APK)",
-        siteSub: "Выберите приложение для скачивания.",
+        siteTitle: "Приложения и программы (APK / EXE)",
+        siteSub: "Выберите APK или EXE файл для скачивания.",
         dlBtn: "⬇ Скачать",
         delBtn: "Удалить",
-        emptyList: "Приложения пока не добавлены."
+        emptyList: "Файлы пока не добавлены."
       }
     };
 
@@ -959,7 +959,7 @@
 
       fileInput.value = file.name;
       if (!nameInput.value.trim()) {
-        nameInput.value = file.name.replace(/\.apk$/i, "");
+        nameInput.value = file.name.replace(/\.(apk|exe)$/i, "");
       }
     }
 
@@ -1558,7 +1558,7 @@
       try {
         await addDoc(collection(db, "apks"), {
           name,
-          desc: desc || "Android APK",
+          desc: desc || "APK / EXE",
           ver,
           file,
           createdAt: serverTimestamp()
@@ -1571,7 +1571,7 @@
         fileInputEl.value = "";
         document.getElementById("selected-file-pill").classList.add("hidden");
 
-        infoEl.textContent = "Ilova bulutga saqlandi — endi barcha telefonlarda ko‘rinadi!";
+        infoEl.textContent = "Fayl bulutga saqlandi — endi barcha qurilmalarda ko‘rinadi!";
         infoEl.classList.remove("hidden");
       } catch (err) {
         errEl.textContent = "Saqlashda xatolik: " + err.message;
