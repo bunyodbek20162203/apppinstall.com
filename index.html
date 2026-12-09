@@ -67,7 +67,7 @@
 
     .container {
       width: 100%;
-      max-width: 560px;
+      max-width: 580px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 20px;
@@ -200,6 +200,12 @@
       resize: vertical;
     }
 
+    .reply-textarea {
+      min-height: 64px;
+      font-size: 13px;
+      padding: 9px 11px;
+    }
+
     input:focus, textarea:focus { border-color: var(--accent); }
 
     .btn {
@@ -220,6 +226,21 @@
     .btn:hover {
       background: var(--accent-hover);
       transform: translateY(-1px);
+    }
+
+    .btn-sm {
+      border: none;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 700;
+      font-size: 11.5px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-sm:hover {
+      background: var(--accent-hover);
     }
 
     .btn-secondary {
@@ -311,6 +332,17 @@
       cursor: pointer;
     }
 
+    .btn-danger-sm {
+      border: none;
+      background: var(--danger);
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
     .info-text {
       color: var(--accent);
       font-size: 13px;
@@ -359,12 +391,12 @@
     }
 
     .admin-box h2, .feedback-box h2 { margin: 0 0 12px; font-size: 16px; }
-    .admin-box h3 { margin: 16px 0 8px; font-size: 14px; }
+    .admin-box h3, .feedback-box h3 { margin: 16px 0 8px; font-size: 14px; }
     .grid-inputs { display: grid; gap: 10px; }
 
     .users-list, .messages-list {
       display: grid;
-      gap: 8px;
+      gap: 10px;
       margin-top: 8px;
     }
 
@@ -381,13 +413,19 @@
       flex-wrap: wrap;
     }
 
+    .user-row-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .msg-card {
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 11px 13px;
       display: grid;
-      gap: 6px;
+      gap: 8px;
     }
 
     .msg-top {
@@ -413,6 +451,36 @@
       word-break: break-word;
     }
 
+    .admin-reply-box {
+      background: var(--pill-bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .admin-reply-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    .reply-form {
+      display: grid;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .msg-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .user-row-email {
       font-weight: 600;
       word-break: break-all;
@@ -421,6 +489,7 @@
     .user-row-meta {
       color: var(--muted);
       font-size: 11.5px;
+      font-weight: 600;
     }
 
     .drop-zone {
@@ -581,7 +650,7 @@
           <div class="error-text hidden" id="admin-error"></div>
         </div>
 
-        <h3 id="users-heading">Tizimdagi foydalanuvchilar (Email)</h3>
+        <h3 id="users-heading">Tizimdagi foydalanuvchilar va Admin boshqaruvi</h3>
         <div class="users-list" id="users-list"></div>
 
         <h3 id="admin-msgs-heading">Foydalanuvchilardan kelgan xabarlar</h3>
@@ -604,6 +673,9 @@
           <div class="info-text hidden" id="feedback-info"></div>
           <div class="error-text hidden" id="feedback-error"></div>
         </div>
+
+        <h3 id="my-msgs-heading">Mening xabarlarim va Admin javoblari</h3>
+        <div class="messages-list" id="user-messages-list"></div>
       </div>
     </section>
   </main>
@@ -633,13 +705,14 @@
       deleteDoc,
       doc,
       setDoc,
+      updateDoc,
       onSnapshot,
       query,
       orderBy,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    const ADMIN_EMAIL = "bunyodbek20162203@gmail.com";
+    const SUPER_ADMIN_EMAIL = "bunyodbek20162203@gmail.com";
     const DEFAULT_DEV_AVATAR =
       "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><rect width='80' height='80' rx='40' fill='%231e293b'/><circle cx='40' cy='31' r='14' fill='%2322c55e'/><path d='M16 68c2-13 12-21 24-21s22 8 24 21' fill='%2322c55e'/></svg>";
 
@@ -658,6 +731,7 @@
     const db = getFirestore(app);
 
     let verifiedEmail = "";
+    let currentUserUid = "";
     let authMode = "login";
     let appsCache = [];
     let usersCache = [];
@@ -697,10 +771,19 @@
         phVer: "Versiya (masalan: v1.0)",
         phFile: "APK fayl nomi (masalan: controller.apk) yoki havola",
         addBtn: "Qo‘shish va Bulutga Saqlash",
-        usersHeading: "Tizimdagi foydalanuvchilar (Email)",
+        usersHeading: "Tizimdagi foydalanuvchilar va Admin boshqaruvi",
         emptyUsers: "Hozircha foydalanuvchi qayd etilmagan.",
+        makeAdminBtn: "Admin qilish",
+        revokeAdminBtn: "Adminlikni olish",
+        superAdminTag: "ASOSIY ADMIN",
         adminMsgsHeading: "Foydalanuvchilardan kelgan xabarlar",
         emptyMsgs: "Hozircha xabar kelmagan.",
+        phReply: "Foydalanuvchiga javob yozing...",
+        sendReplyBtn: "Javobni saqlash",
+        replySaved: "Javob saqlandi!",
+        adminLabel: "Admin javobi:",
+        myMsgsHeading: "Mening xabarlarim va Admin javoblari",
+        emptyMyMsgs: "Siz hali xabar yubormagansiz.",
         feedbackTitle: "Adminga xabar / so‘rov yuborish",
         phFeedback: "Sizga qanday APK kerak, nimani o‘zgartirish kerak yoki boshqa fikrlaringizni yozing...",
         sendFeedbackBtn: "Adminga yuborish",
@@ -743,10 +826,19 @@
         phVer: "Version (e.g. v1.0)",
         phFile: "APK file name (e.g. controller.apk) or URL",
         addBtn: "Add & Save to Cloud",
-        usersHeading: "Registered Users (Email)",
+        usersHeading: "Registered Users & Admin Management",
         emptyUsers: "No users recorded yet.",
+        makeAdminBtn: "Make Admin",
+        revokeAdminBtn: "Remove Admin",
+        superAdminTag: "MAIN ADMIN",
         adminMsgsHeading: "Messages from Users",
         emptyMsgs: "No messages yet.",
+        phReply: "Write a reply to this user...",
+        sendReplyBtn: "Save Reply",
+        replySaved: "Reply saved!",
+        adminLabel: "Admin reply:",
+        myMsgsHeading: "My Messages & Admin Replies",
+        emptyMyMsgs: "You haven't sent any messages yet.",
         feedbackTitle: "Send a Message / Request to Admin",
         phFeedback: "Write what APK you need, suggestions, or anything else...",
         sendFeedbackBtn: "Send to Admin",
@@ -789,10 +881,19 @@
         phVer: "Версия (например: v1.0)",
         phFile: "Имя APK-файла (например: controller.apk) или ссылка",
         addBtn: "Добавить и сохранить в облако",
-        usersHeading: "Пользователи в системе (Email)",
+        usersHeading: "Пользователи и управление админами",
         emptyUsers: "Пользователи пока не записаны.",
+        makeAdminBtn: "Сделать админом",
+        revokeAdminBtn: "Снять админа",
+        superAdminTag: "ГЛАВНЫЙ АДМИН",
         adminMsgsHeading: "Сообщения от пользователей",
         emptyMsgs: "Сообщений пока нет.",
+        phReply: "Напишите ответ пользователю...",
+        sendReplyBtn: "Сохранить ответ",
+        replySaved: "Ответ сохранён!",
+        adminLabel: "Ответ админа:",
+        myMsgsHeading: "Мои сообщения и ответы админа",
+        emptyMyMsgs: "Вы ещё не отправляли сообщений.",
         feedbackTitle: "Написать админу запрос или отзыв",
         phFeedback: "Напишите, какой APK вам нужен, предложения или другое сообщение...",
         sendFeedbackBtn: "Отправить админу",
@@ -818,8 +919,15 @@
       };
     }
 
+    function isSuperAdmin(email) {
+      return (email || "").trim().toLowerCase() === SUPER_ADMIN_EMAIL.trim().toLowerCase();
+    }
+
     function isAdminUser() {
-      return verifiedEmail !== "" && verifiedEmail.toLowerCase() === ADMIN_EMAIL.trim().toLowerCase();
+      if (!verifiedEmail) return false;
+      if (isSuperAdmin(verifiedEmail)) return true;
+      const found = usersCache.find(u => (u.email || "").toLowerCase() === verifiedEmail.toLowerCase());
+      return Boolean(found && found.isAdmin === true);
     }
 
     function applyTheme(theme) {
@@ -870,15 +978,15 @@
     async function recordUserEmail(user) {
       if (!user || !user.email) return;
       const cleanEmail = user.email.trim().toLowerCase();
+      const payload = {
+        email: cleanEmail,
+        lastLoginAt: serverTimestamp()
+      };
+      if (isSuperAdmin(cleanEmail)) {
+        payload.isAdmin = true;
+      }
       try {
-        await setDoc(
-          doc(db, "users", user.uid),
-          {
-            email: cleanEmail,
-            lastLoginAt: serverTimestamp()
-          },
-          { merge: true }
-        );
+        await setDoc(doc(db, "users", user.uid), payload, { merge: true });
       } catch (_) {}
     }
 
@@ -893,43 +1001,98 @@
 
     function renderMessages() {
       const t = i18n[getLang()] || i18n.uz;
-      const listEl = document.getElementById("admin-messages-list");
-      if (!listEl || !isAdminUser()) return;
+      const adminListEl = document.getElementById("admin-messages-list");
+      const userListEl = document.getElementById("user-messages-list");
 
-      listEl.innerHTML = "";
-      if (messagesCache.length === 0) {
-        listEl.innerHTML = `<div class="user-row"><span class="user-row-meta">${t.emptyMsgs}</span></div>`;
-        return;
+      if (adminListEl && isAdminUser()) {
+        adminListEl.innerHTML = "";
+        if (messagesCache.length === 0) {
+          adminListEl.innerHTML = `<div class="user-row"><span class="user-row-meta">${t.emptyMsgs}</span></div>`;
+        } else {
+          messagesCache.forEach(m => {
+            const card = document.createElement("div");
+            card.className = "msg-card";
+            const dateStr = formatMsgDate(m.createdAt);
+            const existingReply = m.reply ? escapeHtml(m.reply) : "";
+            card.innerHTML = `
+              <div class="msg-top">
+                <span class="msg-sender">${escapeHtml(m.sender || "user")}</span>
+                <span>${escapeHtml(dateStr)}</span>
+              </div>
+              <p class="msg-body">${escapeHtml(m.text)}</p>
+              ${m.reply ? `<div class="admin-reply-box"><span class="admin-reply-label">${t.adminLabel}</span>${existingReply}</div>` : ""}
+              <div class="reply-form">
+                <textarea class="reply-textarea" data-reply-input="${escapeHtml(m.docId)}" placeholder="${t.phReply}">${existingReply}</textarea>
+                <div class="msg-actions">
+                  <button type="button" class="btn-sm" data-send-reply="${escapeHtml(m.docId)}">${t.sendReplyBtn}</button>
+                  <button type="button" class="btn-danger-sm" data-del-msg="${escapeHtml(m.docId)}">${t.delBtn}</button>
+                </div>
+              </div>
+            `;
+            adminListEl.appendChild(card);
+          });
+
+          adminListEl.querySelectorAll("[data-send-reply]").forEach(btn => {
+            btn.addEventListener("click", async () => {
+              const docId = btn.dataset.sendReply;
+              const ta = adminListEl.querySelector(`[data-reply-input="${CSS.escape(docId)}"]`);
+              const replyText = ta ? ta.value.trim() : "";
+              const infoEl = document.getElementById("admin-info");
+              const errEl = document.getElementById("admin-error");
+              infoEl.classList.add("hidden");
+              errEl.classList.add("hidden");
+
+              try {
+                await updateDoc(doc(db, "messages", docId), {
+                  reply: replyText,
+                  repliedBy: verifiedEmail,
+                  repliedAt: serverTimestamp()
+                });
+                infoEl.textContent = t.replySaved;
+                infoEl.classList.remove("hidden");
+              } catch (err) {
+                errEl.textContent = err.message || "Javob yozishda xatolik.";
+                errEl.classList.remove("hidden");
+              }
+            });
+          });
+
+          adminListEl.querySelectorAll("[data-del-msg]").forEach(btn => {
+            btn.addEventListener("click", async () => {
+              try {
+                await deleteDoc(doc(db, "messages", btn.dataset.delMsg));
+              } catch (err) {
+                const errEl = document.getElementById("admin-error");
+                errEl.textContent = err.message || "O‘chirishda xatolik.";
+                errEl.classList.remove("hidden");
+              }
+            });
+          });
+        }
       }
 
-      messagesCache.forEach(m => {
-        const card = document.createElement("div");
-        card.className = "msg-card";
-        const dateStr = formatMsgDate(m.createdAt);
-        card.innerHTML = `
-          <div class="msg-top">
-            <span class="msg-sender">${escapeHtml(m.sender || "user")}</span>
-            <span>${escapeHtml(dateStr)}</span>
-          </div>
-          <p class="msg-body">${escapeHtml(m.text)}</p>
-          <div style="display:flex; justify-content:flex-end;">
-            <button type="button" class="btn-danger" data-del-msg="${escapeHtml(m.docId)}">${t.delBtn}</button>
-          </div>
-        `;
-        listEl.appendChild(card);
-      });
-
-      listEl.querySelectorAll("[data-del-msg]").forEach(btn => {
-        btn.addEventListener("click", async () => {
-          try {
-            await deleteDoc(doc(db, "messages", btn.dataset.delMsg));
-          } catch (err) {
-            const errEl = document.getElementById("admin-error");
-            errEl.textContent = err.message || "O‘chirishda xatolik.";
-            errEl.classList.remove("hidden");
-          }
-        });
-      });
+      if (userListEl && !isAdminUser() && verifiedEmail) {
+        const mine = messagesCache.filter(m => (m.sender || "").toLowerCase() === verifiedEmail.toLowerCase());
+        userListEl.innerHTML = "";
+        if (mine.length === 0) {
+          userListEl.innerHTML = `<div class="user-row"><span class="user-row-meta">${t.emptyMyMsgs}</span></div>`;
+        } else {
+          mine.forEach(m => {
+            const card = document.createElement("div");
+            card.className = "msg-card";
+            const dateStr = formatMsgDate(m.createdAt);
+            card.innerHTML = `
+              <div class="msg-top">
+                <span class="msg-sender">${escapeHtml(m.sender)}</span>
+                <span>${escapeHtml(dateStr)}</span>
+              </div>
+              <p class="msg-body">${escapeHtml(m.text)}</p>
+              ${m.reply ? `<div class="admin-reply-box"><span class="admin-reply-label">${t.adminLabel}</span>${escapeHtml(m.reply)}</div>` : ""}
+            `;
+            userListEl.appendChild(card);
+          });
+        }
+      }
     }
 
     function renderUsers() {
@@ -946,12 +1109,52 @@
       usersCache.forEach(u => {
         const row = document.createElement("div");
         row.className = "user-row";
-        const isAdm = (u.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase();
+        const superAdm = isSuperAdmin(u.email);
+        const hasAdmin = superAdm || u.isAdmin === true;
+
+        let actionHtml = "";
+        if (superAdm) {
+          actionHtml = `<span class="badge">${t.superAdminTag}</span>`;
+        } else if (hasAdmin) {
+          actionHtml = `
+            <span class="badge">ADMIN</span>
+            <button type="button" class="btn-danger-sm" data-toggle-admin="${escapeHtml(u.id)}" data-next-admin="false">${t.revokeAdminBtn}</button>
+          `;
+        } else {
+          actionHtml = `
+            <span class="user-row-meta">USER</span>
+            <button type="button" class="btn-sm" data-toggle-admin="${escapeHtml(u.id)}" data-next-admin="true">${t.makeAdminBtn}</button>
+          `;
+        }
+
         row.innerHTML = `
           <span class="user-row-email">${escapeHtml(u.email)}</span>
-          <span class="user-row-meta">${isAdm ? "ADMIN" : "USER"}</span>
+          <div class="user-row-actions">${actionHtml}</div>
         `;
         usersEl.appendChild(row);
+      });
+
+      usersEl.querySelectorAll("[data-toggle-admin]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          if (!isAdminUser()) return;
+          const uid = btn.dataset.toggleAdmin;
+          const nextState = btn.dataset.nextAdmin === "true";
+          const infoEl = document.getElementById("admin-info");
+          const errEl = document.getElementById("admin-error");
+          infoEl.classList.add("hidden");
+          errEl.classList.add("hidden");
+
+          try {
+            await updateDoc(doc(db, "users", uid), { isAdmin: nextState });
+            infoEl.textContent = nextState
+              ? "Foydalanuvchiga admin huquqi berildi!"
+              : "Foydalanuvchidan admin huquqi olib tashlandi.";
+            infoEl.classList.remove("hidden");
+          } catch (err) {
+            errEl.textContent = "Admin huquqini o‘zgartirishda xatolik: " + err.message;
+            errEl.classList.remove("hidden");
+          }
+        });
       });
     }
 
@@ -1037,6 +1240,7 @@
       document.getElementById("feedback-title").textContent = t.feedbackTitle;
       document.getElementById("feedback-input").placeholder = t.phFeedback;
       document.getElementById("send-feedback-btn").textContent = t.sendFeedbackBtn;
+      document.getElementById("my-msgs-heading").textContent = t.myMsgsHeading;
 
       document.getElementById("site-title").textContent = t.siteTitle;
       document.getElementById("site-sub").textContent = t.siteSub;
@@ -1095,7 +1299,7 @@
         usersCache = snap.docs
           .map(d => ({ id: d.id, ...d.data() }))
           .filter(u => !!u.email);
-        renderUsers();
+        updateUI();
       });
 
       const mq = query(collection(db, "messages"), orderBy("createdAt", "desc"));
@@ -1137,6 +1341,7 @@
         await addDoc(collection(db, "messages"), {
           sender: verifiedEmail || "user",
           text,
+          reply: "",
           createdAt: serverTimestamp()
         });
         inputEl.value = "";
@@ -1425,6 +1630,7 @@
     document.getElementById("logout-btn").addEventListener("click", async () => {
       await signOut(auth);
       verifiedEmail = "";
+      currentUserUid = "";
       updateUI();
     });
 
@@ -1441,9 +1647,11 @@
 
     onAuthStateChanged(auth, async (user) => {
       if (user) {
+        currentUserUid = user.uid;
         verifiedEmail = (user.email || user.phoneNumber || (user.isAnonymous ? "anonymous@user" : "user")).trim().toLowerCase();
         await recordUserEmail(user);
       } else {
+        currentUserUid = "";
         verifiedEmail = "";
       }
       updateUI();
