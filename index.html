@@ -67,7 +67,7 @@
 
     .container {
       width: 100%;
-      max-width: 640px;
+      max-width: 580px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 20px;
@@ -183,7 +183,7 @@
       gap: 10px;
     }
 
-    input, textarea, select {
+    input, textarea {
       width: 100%;
       padding: 11px 13px;
       border-radius: 11px;
@@ -193,13 +193,6 @@
       font-size: 14px;
       font-family: inherit;
       outline: none;
-    }
-
-    .inline-select {
-      width: auto;
-      padding: 6px 10px;
-      font-size: 12px;
-      border-radius: 8px;
     }
 
     textarea {
@@ -213,7 +206,7 @@
       padding: 9px 11px;
     }
 
-    input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+    input:focus, textarea:focus { border-color: var(--accent); }
 
     .btn {
       display: inline-block;
@@ -377,7 +370,6 @@
       border-radius: 12px;
       margin-bottom: 18px;
       font-size: 13px;
-      flex-wrap: wrap;
     }
 
     .badge {
@@ -388,160 +380,6 @@
       border-radius: 999px;
       font-size: 11px;
       margin-left: 6px;
-    }
-
-    .plan-badge {
-      background: var(--pill-bg);
-      color: var(--text);
-      border: 1px solid var(--accent);
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      margin-left: 6px;
-    }
-
-    .balance-card {
-      background: var(--bg);
-      border: 1px solid var(--accent);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .balance-label {
-      font-size: 12px;
-      color: var(--muted);
-      margin: 0 0 4px;
-    }
-
-    .balance-amount {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--accent);
-      margin: 0;
-    }
-
-    .withdraw-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      display: grid;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .withdraw-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr auto;
-      gap: 8px;
-      align-items: center;
-    }
-
-    @media (max-width: 560px) {
-      .withdraw-row {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .cards-list {
-      display: grid;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .card-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 12.5px;
-      flex-wrap: wrap;
-    }
-
-    .plans-section {
-      margin-bottom: 20px;
-    }
-
-    .plans-section h2 {
-      margin: 0 0 10px;
-      font-size: 16px;
-    }
-
-    .plans-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    @media (max-width: 560px) {
-      .plans-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .plan-card {
-      background: var(--pill-bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .plan-card.active-plan {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 1px var(--accent);
-    }
-
-    .plan-title {
-      margin: 0 0 4px;
-      font-size: 16px;
-      font-weight: 700;
-    }
-
-    .plan-price {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--accent);
-      margin: 0 0 6px;
-    }
-
-    .plan-desc {
-      margin: 0;
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-
-    .plan-btn {
-      width: 100%;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 12.5px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    .plan-btn.current {
-      background: var(--accent);
-      color: var(--accent-text);
-      border-color: var(--accent);
     }
 
     .admin-box, .feedback-box {
@@ -578,8 +416,7 @@
     .user-row-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .msg-card {
@@ -785,77 +622,12 @@
         <div>
           <span id="current-email"></span>
           <span class="badge hidden" id="admin-badge">ADMIN</span>
-          <span class="plan-badge" id="user-plan-badge">PLAN: FREE</span>
         </div>
         <button type="button" class="btn-ghost" id="logout-btn">Chiqish</button>
       </div>
 
-      <div class="plans-section">
-        <h2 id="plans-heading">Tarif rejalari (Sotib olish)</h2>
-        <div class="plans-grid">
-          <div class="plan-card" data-plan-card="Pro">
-            <div>
-              <h3 class="plan-title">Pro</h3>
-              <p class="plan-price">$5</p>
-              <p class="plan-desc" id="plan-pro-desc">Asosiy APK ilovalar, tezkor yuklab olish va adminga so‘rov yuborish.</p>
-            </div>
-            <button type="button" class="plan-btn" data-buy-plan="Pro">Pro sotib olish ($5)</button>
-          </div>
-
-          <div class="plan-card" data-plan-card="Plus">
-            <div>
-              <h3 class="plan-title">Plus</h3>
-              <p class="plan-price">$12</p>
-              <p class="plan-desc" id="plan-plus-desc">Barcha APK versiyalar, yangilanishlardan ustuvor xabar va maxsus so‘rovlar.</p>
-            </div>
-            <button type="button" class="plan-btn" data-buy-plan="Plus">Plus sotib olish ($12)</button>
-          </div>
-
-          <div class="plan-card" data-plan-card="Ultra">
-            <div>
-              <h3 class="plan-title">Ultra</h3>
-              <p class="plan-price">$25</p>
-              <p class="plan-desc" id="plan-ultra-desc">To‘liq imkoniyatlar, yangi APK’larga birinchilardan kirish va shaxsiy yordam.</p>
-            </div>
-            <button type="button" class="plan-btn" data-buy-plan="Ultra">Ultra sotib olish ($25)</button>
-          </div>
-        </div>
-        <div class="info-text hidden" id="plan-info"></div>
-        <div class="error-text hidden" id="plan-error"></div>
-      </div>
-
       <div class="admin-box hidden" id="admin-panel">
-        <h2 id="wallet-heading">Admin Balansi va Bank Kartalari</h2>
-
-        <div class="balance-card">
-          <div>
-            <p class="balance-label" id="balance-label">Joriy Admin Balansi</p>
-            <p class="balance-amount" id="admin-balance-display">$0.00</p>
-          </div>
-        </div>
-
-        <div class="withdraw-box">
-          <strong style="font-size:13px;" id="withdraw-title">Karta tanlab balansdan yechish</strong>
-          <div class="withdraw-row">
-            <select id="withdraw-card-select">
-              <option value="">Karta tanlang...</option>
-            </select>
-            <input type="number" id="withdraw-amount-input" min="0.01" step="0.01" placeholder="Summa ($)" />
-            <button type="button" class="btn-sm" id="withdraw-btn">Yechish</button>
-          </div>
-        </div>
-
-        <div class="grid-inputs">
-          <input type="text" id="new-card-label" placeholder="Karta nomi (masalan: Uzcard Asosiy / Visa)" />
-          <div style="display:flex; gap:8px;">
-            <input type="text" id="new-card-number" placeholder="Karta raqami (masalan: 8600 •••• 1234)" />
-            <button type="button" class="btn-sm" id="add-card-btn">+ Karta qo‘shish</button>
-          </div>
-        </div>
-
-        <div class="cards-list" id="admin-cards-list"></div>
-
-        <h2 id="admin-title" style="margin-top:20px;">+ Yangi APK qo‘shish (Barcha telefonlar uchun)</h2>
+        <h2 id="admin-title">+ Yangi APK qo‘shish (Barcha telefonlar uchun)</h2>
         <div class="grid-inputs">
           <div style="display:flex; gap:8px;">
             <input type="text" id="dev-photo-input" placeholder="Dasturchi rasm fayli yoki havolasi (masalan: dev.jpg)" />
@@ -878,7 +650,7 @@
           <div class="error-text hidden" id="admin-error"></div>
         </div>
 
-        <h3 id="users-heading">Tizimdagi foydalanuvchilar, Plan va Admin boshqaruvi</h3>
+        <h3 id="users-heading">Tizimdagi foydalanuvchilar va Admin boshqaruvi</h3>
         <div class="users-list" id="users-list"></div>
 
         <h3 id="admin-msgs-heading">Foydalanuvchilardan kelgan xabarlar</h3>
@@ -941,12 +713,6 @@
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const SUPER_ADMIN_EMAIL = "bunyodbek20162203@gmail.com";
-    const VALID_PLANS = ["Free", "Pro", "Plus", "Ultra"];
-    const PLAN_PRICES = {
-      Pro: 5,
-      Plus: 12,
-      Ultra: 25
-    };
     const DEFAULT_DEV_AVATAR =
       "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><rect width='80' height='80' rx='40' fill='%231e293b'/><circle cx='40' cy='31' r='14' fill='%2322c55e'/><path d='M16 68c2-13 12-21 24-21s22 8 24 21' fill='%2322c55e'/></svg>";
 
@@ -965,13 +731,10 @@
     const db = getFirestore(app);
 
     let verifiedEmail = "";
-    let currentUserUid = "";
     let authMode = "login";
     let appsCache = [];
     let usersCache = [];
     let messagesCache = [];
-    let adminBalance = 0;
-    let adminCards = [];
     let confirmationResult = null;
     let recaptchaVerifier = null;
 
@@ -997,26 +760,6 @@
         regSuccess: "Hisob muvaffaqiyatli yaratildi!",
         linkSent: (mail) => `Tasdiqlash havolasi ${mail} manziliga yuborildi. Pochtani (va Spam papkani) tekshiring.`,
         logout: "Chiqish",
-        plansHeading: "Tarif rejalari (Sotib olish)",
-        planProDesc: "Asosiy APK ilovalar, tezkor yuklab olish va adminga so‘rov yuborish.",
-        planPlusDesc: "Barcha APK versiyalar, yangilanishlardan ustuvor xabar va maxsus so‘rovlar.",
-        planUltraDesc: "To‘liq imkoniyatlar, yangi APK’larga birinchilardan kirish va shaxsiy yordam.",
-        buyPlanLabel: (p, price) => `${p} sotib olish ($${price})`,
-        activePlanLabel: (p) => `${p} (Faol)`,
-        planBoughtMsg: (p, price) => `${p} plani $${price} evaziga sotib olindi va pul admin balansiga tushdi!`,
-        walletHeading: "Admin Balansi va Bank Kartalari",
-        balanceLabel: "Joriy Admin Balansi",
-        withdrawTitle: "Karta tanlab balansdan yechish",
-        selectCardPlaceholder: "Karta tanlang...",
-        withdrawAmountPh: "Summa ($)",
-        withdrawBtn: "Yechish",
-        cardLabelPh: "Karta nomi (masalan: Uzcard Asosiy / Visa)",
-        cardNumberPh: "Karta raqami (masalan: 8600 •••• 1234)",
-        addCardBtn: "+ Karta qo‘shish",
-        noCardsMsg: "Hozircha bank kartasi qo‘shilmagan.",
-        cardAddedMsg: "Bank kartasi qo‘shildi!",
-        withdrawnMsg: (amt, cardLabel) => `$${amt.toFixed(2)} mablag‘ "${cardLabel}" kartasiga o‘tkazildi/yechildi!`,
-        badWithdrawErr: "Karta tanlang va balansdan oshmaydigan to‘g‘ri summa kiriting.",
         adminTitle: "+ Yangi APK qo‘shish (Barcha telefonlar uchun)",
         phDevPhoto: "Dasturchi rasm fayli yoki havolasi (masalan: dev.jpg)",
         saveBtn: "Saqlash",
@@ -1027,7 +770,7 @@
         phVer: "Versiya (masalan: v1.0)",
         phFile: "APK fayl nomi (masalan: controller.apk) yoki havola",
         addBtn: "Qo‘shish va Bulutga Saqlash",
-        usersHeading: "Tizimdagi foydalanuvchilar, Plan va Admin boshqaruvi",
+        usersHeading: "Tizimdagi foydalanuvchilar va Admin boshqaruvi",
         emptyUsers: "Hozircha foydalanuvchi qayd etilmagan.",
         makeAdminBtn: "Admin qilish",
         revokeAdminBtn: "Adminlikni olish",
@@ -1072,26 +815,6 @@
         regSuccess: "Account created successfully!",
         linkSent: (mail) => `Sign-in link sent to ${mail}. Check your inbox (and Spam folder).`,
         logout: "Log out",
-        plansHeading: "Plans (Purchase)",
-        planProDesc: "Core APK apps, fast downloads, and sending requests to admin.",
-        planPlusDesc: "All APK versions, priority update alerts, and custom requests.",
-        planUltraDesc: "Full access, early access to new APKs, and priority support.",
-        buyPlanLabel: (p, price) => `Buy ${p} ($${price})`,
-        activePlanLabel: (p) => `${p} (Active)`,
-        planBoughtMsg: (p, price) => `${p} plan purchased for $${price} — added to admin balance!`,
-        walletHeading: "Admin Balance & Bank Cards",
-        balanceLabel: "Current Admin Balance",
-        withdrawTitle: "Select card & withdraw from balance",
-        selectCardPlaceholder: "Select card...",
-        withdrawAmountPh: "Amount ($)",
-        withdrawBtn: "Withdraw",
-        cardLabelPh: "Card label (e.g. Main Visa / Uzcard)",
-        cardNumberPh: "Card number (e.g. 4242 •••• 1234)",
-        addCardBtn: "+ Add card",
-        noCardsMsg: "No bank cards added yet.",
-        cardAddedMsg: "Bank card added!",
-        withdrawnMsg: (amt, cardLabel) => `$${amt.toFixed(2)} withdrawn to "${cardLabel}"!`,
-        badWithdrawErr: "Select a card and enter a valid amount within the balance.",
         adminTitle: "+ Add New APK (Synced to all phones)",
         phDevPhoto: "Developer image file or URL (e.g. dev.jpg)",
         saveBtn: "Save",
@@ -1102,7 +825,7 @@
         phVer: "Version (e.g. v1.0)",
         phFile: "APK file name (e.g. controller.apk) or URL",
         addBtn: "Add & Save to Cloud",
-        usersHeading: "Users, Plans & Admin Management",
+        usersHeading: "Registered Users & Admin Management",
         emptyUsers: "No users recorded yet.",
         makeAdminBtn: "Make Admin",
         revokeAdminBtn: "Remove Admin",
@@ -1147,26 +870,6 @@
         regSuccess: "Аккаунт успешно создан!",
         linkSent: (mail) => `Ссылка для входа отправлена на ${mail}. Проверьте почту и папку Спам.`,
         logout: "Выйти",
-        plansHeading: "Тарифные планы (Покупка)",
-        planProDesc: "Основные APK-приложения, быстрая загрузка и запросы админу.",
-        planPlusDesc: "Все версии APK, приоритетные уведомления и особые запросы.",
-        planUltraDesc: "Полный доступ, ранний доступ к новым APK и личная поддержка.",
-        buyPlanLabel: (p, price) => `Купить ${p} ($${price})`,
-        activePlanLabel: (p) => `${p} (Активен)`,
-        planBoughtMsg: (p, price) => `План ${p} куплен за $${price} — сумма зачислена на баланс админа!`,
-        walletHeading: "Баланс админа и банковские карты",
-        balanceLabel: "Текущий баланс админа",
-        withdrawTitle: "Выберите карту и выведите с баланса",
-        selectCardPlaceholder: "Выберите карту...",
-        withdrawAmountPh: "Сумма ($)",
-        withdrawBtn: "Вывести",
-        cardLabelPh: "Название карты (например: Основная карта)",
-        cardNumberPh: "Номер карты (например: 8600 •••• 1234)",
-        addCardBtn: "+ Добавить карту",
-        noCardsMsg: "Банковские карты ещё не добавлены.",
-        cardAddedMsg: "Банковская карта добавлена!",
-        withdrawnMsg: (amt, cardLabel) => `$${amt.toFixed(2)} выведено на карту «${cardLabel}»!`,
-        badWithdrawErr: "Выберите карту и введите корректную сумму в пределах баланса.",
         adminTitle: "+ Добавить новый APK (Для всех телефонов)",
         phDevPhoto: "Файл или ссылка фото разработчика (например: dev.jpg)",
         saveBtn: "Сохранить",
@@ -1177,7 +880,7 @@
         phVer: "Версия (например: v1.0)",
         phFile: "Имя APK-файла (например: controller.apk) или ссылка",
         addBtn: "Добавить и сохранить в облако",
-        usersHeading: "Пользователи, планы и управление админами",
+        usersHeading: "Пользователи и управление админами",
         emptyUsers: "Пользователи пока не записаны.",
         makeAdminBtn: "Сделать админом",
         revokeAdminBtn: "Снять админа",
@@ -1224,104 +927,6 @@
       if (isSuperAdmin(verifiedEmail)) return true;
       const found = usersCache.find(u => (u.email || "").toLowerCase() === verifiedEmail.toLowerCase());
       return Boolean(found && found.isAdmin === true);
-    }
-
-    function getCurrentUserPlan() {
-      if (!verifiedEmail) return "Free";
-      if (isSuperAdmin(verifiedEmail)) return "Ultra";
-      const found = usersCache.find(u => (u.email || "").toLowerCase() === verifiedEmail.toLowerCase());
-      const p = found && found.plan ? found.plan : (localStorage.getItem("user_plan") || "Free");
-      return VALID_PLANS.includes(p) ? p : "Free";
-    }
-
-    function renderWalletUI() {
-      const t = i18n[getLang()] || i18n.uz;
-      const balEl = document.getElementById("admin-balance-display");
-      if (balEl) {
-        balEl.textContent = `$${Number(adminBalance || 0).toFixed(2)}`;
-      }
-
-      const selectEl = document.getElementById("withdraw-card-select");
-      const listEl = document.getElementById("admin-cards-list");
-
-      if (selectEl) {
-        const prevVal = selectEl.value;
-        selectEl.innerHTML = `<option value="">${escapeHtml(t.selectCardPlaceholder)}</option>`;
-        adminCards.forEach(c => {
-          const opt = document.createElement("option");
-          opt.value = c.id;
-          opt.textContent = `${c.label} (${c.number})`;
-          selectEl.appendChild(opt);
-        });
-        if (prevVal && adminCards.some(c => c.id === prevVal)) {
-          selectEl.value = prevVal;
-        }
-      }
-
-      if (listEl) {
-        listEl.innerHTML = "";
-        if (adminCards.length === 0) {
-          listEl.innerHTML = `<div class="card-item"><span class="user-row-meta">${escapeHtml(t.noCardsMsg)}</span></div>`;
-        } else {
-          adminCards.forEach(c => {
-            const row = document.createElement("div");
-            row.className = "card-item";
-            row.innerHTML = `
-              <div>
-                <strong>${escapeHtml(c.label)}</strong>
-                <span class="user-row-meta" style="margin-left:8px;">${escapeHtml(c.number)}</span>
-              </div>
-              <button type="button" class="btn-danger-sm" data-del-card="${escapeHtml(c.id)}">${escapeHtml(t.delBtn)}</button>
-            `;
-            listEl.appendChild(row);
-          });
-
-          listEl.querySelectorAll("[data-del-card]").forEach(btn => {
-            btn.addEventListener("click", async () => {
-              if (!isAdminUser()) return;
-              const nextCards = adminCards.filter(c => c.id !== btn.dataset.delCard);
-              await saveWalletState(adminBalance, nextCards);
-            });
-          });
-        }
-      }
-    }
-
-    async function saveWalletState(nextBalance, nextCards) {
-      const rounded = Math.max(0, Math.round(Number(nextBalance || 0) * 100) / 100);
-      adminBalance = rounded;
-      adminCards = nextCards;
-      localStorage.setItem("admin_balance_fallback", String(rounded));
-      localStorage.setItem("admin_cards_fallback", JSON.stringify(nextCards));
-      renderWalletUI();
-
-      try {
-        await setDoc(doc(db, "settings", "wallet"), {
-          balance: rounded,
-          cards: nextCards
-        }, { merge: true });
-      } catch (_) {}
-    }
-
-    function renderPlansUI() {
-      const t = i18n[getLang()] || i18n.uz;
-      const currentPlan = getCurrentUserPlan();
-      const badgeEl = document.getElementById("user-plan-badge");
-      if (badgeEl) {
-        badgeEl.textContent = `PLAN: ${currentPlan.toUpperCase()}`;
-      }
-
-      document.querySelectorAll("[data-plan-card]").forEach(card => {
-        const cardPlan = card.dataset.planCard;
-        const price = PLAN_PRICES[cardPlan] || 0;
-        const isCurrent = cardPlan.toLowerCase() === currentPlan.toLowerCase();
-        card.classList.toggle("active-plan", isCurrent);
-        const btn = card.querySelector("[data-buy-plan]");
-        if (btn) {
-          btn.classList.toggle("current", isCurrent);
-          btn.textContent = isCurrent ? t.activePlanLabel(cardPlan) : t.buyPlanLabel(cardPlan, price);
-        }
-      });
     }
 
     function applyTheme(theme) {
@@ -1378,7 +983,6 @@
       };
       if (isSuperAdmin(cleanEmail)) {
         payload.isAdmin = true;
-        payload.plan = "Ultra";
       }
       try {
         await setDoc(doc(db, "users", user.uid), payload, { merge: true });
@@ -1506,24 +1110,17 @@
         row.className = "user-row";
         const superAdm = isSuperAdmin(u.email);
         const hasAdmin = superAdm || u.isAdmin === true;
-        const userPlan = VALID_PLANS.includes(u.plan) ? u.plan : (superAdm ? "Ultra" : "Free");
 
-        const planSelectHtml = `
-          <select class="inline-select" data-user-plan="${escapeHtml(u.id)}">
-            ${VALID_PLANS.map(p => `<option value="${p}" ${userPlan === p ? "selected" : ""}>${p}</option>`).join("")}
-          </select>
-        `;
-
-        let adminActionHtml = "";
+        let actionHtml = "";
         if (superAdm) {
-          adminActionHtml = `<span class="badge">${t.superAdminTag}</span>`;
+          actionHtml = `<span class="badge">${t.superAdminTag}</span>`;
         } else if (hasAdmin) {
-          adminActionHtml = `
+          actionHtml = `
             <span class="badge">ADMIN</span>
             <button type="button" class="btn-danger-sm" data-toggle-admin="${escapeHtml(u.id)}" data-next-admin="false">${t.revokeAdminBtn}</button>
           `;
         } else {
-          adminActionHtml = `
+          actionHtml = `
             <span class="user-row-meta">USER</span>
             <button type="button" class="btn-sm" data-toggle-admin="${escapeHtml(u.id)}" data-next-admin="true">${t.makeAdminBtn}</button>
           `;
@@ -1531,33 +1128,9 @@
 
         row.innerHTML = `
           <span class="user-row-email">${escapeHtml(u.email)}</span>
-          <div class="user-row-actions">
-            ${planSelectHtml}
-            ${adminActionHtml}
-          </div>
+          <div class="user-row-actions">${actionHtml}</div>
         `;
         usersEl.appendChild(row);
-      });
-
-      usersEl.querySelectorAll("[data-user-plan]").forEach(sel => {
-        sel.addEventListener("change", async () => {
-          if (!isAdminUser()) return;
-          const uid = sel.dataset.userPlan;
-          const nextPlan = sel.value;
-          const infoEl = document.getElementById("admin-info");
-          const errEl = document.getElementById("admin-error");
-          infoEl.classList.add("hidden");
-          errEl.classList.add("hidden");
-
-          try {
-            await updateDoc(doc(db, "users", uid), { plan: nextPlan });
-            infoEl.textContent = `Foydalanuvchi plani ${nextPlan} ga o‘zgartirildi!`;
-            infoEl.classList.remove("hidden");
-          } catch (err) {
-            errEl.textContent = "Planni o‘zgartirishda xatolik: " + err.message;
-            errEl.classList.remove("hidden");
-          }
-        });
       });
 
       usersEl.querySelectorAll("[data-toggle-admin]").forEach(btn => {
@@ -1650,20 +1223,6 @@
       document.getElementById("or-text").textContent = t.orText;
       document.getElementById("logout-btn").textContent = t.logout;
 
-      document.getElementById("plans-heading").textContent = t.plansHeading;
-      document.getElementById("plan-pro-desc").textContent = t.planProDesc;
-      document.getElementById("plan-plus-desc").textContent = t.planPlusDesc;
-      document.getElementById("plan-ultra-desc").textContent = t.planUltraDesc;
-
-      document.getElementById("wallet-heading").textContent = t.walletHeading;
-      document.getElementById("balance-label").textContent = t.balanceLabel;
-      document.getElementById("withdraw-title").textContent = t.withdrawTitle;
-      document.getElementById("withdraw-amount-input").placeholder = t.withdrawAmountPh;
-      document.getElementById("withdraw-btn").textContent = t.withdrawBtn;
-      document.getElementById("new-card-label").placeholder = t.cardLabelPh;
-      document.getElementById("new-card-number").placeholder = t.cardNumberPh;
-      document.getElementById("add-card-btn").textContent = t.addCardBtn;
-
       document.getElementById("admin-title").textContent = t.adminTitle;
       document.getElementById("dev-photo-input").placeholder = t.phDevPhoto;
       document.getElementById("save-dev-photo-btn").textContent = t.saveBtn;
@@ -1712,103 +1271,13 @@
           adminBadge.classList.add("hidden");
           feedbackBox.classList.remove("hidden");
         }
-        renderPlansUI();
-        renderWalletUI();
         renderApps();
         renderUsers();
         renderMessages();
       }
     }
 
-    document.querySelectorAll("[data-buy-plan]").forEach(btn => {
-      btn.addEventListener("click", async () => {
-        const chosenPlan = btn.dataset.buyPlan;
-        const price = Number(PLAN_PRICES[chosenPlan] || 0);
-        const t = i18n[getLang()] || i18n.uz;
-        const infoEl = document.getElementById("plan-info");
-        const errEl = document.getElementById("plan-error");
-        infoEl.classList.add("hidden");
-        errEl.classList.add("hidden");
-
-        localStorage.setItem("user_plan", chosenPlan);
-
-        if (currentUserUid) {
-          try {
-            await setDoc(doc(db, "users", currentUserUid), { plan: chosenPlan }, { merge: true });
-          } catch (_) {}
-        }
-
-        await saveWalletState(Number(adminBalance || 0) + price, adminCards);
-        renderPlansUI();
-
-        if (infoEl) {
-          infoEl.textContent = t.planBoughtMsg(chosenPlan, price);
-          infoEl.classList.remove("hidden");
-        }
-      });
-    });
-
-    document.getElementById("add-card-btn").addEventListener("click", async () => {
-      if (!isAdminUser()) return;
-      const t = i18n[getLang()] || i18n.uz;
-      const labelEl = document.getElementById("new-card-label");
-      const numEl = document.getElementById("new-card-number");
-      const infoEl = document.getElementById("admin-info");
-      const errEl = document.getElementById("admin-error");
-      infoEl.classList.add("hidden");
-      errEl.classList.add("hidden");
-
-      const label = labelEl.value.trim();
-      const number = numEl.value.trim();
-      if (!label || !number) return;
-
-      const nextCards = [
-        ...adminCards,
-        {
-          id: "card_" + Date.now(),
-          label,
-          number
-        }
-      ];
-
-      await saveWalletState(adminBalance, nextCards);
-      labelEl.value = "";
-      numEl.value = "";
-      infoEl.textContent = t.cardAddedMsg;
-      infoEl.classList.remove("hidden");
-    });
-
-    document.getElementById("withdraw-btn").addEventListener("click", async () => {
-      if (!isAdminUser()) return;
-      const t = i18n[getLang()] || i18n.uz;
-      const cardId = document.getElementById("withdraw-card-select").value;
-      const amt = parseFloat(document.getElementById("withdraw-amount-input").value);
-      const infoEl = document.getElementById("admin-info");
-      const errEl = document.getElementById("admin-error");
-      infoEl.classList.add("hidden");
-      errEl.classList.add("hidden");
-
-      const selectedCard = adminCards.find(c => c.id === cardId);
-      if (!selectedCard || isNaN(amt) || amt <= 0 || amt > adminBalance) {
-        errEl.textContent = t.badWithdrawErr;
-        errEl.classList.remove("hidden");
-        return;
-      }
-
-      await saveWalletState(adminBalance - amt, adminCards);
-      document.getElementById("withdraw-amount-input").value = "";
-      infoEl.textContent = t.withdrawnMsg(amt, `${selectedCard.label} (${selectedCard.number})`);
-      infoEl.classList.remove("hidden");
-    });
-
     function startCloudSync() {
-      const savedBal = parseFloat(localStorage.getItem("admin_balance_fallback") || "0");
-      if (!isNaN(savedBal)) adminBalance = savedBal;
-      try {
-        const savedCards = JSON.parse(localStorage.getItem("admin_cards_fallback") || "[]");
-        if (Array.isArray(savedCards)) adminCards = savedCards;
-      } catch (_) {}
-
       const q = query(collection(db, "apks"), orderBy("createdAt", "desc"));
       onSnapshot(
         q,
@@ -1841,21 +1310,6 @@
         },
         (_) => {}
       );
-
-      onSnapshot(doc(db, "settings", "wallet"), (snap) => {
-        if (snap.exists()) {
-          const data = snap.data();
-          if (typeof data.balance === "number") {
-            adminBalance = data.balance;
-            localStorage.setItem("admin_balance_fallback", String(data.balance));
-          }
-          if (Array.isArray(data.cards)) {
-            adminCards = data.cards;
-            localStorage.setItem("admin_cards_fallback", JSON.stringify(data.cards));
-          }
-          renderWalletUI();
-        }
-      });
 
       onSnapshot(doc(db, "settings", "profile"), (snap) => {
         if (snap.exists() && snap.data().avatarUrl) {
@@ -2175,7 +1629,6 @@
     document.getElementById("logout-btn").addEventListener("click", async () => {
       await signOut(auth);
       verifiedEmail = "";
-      currentUserUid = "";
       updateUI();
     });
 
@@ -2192,11 +1645,9 @@
 
     onAuthStateChanged(auth, async (user) => {
       if (user) {
-        currentUserUid = user.uid;
         verifiedEmail = (user.email || user.phoneNumber || (user.isAnonymous ? "anonymous@user" : "user")).trim().toLowerCase();
         await recordUserEmail(user);
       } else {
-        currentUserUid = "";
         verifiedEmail = "";
       }
       updateUI();
