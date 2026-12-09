@@ -353,7 +353,37 @@
     }
 
     .admin-box h2 { margin: 0 0 12px; font-size: 16px; }
+    .admin-box h3 { margin: 16px 0 8px; font-size: 14px; }
     .grid-inputs { display: grid; gap: 10px; }
+
+    .users-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .user-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      flex-wrap: wrap;
+    }
+
+    .user-row-email {
+      font-weight: 600;
+      word-break: break-all;
+    }
+
+    .user-row-meta {
+      color: var(--muted);
+      font-size: 11.5px;
+    }
 
     .drop-zone {
       border: 2px dashed var(--border);
@@ -512,6 +542,9 @@
           <div class="info-text hidden" id="admin-info"></div>
           <div class="error-text hidden" id="admin-error"></div>
         </div>
+
+        <h3 id="users-heading">Tizimdagi foydalanuvchilar (Email)</h3>
+        <div class="users-list" id="users-list"></div>
       </div>
 
       <h1 id="site-title">Ilovalar (APK)</h1>
@@ -573,6 +606,7 @@
     let verifiedEmail = "";
     let authMode = "login";
     let appsCache = [];
+    let usersCache = [];
     let confirmationResult = null;
     let recaptchaVerifier = null;
 
@@ -608,6 +642,8 @@
         phVer: "Versiya (masalan: v1.0)",
         phFile: "APK fayl nomi (masalan: controller.apk) yoki havola",
         addBtn: "Qo‘shish va Bulutga Saqlash",
+        usersHeading: "Tizimdagi foydalanuvchilar (Email)",
+        emptyUsers: "Hozircha foydalanuvchi qayd etilmagan.",
         siteTitle: "Ilovalar (APK)",
         siteSub: "Kerakli ilovani tanlab yuklab oling.",
         dlBtn: "⬇ Yuklab olish",
@@ -645,6 +681,8 @@
         phVer: "Version (e.g. v1.0)",
         phFile: "APK file name (e.g. controller.apk) or URL",
         addBtn: "Add & Save to Cloud",
+        usersHeading: "Registered Users (Email)",
+        emptyUsers: "No users recorded yet.",
         siteTitle: "Apps (APK)",
         siteSub: "Choose an app to download.",
         dlBtn: "⬇ Download",
@@ -682,6 +720,8 @@
         phVer: "Версия (например: v1.0)",
         phFile: "Имя APK-файла (например: controller.apk) или ссылка",
         addBtn: "Добавить и сохранить в облако",
+        usersHeading: "Пользователи в системе (Email)",
+        emptyUsers: "Пользователи пока не записаны.",
         siteTitle: "Приложения (APK)",
         siteSub: "Выберите приложение для скачивания.",
         dlBtn: "⬇ Скачать",
@@ -749,6 +789,44 @@
       document.getElementById("pass-auth-btn").textContent = mode === "login" ? t.tabLogin : t.tabRegister;
       document.getElementById("login-error").classList.add("hidden");
       document.getElementById("login-info").classList.add("hidden");
+    }
+
+    async function recordUserEmail(user) {
+      if (!user || !user.email) return;
+      const cleanEmail = user.email.trim().toLowerCase();
+      try {
+        await setDoc(
+          doc(db, "users", user.uid),
+          {
+            email: cleanEmail,
+            lastLoginAt: serverTimestamp()
+          },
+          { merge: true }
+        );
+      } catch (_) {}
+    }
+
+    function renderUsers() {
+      const t = i18n[getLang()] || i18n.uz;
+      const usersEl = document.getElementById("users-list");
+      if (!usersEl) return;
+
+      usersEl.innerHTML = "";
+      if (usersCache.length === 0) {
+        usersEl.innerHTML = `<div class="user-row"><span class="user-row-meta">${t.emptyUsers}</span></div>`;
+        return;
+      }
+
+      usersCache.forEach(u => {
+        const row = document.createElement("div");
+        row.className = "user-row";
+        const isAdm = (u.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase();
+        row.innerHTML = `
+          <span class="user-row-email">${escapeHtml(u.email)}</span>
+          <span class="user-row-meta">${isAdm ? "ADMIN" : "USER"}</span>
+        `;
+        usersEl.appendChild(row);
+      });
     }
 
     function renderApps() {
@@ -827,6 +905,7 @@
       document.getElementById("new-ver").placeholder = t.phVer;
       document.getElementById("new-file").placeholder = t.phFile;
       document.getElementById("add-apk-btn").textContent = t.addBtn;
+      document.getElementById("users-heading").textContent = t.usersHeading;
 
       document.getElementById("site-title").textContent = t.siteTitle;
       document.getElementById("site-sub").textContent = t.siteSub;
@@ -856,6 +935,7 @@
           adminBadge.classList.add("hidden");
         }
         renderApps();
+        renderUsers();
       }
     }
 
@@ -875,6 +955,13 @@
           }
         }
       );
+
+      onSnapshot(collection(db, "users"), (snap) => {
+        usersCache = snap.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .filter(u => !!u.email);
+        renderUsers();
+      });
 
       onSnapshot(doc(db, "settings", "profile"), (snap) => {
         if (snap.exists() && snap.data().avatarUrl) {
@@ -1177,9 +1264,10 @@
       });
     });
 
-    onAuthStateChanged(auth, (user) => {
+    onAuthStateChanged(auth, async (user) => {
       if (user) {
         verifiedEmail = (user.email || user.phoneNumber || (user.isAnonymous ? "anonymous@user" : "user")).trim().toLowerCase();
+        await recordUserEmail(user);
       } else {
         verifiedEmail = "";
       }
