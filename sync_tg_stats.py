@@ -1,44 +1,31 @@
 import os
+import json
 import requests
+from google.cloud import firestore
+from google.oauth2 import service_account
 
 BOT_TOKEN = os.environ["TG_BOT_TOKEN"]
+CHANNEL_ID = os.environ["TG_CHANNEL_ID"]  # masalan: @apppinstall yoki -100...
+GROUP_ID = os.environ.get("TG_GROUP_ID", CHANNEL_ID)
 
-CHANNEL_CHAT_ID = os.environ["TG_CHANNEL_ID"]
-
-PROJECT_ID = os.environ["FIREBASE_PROJECT_ID"]
-
-
-def get_member_count(chat_id: str) -> int:
+def get_count(chat_id):
     url = f"https://api.telegram.org/bot{BOT_TOKEN}/getChatMemberCount"
-    resp = requests.get(url, params={"chat_id": chat_id}, timeout=20)
-    resp.raise_for_status()
-    data = resp.json()
-    if not data.get("ok"):
-        raise RuntimeError(f"Telegram API xatosi ({chat_id}): {data}")
-    return int(data["result"])
+    res = requests.get(url, params={"chat_id": chat_id}, timeout=15).json()
+    if not res.get("ok"):
+        raise RuntimeError(f"Telegram xatosi ({chat_id}): {res}")
+    return int(res["result"])
 
+subs = get_count(CHANNEL_ID)
+members = get_count(GROUP_ID)
 
-def update_firestore_stats(count: int) -> None:
-    doc_url = (
-        f"https://firestore.googleapis.com/v1/projects/{PROJECT_ID}"
-        f"/databases/(default)/documents/settings/telegram_stats"
-        f"?updateMask.fieldPaths=channelSubscribers&updateMask.fieldPaths=groupMembers"
-    )
-    payload = {
-        "fields": {
-            "channelSubscribers": {"integerValue": str(count)},
-            "groupMembers": {"integerValue": str(count)},
-        }
-    }
-    resp = requests.patch(doc_url, json=payload, timeout=20)
-    resp.raise_for_status()
+sa_info = json.loads(os.environ["FIREBASE_SERVICE_ACCOUNT"])
+creds = service_account.Credentials.from_service_account_info(sa_info)
+db = firestore.Client(project=sa_info["project_id"], credentials=creds)
 
+db.collection("settings").document("telegram_stats").set({
+    "channelSubscribers": subs,
+    "groupMembers": members,
+    "updatedAt": firestore.SERVER_TIMESTAMP,
+}, merge=True)
 
-def main() -> None:
-    count = get_member_count(CHANNEL_CHAT_ID)
-    update_firestore_stats(count)
-    print(f"Yangilandi: kanal/guruh soni = {count}")
-
-
-if __name__ == "__main__":
-    main()
+print(f"Yangilandi -> Kanal: {subs}, Guruh: {members}")
