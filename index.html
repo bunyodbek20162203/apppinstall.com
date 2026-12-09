@@ -122,7 +122,7 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 10px 14px;
-      margin-bottom: 18px;
+      margin-bottom: 12px;
     }
 
     .dev-avatar {
@@ -138,6 +138,35 @@
     .dev-meta { min-width: 0; }
     .dev-name { font-size: 14px; font-weight: 700; margin: 0 0 2px; }
     .dev-role { font-size: 12px; color: var(--muted); margin: 0; }
+
+    .social-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--pill-bg);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .social-btn:hover {
+      border-color: var(--accent);
+      background: var(--bg);
+      transform: translateY(-1px);
+    }
 
     .auth-tabs {
       display: grid;
@@ -576,6 +605,15 @@
       </div>
     </div>
 
+    <div class="social-links">
+      <a class="social-btn" id="channel-link" href="https://t.me/+NypFdEhlUXE3NDli" target="_blank" rel="noopener noreferrer">
+        📢 Kanal
+      </a>
+      <a class="social-btn" id="group-link" href="https://t.me/+dD1UtaCd8g4yYzFi" target="_blank" rel="noopener noreferrer">
+        💬 Kanal Guruhi
+      </a>
+    </div>
+
     <section id="login-screen">
       <h1 id="auth-main-title">Hisobga kirish</h1>
       <p class="subtitle" id="auth-main-sub">
@@ -713,6 +751,8 @@
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const SUPER_ADMIN_EMAIL = "bunyodbek20162203@gmail.com";
+    const CHANNEL_URL = "https://t.me/+NypFdEhlUXE3NDli";
+    const GROUP_URL = "https://t.me/+dD1UtaCd8g4yYzFi";
     const DEFAULT_DEV_AVATAR =
       "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><rect width='80' height='80' rx='40' fill='%231e293b'/><circle cx='40' cy='31' r='14' fill='%2322c55e'/><path d='M16 68c2-13 12-21 24-21s22 8 24 21' fill='%2322c55e'/></svg>";
 
@@ -746,6 +786,8 @@
         tLight: "Yorug‘",
         tCyber: "Kiber",
         devRole: "Android & Robotics Developer",
+        channelBtn: "📢 Kanal",
+        groupBtn: "💬 Kanal Guruhi",
         authTitle: "Hisobga kirish",
         authSub: "Email va parol orqali kiring yoki yangi hisob yarating.",
         tabLogin: "Kirish",
@@ -801,6 +843,8 @@
         tLight: "Light",
         tCyber: "Cyber",
         devRole: "Android & Robotics Developer",
+        channelBtn: "📢 Channel",
+        groupBtn: "💬 Channel Group",
         authTitle: "Account Access",
         authSub: "Sign in with email & password or create a new account.",
         tabLogin: "Sign In",
@@ -856,6 +900,8 @@
         tLight: "Светлая",
         tCyber: "Кибер",
         devRole: "Android & Robotics Developer",
+        channelBtn: "📢 Канал",
+        groupBtn: "💬 Группа канала",
         authTitle: "Вход в аккаунт",
         authSub: "Войдите по email и паролю или создайте новый аккаунт.",
         tabLogin: "Вход",
@@ -905,6 +951,13 @@
         emptyList: "Файлы пока не добавлены."
       }
     };
+
+    function applySocialLinks() {
+      const chEl = document.getElementById("channel-link");
+      const grEl = document.getElementById("group-link");
+      if (chEl) chEl.href = CHANNEL_URL;
+      if (grEl) grEl.href = GROUP_URL;
+    }
 
     function getLang() {
       return localStorage.getItem("site_lang") || "uz";
@@ -1211,6 +1264,9 @@
       document.getElementById("t-light").textContent = t.tLight;
       document.getElementById("t-cyber").textContent = t.tCyber;
       document.getElementById("dev-role").textContent = t.devRole;
+      document.getElementById("channel-link").textContent = t.channelBtn;
+      document.getElementById("group-link").textContent = t.groupBtn;
+      applySocialLinks();
 
       document.getElementById("auth-main-title").textContent = t.authTitle;
       document.getElementById("auth-main-sub").textContent = t.authSub;
