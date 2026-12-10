@@ -19,6 +19,7 @@
       --accent-hover: #4ade80;
       --accent-text: #052e16;
       --danger: #ef4444;
+      --warn: #f59e0b;
       --border: rgba(148, 163, 184, 0.22);
       --pill-bg: rgba(255, 255, 255, 0.06);
       --shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
@@ -67,7 +68,7 @@
 
     .container {
       width: 100%;
-      max-width: 580px;
+      max-width: 600px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 20px;
@@ -79,6 +80,7 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
+      align-items: center;
       gap: 10px;
       margin-bottom: 18px;
       padding-bottom: 14px;
@@ -112,6 +114,22 @@
       color: var(--accent-text);
       border-color: var(--accent);
       font-weight: 600;
+    }
+
+    select {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-family: inherit;
+      outline: none;
+      cursor: pointer;
+    }
+
+    select:focus {
+      border-color: var(--accent);
     }
 
     .dev-card {
@@ -252,9 +270,14 @@
       transition: transform 0.15s ease, background 0.15s ease;
     }
 
-    .btn:hover {
+    .btn:hover:not(:disabled) {
       background: var(--accent-hover);
       transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
     }
 
     .btn-sm {
@@ -270,6 +293,17 @@
 
     .btn-sm:hover {
       background: var(--accent-hover);
+    }
+
+    .btn-warn-sm {
+      border: none;
+      background: var(--warn);
+      color: #111827;
+      font-weight: 700;
+      font-size: 11.5px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
     }
 
     .btn-secondary {
@@ -388,6 +422,17 @@
       line-height: 1.45;
     }
 
+    .mute-banner {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid var(--warn);
+      color: var(--warn);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+    }
+
     .user-bar {
       display: flex;
       justify-content: space-between;
@@ -404,6 +449,16 @@
     .badge {
       background: var(--accent);
       color: var(--accent-text);
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      margin-left: 6px;
+    }
+
+    .badge-muted {
+      background: var(--warn);
+      color: #111827;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
@@ -493,7 +548,14 @@
     .user-row-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mute-duration-select {
+      padding: 5px 8px;
+      font-size: 11.5px;
+      border-radius: 8px;
     }
 
     .msg-card {
@@ -634,9 +696,37 @@
 
       <div class="control-group">
         <span class="group-label" id="lbl-lang">Til:</span>
-        <button class="chip active" data-lang="uz">UZ</button>
-        <button class="chip" data-lang="en">EN</button>
-        <button class="chip" data-lang="ru">RU</button>
+        <select id="lang-select" aria-label="Til tanlash">
+          <option value="uz">🇺🇿 O‘zbekcha (UZ)</option>
+          <option value="en">🇬🇧 English (EN)</option>
+          <option value="ru">🇷🇺 Русский (RU)</option>
+          <option value="ar">🇸🇦 العربية (AR)</option>
+          <option value="tr">🇹🇷 Türkçe (TR)</option>
+          <option value="kk">🇰🇿 Қазақша (KK)</option>
+          <option value="ky">🇰🇬 Кыргызча (KY)</option>
+          <option value="tg">🇹🇯 Тоҷикӣ (TG)</option>
+          <option value="az">🇦🇿 Azərbaycan (AZ)</option>
+          <option value="de">🇩🇪 Deutsch (DE)</option>
+          <option value="fr">🇫🇷 Français (FR)</option>
+          <option value="es">🇪🇸 Español (ES)</option>
+          <option value="it">🇮🇹 Italiano (IT)</option>
+          <option value="pt">🇵🇹 Português (PT)</option>
+          <option value="ko">🇰🇷 한국어 (KO)</option>
+          <option value="ja">🇯🇵 日本語 (JA)</option>
+          <option value="zh-CN">🇨🇳 中文 (简体)</option>
+          <option value="hi">🇮🇳 हिन्दी (HI)</option>
+          <option value="fa">🇮🇷 فارسی (FA)</option>
+          <option value="uk">🇺🇦 Українська (UK)</option>
+          <option value="pl">🇵🇱 Polski (PL)</option>
+          <option value="nl">🇳🇱 Nederlands (NL)</option>
+          <option value="sv">🇸🇪 Svenska (SV)</option>
+          <option value="th">🇹🇭 ไทย (TH)</option>
+          <option value="vi">🇻🇳 Tiếng Việt (VI)</option>
+          <option value="id">🇮🇩 Bahasa Indonesia (ID)</option>
+          <option value="ms">🇲🇾 Bahasa Melayu (MS)</option>
+          <option value="el">🇬🇷 Ελληνικά (EL)</option>
+          <option value="he">🇮🇱 עברית (HE)</option>
+        </select>
       </div>
     </div>
 
@@ -708,6 +798,7 @@
         <div>
           <span id="current-email"></span>
           <span class="badge hidden" id="admin-badge">ADMIN</span>
+          <span class="badge-muted hidden" id="muted-badge">MUTED</span>
         </div>
         <button type="button" class="btn-ghost" id="logout-btn">Chiqish</button>
       </div>
@@ -756,7 +847,7 @@
           <div class="error-text hidden" id="admin-error"></div>
         </div>
 
-        <h3 id="users-heading">Tizimdagi foydalanuvchilar va Admin boshqaruvi</h3>
+        <h3 id="users-heading">Tizimdagi foydalanuvchilar, Mute va Admin boshqaruvi</h3>
         <div class="users-list" id="users-list"></div>
 
         <h3 id="admin-msgs-heading">Foydalanuvchilardan kelgan xabarlar</h3>
@@ -771,6 +862,7 @@
       <div class="feedback-box" id="user-feedback-box">
         <h2 id="feedback-title">Adminga xabar / so‘rov yuborish</h2>
         <div class="grid-inputs">
+          <div class="mute-banner hidden" id="user-mute-banner"></div>
           <textarea
             id="feedback-input"
             placeholder="Sizga qanday APK yoki EXE kerak, nimani o‘zgartirish kerak yoki boshqa fikrlaringizni yozing..."
@@ -848,193 +940,81 @@
     let confirmationResult = null;
     let recaptchaVerifier = null;
 
-    const i18n = {
-      uz: {
-        lblTheme: "Dizayn:",
-        lblLang: "Til:",
-        tDark: "Tungi",
-        tLight: "Yorug‘",
-        tCyber: "Kiber",
-        devRole: "Android & Robotics Developer",
-        channelBtn: "📢 Kanal",
-        groupBtn: "💬 Kanal Guruhi",
-        tgStatsHeading: "Kanal obunachilari va Guruh a’zolari soni",
-        lblChannelSubs: "📢 Kanalga obuna bo‘lganlar",
-        lblGroupMembers: "💬 Guruhga qo‘shilganlar",
-        saveTgStatsBtn: "Statistikani saqlash",
-        tgStatsSaved: "Kanal va guruh statistikasi saqlandi!",
-        authTitle: "Hisobga kirish",
-        authSub: "Email va parol orqali kiring yoki yangi hisob yarating.",
-        tabLogin: "Kirish",
-        tabRegister: "Ro‘yxatdan o‘tish",
-        phPass: "Parol (kamida 6 belgi)",
-        phPassConfirm: "Parolni qayta kiriting",
-        emailLinkBtn: "Pochtaga havola yuborish (Passwordless)",
-        orText: "boshqa usullar bilan kirish",
-        loginErr: "Iltimos, to‘g‘ri email manzilini kiriting.",
-        passShortErr: "Parol kamida 6 ta belgidan iborat bo‘lishi kerak.",
-        passMismatchErr: "Parollar bir xil emas.",
-        regSuccess: "Hisob muvaffaqiyatli yaratildi!",
-        linkSent: (mail) => `Tasdiqlash havolasi ${mail} manziliga yuborildi. Pochtani (va Spam papkani) tekshiring.`,
-        logout: "Chiqish",
-        adminTitle: "+ Yangi APK yoki EXE qo‘shish (Barcha qurilmalar uchun)",
-        phDevPhoto: "Dasturchi rasm fayli yoki havolasi (masalan: dev.jpg)",
-        saveBtn: "Saqlash",
-        dropTitle: "APK yoki EXE faylni shu yerga tortib tashlang yoki bosing",
-        dropSub: "Eslatma: haqiqiy .apk yoki .exe faylni GitHub repozitoriyasiga ham yuklang",
-        phName: "Ilova yoki dastur nomi",
-        phDesc: "Qisqacha izoh",
-        phVer: "Versiya (masalan: v1.0)",
-        phFile: "Fayl nomi (masalan: app.apk yoki setup.exe) yoki havola",
-        addBtn: "Qo‘shish va Bulutga Saqlash",
-        usersHeading: "Tizimdagi foydalanuvchilar va Admin boshqaruvi",
-        emptyUsers: "Hozircha foydalanuvchi qayd etilmagan.",
-        makeAdminBtn: "Admin qilish",
-        revokeAdminBtn: "Adminlikni olish",
-        superAdminTag: "ASOSIY ADMIN",
-        adminMsgsHeading: "Foydalanuvchilardan kelgan xabarlar",
-        emptyMsgs: "Hozircha xabar kelmagan.",
-        phReply: "Foydalanuvchiga javob yozing...",
-        sendReplyBtn: "Javobni saqlash",
-        replySaved: "Javob saqlandi!",
-        adminLabel: "Admin javobi:",
-        myMsgsHeading: "Mening xabarlarim va Admin javoblari",
-        emptyMyMsgs: "Siz hali xabar yubormagansiz.",
-        feedbackTitle: "Adminga xabar / so‘rov yuborish",
-        phFeedback: "Sizga qanday APK yoki EXE kerak, nimani o‘zgartirish kerak yoki boshqa fikrlaringizni yozing...",
-        sendFeedbackBtn: "Adminga yuborish",
-        feedbackSent: "Xabaringiz adminga yuborildi!",
-        feedbackEmpty: "Iltimos, avval biror narsa yozing.",
-        siteTitle: "Ilovalar (APK / EXE)",
-        siteSub: "Kerakli APK yoki EXE faylni tanlab yuklab oling.",
-        dlBtn: "⬇ Yuklab olish",
-        delBtn: "O‘chirish",
-        emptyList: "Hozircha fayl qo‘shilmagan."
-      },
-      en: {
-        lblTheme: "Theme:",
-        lblLang: "Lang:",
-        tDark: "Dark",
-        tLight: "Light",
-        tCyber: "Cyber",
-        devRole: "Android & Robotics Developer",
-        channelBtn: "📢 Channel",
-        groupBtn: "💬 Channel Group",
-        tgStatsHeading: "Channel Subscribers & Group Members",
-        lblChannelSubs: "📢 Channel subscribers",
-        lblGroupMembers: "💬 Group members",
-        saveTgStatsBtn: "Save statistics",
-        tgStatsSaved: "Channel and group statistics saved!",
-        authTitle: "Account Access",
-        authSub: "Sign in with email & password or create a new account.",
-        tabLogin: "Sign In",
-        tabRegister: "Register",
-        phPass: "Password (min 6 chars)",
-        phPassConfirm: "Confirm password",
-        emailLinkBtn: "Send sign-in link (Passwordless)",
-        orText: "other sign-in methods",
-        loginErr: "Please enter a valid email address.",
-        passShortErr: "Password must be at least 6 characters.",
-        passMismatchErr: "Passwords do not match.",
-        regSuccess: "Account created successfully!",
-        linkSent: (mail) => `Sign-in link sent to ${mail}. Check your inbox (and Spam folder).`,
-        logout: "Log out",
-        adminTitle: "+ Add New APK or EXE (Synced to all devices)",
-        phDevPhoto: "Developer image file or URL (e.g. dev.jpg)",
-        saveBtn: "Save",
-        dropTitle: "Drag & drop APK or EXE file here or click to choose",
-        dropSub: "Note: also upload the actual .apk or .exe file to your GitHub repo",
-        phName: "App or program name",
-        phDesc: "Short description",
-        phVer: "Version (e.g. v1.0)",
-        phFile: "File name (e.g. app.apk or setup.exe) or URL",
-        addBtn: "Add & Save to Cloud",
-        usersHeading: "Registered Users & Admin Management",
-        emptyUsers: "No users recorded yet.",
-        makeAdminBtn: "Make Admin",
-        revokeAdminBtn: "Remove Admin",
-        superAdminTag: "MAIN ADMIN",
-        adminMsgsHeading: "Messages from Users",
-        emptyMsgs: "No messages yet.",
-        phReply: "Write a reply to this user...",
-        sendReplyBtn: "Save Reply",
-        replySaved: "Reply saved!",
-        adminLabel: "Admin reply:",
-        myMsgsHeading: "My Messages & Admin Replies",
-        emptyMyMsgs: "You haven't sent any messages yet.",
-        feedbackTitle: "Send a Message / Request to Admin",
-        phFeedback: "Write what APK or EXE you need, suggestions, or anything else...",
-        sendFeedbackBtn: "Send to Admin",
-        feedbackSent: "Your message has been sent to the admin!",
-        feedbackEmpty: "Please write a message first.",
-        siteTitle: "Apps & Programs (APK / EXE)",
-        siteSub: "Choose an APK or EXE file to download.",
-        dlBtn: "⬇ Download",
-        delBtn: "Delete",
-        emptyList: "No files added yet."
-      },
-      ru: {
-        lblTheme: "Тема:",
-        lblLang: "Язык:",
-        tDark: "Тёмная",
-        tLight: "Светлая",
-        tCyber: "Кибер",
-        devRole: "Android & Robotics Developer",
-        channelBtn: "📢 Канал",
-        groupBtn: "💬 Группа канала",
-        tgStatsHeading: "Подписчики канала и участники группы",
-        lblChannelSubs: "📢 Подписчиков в канале",
-        lblGroupMembers: "💬 Участников в группе",
-        saveTgStatsBtn: "Сохранить статистику",
-        tgStatsSaved: "Статистика канала и группы сохранена!",
-        authTitle: "Вход в аккаунт",
-        authSub: "Войдите по email и паролю или создайте новый аккаунт.",
-        tabLogin: "Вход",
-        tabRegister: "Регистрация",
-        phPass: "Пароль (минимум 6 символов)",
-        phPassConfirm: "Повторите пароль",
-        emailLinkBtn: "Отправить ссылку на почту",
-        orText: "другие способы входа",
-        loginErr: "Пожалуйста, введите корректный email.",
-        passShortErr: "Пароль должен содержать минимум 6 символов.",
-        passMismatchErr: "Пароли не совпадают.",
-        regSuccess: "Аккаунт успешно создан!",
-        linkSent: (mail) => `Ссылка для входа отправлена на ${mail}. Проверьте почту и папку Спам.`,
-        logout: "Выйти",
-        adminTitle: "+ Добавить новый APK или EXE (Для всех устройств)",
-        phDevPhoto: "Файл или ссылка фото разработчика (например: dev.jpg)",
-        saveBtn: "Сохранить",
-        dropTitle: "Перетащите APK или EXE файл сюда или нажмите для выбора",
-        dropSub: "Примечание: также загрузите сам .apk или .exe файл в репозиторий GitHub",
-        phName: "Название приложения или программы",
-        phDesc: "Краткое описание",
-        phVer: "Версия (например: v1.0)",
-        phFile: "Имя файла (например: app.apk или setup.exe) или ссылка",
-        addBtn: "Добавить и сохранить в облако",
-        usersHeading: "Пользователи и управление админами",
-        emptyUsers: "Пользователей пока нет.",
-        makeAdminBtn: "Сделать админом",
-        revokeAdminBtn: "Снять админку",
-        superAdminTag: "ГЛАВНЫЙ АДМИН",
-        adminMsgsHeading: "Сообщения от пользователей",
-        emptyMsgs: "Сообщений пока нет.",
-        phReply: "Напишите ответ пользователю...",
-        sendReplyBtn: "Сохранить ответ",
-        replySaved: "Ответ сохранён!",
-        adminLabel: "Ответ админа:",
-        myMsgsHeading: "Мои сообщения и ответы админа",
-        emptyMyMsgs: "Вы ещё не отправляли сообщений.",
-        feedbackTitle: "Отправить сообщение / запрос админу",
-        phFeedback: "Напишите, какой APK или EXE вам нужен, предложения или отзывы...",
-        sendFeedbackBtn: "Отправить админу",
-        feedbackSent: "Ваше сообщение отправлено админу!",
-        feedbackEmpty: "Пожалуйста, сначала напишите сообщение.",
-        siteTitle: "Приложения (APK / EXE)",
-        siteSub: "Выберите APK или EXE файл для скачивания.",
-        dlBtn: "⬇ Скачать",
-        delBtn: "Удалить",
-        emptyList: "Файлы пока не добавлены."
-      }
+    const baseStrings = {
+      lblTheme: "Dizayn:",
+      lblLang: "Til:",
+      tDark: "Tungi",
+      tLight: "Yorug‘",
+      tCyber: "Kiber",
+      devRole: "Android & Robotics Developer",
+      channelBtn: "📢 Kanal",
+      groupBtn: "💬 Kanal Guruhi",
+      tgStatsHeading: "Kanal obunachilari va Guruh a’zolari soni",
+      lblChannelSubs: "📢 Kanalga obuna bo‘lganlar",
+      lblGroupMembers: "💬 Guruhga qo‘shilganlar",
+      saveTgStatsBtn: "Statistikani saqlash",
+      tgStatsSaved: "Kanal va guruh statistikasi saqlandi!",
+      authTitle: "Hisobga kirish",
+      authSub: "Email va parol orqali kiring yoki yangi hisob yarating.",
+      tabLogin: "Kirish",
+      tabRegister: "Ro‘yxatdan o‘tish",
+      phPass: "Parol (kamida 6 belgi)",
+      phPassConfirm: "Parolni qayta kiriting",
+      emailLinkBtn: "Pochtaga havola yuborish (Passwordless)",
+      orText: "boshqa usullar bilan kirish",
+      loginErr: "Iltimos, to‘g‘ri email manzilini kiriting.",
+      passShortErr: "Parol kamida 6 ta belgidan iborat bo‘lishi kerak.",
+      passMismatchErr: "Parollar bir xil emas.",
+      regSuccess: "Hisob muvaffaqiyatli yaratildi!",
+      linkSentPrefix: "Tasdiqlash havolasi yuborildi:",
+      logout: "Chiqish",
+      adminTitle: "+ Yangi APK yoki EXE qo‘shish (Barcha qurilmalar uchun)",
+      phDevPhoto: "Dasturchi rasm fayli yoki havolasi (masalan: dev.jpg)",
+      saveBtn: "Saqlash",
+      dropTitle: "APK yoki EXE faylni shu yerga tortib tashlang yoki bosing",
+      dropSub: "Eslatma: haqiqiy .apk yoki .exe faylni GitHub repozitoriyasiga ham yuklang",
+      phName: "Ilova yoki dastur nomi",
+      phDesc: "Qisqacha izoh",
+      phVer: "Versiya (masalan: v1.0)",
+      phFile: "Fayl nomi (masalan: app.apk yoki setup.exe) yoki havola",
+      addBtn: "Qo‘shish va Bulutga Saqlash",
+      usersHeading: "Tizimdagi foydalanuvchilar, Mute va Admin boshqaruvi",
+      emptyUsers: "Hozircha foydalanuvchi qayd etilmagan.",
+      makeAdminBtn: "Admin qilish",
+      revokeAdminBtn: "Adminlikni olish",
+      superAdminTag: "ASOSIY ADMIN",
+      muteBtn: "Mute qilish",
+      unmuteBtn: "Mute olish",
+      mutedTag: "MUTED",
+      mutedUntilPrefix: "Xabar yuborish cheklangan. Tugash vaqti:",
+      mutedForeverText: "Siz admin tomonidan doimiy mute qilingansiz (xabar yuborish mumkin emas).",
+      muteSavedText: "Mute holati yangilandi!",
+      dur1h: "1 soat",
+      dur24h: "24 soat",
+      dur7d: "7 kun",
+      durForever: "Doimiy",
+      adminMsgsHeading: "Foydalanuvchilardan kelgan xabarlar",
+      emptyMsgs: "Hozircha xabar kelmagan.",
+      phReply: "Foydalanuvchiga javob yozing...",
+      sendReplyBtn: "Javobni saqlash",
+      replySaved: "Javob saqlandi!",
+      adminLabel: "Admin javobi:",
+      myMsgsHeading: "Mening xabarlarim va Admin javoblari",
+      emptyMyMsgs: "Siz hali xabar yubormagansiz.",
+      feedbackTitle: "Adminga xabar / so‘rov yuborish",
+      phFeedback: "Sizga qanday APK yoki EXE kerak, nimani o‘zgartirish kerak yoki boshqa fikrlaringizni yozing...",
+      sendFeedbackBtn: "Adminga yuborish",
+      feedbackSent: "Xabaringiz adminga yuborildi!",
+      feedbackEmpty: "Iltimos, avval biror narsa yozing.",
+      siteTitle: "Ilovalar (APK / EXE)",
+      siteSub: "Kerakli APK yoki EXE faylni tanlab yuklab oling.",
+      dlBtn: "⬇ Yuklab olish",
+      delBtn: "O‘chirish",
+      emptyList: "Hozircha fayl qo‘shilmagan."
+    };
+
+    const translationsByLang = {
+      uz: { ...baseStrings }
     };
 
     const loginScreen = document.getElementById("login-screen");
@@ -1050,6 +1030,7 @@
     const loginError = document.getElementById("login-error");
     const currentEmailEl = document.getElementById("current-email");
     const adminBadge = document.getElementById("admin-badge");
+    const mutedBadge = document.getElementById("muted-badge");
     const adminPanel = document.getElementById("admin-panel");
     const logoutBtn = document.getElementById("logout-btn");
     const apkListEl = document.getElementById("apk-list");
@@ -1063,6 +1044,7 @@
     const devPhotoInput = document.getElementById("dev-photo-input");
     const saveDevPhotoBtn = document.getElementById("save-dev-photo-btn");
     const usersListEl = document.getElementById("users-list");
+    const userMuteBannerEl = document.getElementById("user-mute-banner");
     const feedbackInput = document.getElementById("feedback-input");
     const sendFeedbackBtn = document.getElementById("send-feedback-btn");
     const feedbackInfo = document.getElementById("feedback-info");
@@ -1076,6 +1058,7 @@
     const channelSubsInput = document.getElementById("channel-subs-input");
     const groupMembersInput = document.getElementById("group-members-input");
     const saveTgStatsBtn = document.getElementById("save-tg-stats-btn");
+    const langSelectEl = document.getElementById("lang-select");
     const phoneBox = document.getElementById("phone-box");
     const phoneInput = document.getElementById("phone-input");
     const sendSmsBtn = document.getElementById("send-sms-btn");
@@ -1087,6 +1070,10 @@
 
     let currentLang = localStorage.getItem("site_lang") || "uz";
     let currentTheme = localStorage.getItem("site_theme") || "dark";
+
+    function getT() {
+      return translationsByLang[currentLang] || baseStrings;
+    }
 
     function normalizeEmail(email) {
       return (email || "").trim().toLowerCase();
@@ -1101,6 +1088,113 @@
       if (!normalized) return false;
       if (isSuperAdmin(normalized)) return true;
       return usersCache.some((u) => normalizeEmail(u.email) === normalized && u.isAdmin === true);
+    }
+
+    function getUserRecord(email) {
+      const normalized = normalizeEmail(email);
+      if (!normalized) return null;
+      return usersCache.find((u) => normalizeEmail(u.email) === normalized) || null;
+    }
+
+    function getMuteStatus(userRecord) {
+      if (!userRecord || !userRecord.isMuted) {
+        return { muted: false, forever: false, untilMs: null };
+      }
+      if (!userRecord.mutedUntil) {
+        return { muted: true, forever: true, untilMs: null };
+      }
+      const untilMs =
+        typeof userRecord.mutedUntil === "number"
+          ? userRecord.mutedUntil
+          : userRecord.mutedUntil?.toMillis
+            ? userRecord.mutedUntil.toMillis()
+            : Date.parse(userRecord.mutedUntil);
+
+      if (!untilMs || Number.isNaN(untilMs)) {
+        return { muted: true, forever: true, untilMs: null };
+      }
+      if (Date.now() >= untilMs) {
+        return { muted: false, forever: false, untilMs: null };
+      }
+      return { muted: true, forever: false, untilMs };
+    }
+
+    function syncMuteUI() {
+      const t = getT();
+      const rec = getUserRecord(verifiedEmail);
+      const status = getMuteStatus(rec);
+      mutedBadge.classList.toggle("hidden", !status.muted);
+
+      if (!verifiedEmail || isAdminEmail(verifiedEmail)) {
+        userMuteBannerEl.classList.add("hidden");
+        feedbackInput.disabled = false;
+        sendFeedbackBtn.disabled = false;
+        return;
+      }
+
+      if (status.muted) {
+        userMuteBannerEl.classList.remove("hidden");
+        if (status.forever) {
+          userMuteBannerEl.textContent = t.mutedForeverText;
+        } else {
+          const dt = new Date(status.untilMs).toLocaleString();
+          userMuteBannerEl.textContent = `${t.mutedUntilPrefix} ${dt}`;
+        }
+        feedbackInput.disabled = true;
+        sendFeedbackBtn.disabled = true;
+      } else {
+        userMuteBannerEl.classList.add("hidden");
+        feedbackInput.disabled = false;
+        sendFeedbackBtn.disabled = false;
+      }
+    }
+
+    async function translateStringGoogle(text, targetLang) {
+      const clean = (text || "").trim();
+      if (!clean || targetLang === "uz") return text;
+      const cacheKey = `tr_${targetLang}_${clean}`;
+      const cached = localStorage.getItem(cacheKey);
+      if (cached) return cached;
+
+      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=uz&tl=${encodeURIComponent(
+        targetLang
+      )}&dt=t&q=${encodeURIComponent(clean)}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("Translate HTTP error");
+      const data = await res.json();
+      const translated = Array.isArray(data?.[0])
+        ? data[0].map((part) => part?.[0] || "").join("")
+        : clean;
+      const result = translated || clean;
+      try {
+        localStorage.setItem(cacheKey, result);
+      } catch (_) {}
+      return result;
+    }
+
+    async function loadLanguageDictionary(lang) {
+      const code = (lang || "uz").trim();
+      if (code === "uz") {
+        translationsByLang.uz = { ...baseStrings };
+        return translationsByLang.uz;
+      }
+      if (translationsByLang[code]) {
+        return translationsByLang[code];
+      }
+
+      const entries = Object.entries(baseStrings);
+      const translatedEntries = await Promise.all(
+        entries.map(async ([k, v]) => {
+          try {
+            const tr = await translateStringGoogle(v, code);
+            return [k, tr];
+          } catch (_) {
+            return [k, v];
+          }
+        })
+      );
+      translationsByLang[code] = Object.fromEntries(translatedEntries);
+      return translationsByLang[code];
     }
 
     function renderTgStatsUI() {
@@ -1125,15 +1219,17 @@
       });
     }
 
-    function applyLang(lang) {
-      currentLang = i18n[lang] ? lang : "uz";
+    async function applyLang(lang) {
+      currentLang = (lang || "uz").trim();
       localStorage.setItem("site_lang", currentLang);
       document.documentElement.lang = currentLang;
-      document.querySelectorAll("[data-lang]").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.lang === currentLang);
-      });
+      if (langSelectEl.value !== currentLang) {
+        langSelectEl.value = currentLang;
+      }
 
-      const t = i18n[currentLang];
+      const t = await loadLanguageDictionary(currentLang);
+      if (currentLang !== langSelectEl.value) return;
+
       document.getElementById("lbl-theme").textContent = t.lblTheme;
       document.getElementById("lbl-lang").textContent = t.lblLang;
       document.getElementById("t-dark").textContent = t.tDark;
@@ -1156,6 +1252,7 @@
       emailLinkBtn.textContent = t.emailLinkBtn;
       document.getElementById("or-text").textContent = t.orText;
       logoutBtn.textContent = t.logout;
+      mutedBadge.textContent = t.mutedTag;
       document.getElementById("admin-title").textContent = t.adminTitle;
       devPhotoInput.placeholder = t.phDevPhoto;
       saveDevPhotoBtn.textContent = t.saveBtn;
@@ -1175,6 +1272,7 @@
       document.getElementById("site-title").textContent = t.siteTitle;
       document.getElementById("site-sub").textContent = t.siteSub;
 
+      syncMuteUI();
       renderApps();
       renderUsers();
       renderMessages();
@@ -1182,7 +1280,7 @@
 
     function setAuthMode(mode) {
       authMode = mode;
-      const t = i18n[currentLang];
+      const t = getT();
       tabLoginBtn.classList.toggle("active", mode === "login");
       tabRegisterBtn.classList.toggle("active", mode === "register");
       registerPasswordConfirmInput.classList.toggle("hidden", mode !== "register");
@@ -1198,8 +1296,8 @@
       btn.addEventListener("click", () => applyTheme(btn.dataset.theme));
     });
 
-    document.querySelectorAll("[data-lang]").forEach((btn) => {
-      btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+    langSelectEl.addEventListener("change", () => {
+      applyLang(langSelectEl.value);
     });
 
     function showLoginError(msg) {
@@ -1255,7 +1353,7 @@
     }
 
     passAuthBtn.addEventListener("click", async () => {
-      const t = i18n[currentLang];
+      const t = getT();
       const email = normalizeEmail(loginEmailInput.value);
       const password = loginPasswordInput.value;
       const confirmPass = registerPasswordConfirmInput.value;
@@ -1288,7 +1386,7 @@
     });
 
     emailLinkBtn.addEventListener("click", async () => {
-      const t = i18n[currentLang];
+      const t = getT();
       const email = normalizeEmail(loginEmailInput.value);
       if (!email || !email.includes("@")) {
         showLoginError(t.loginErr);
@@ -1301,7 +1399,7 @@
       try {
         await sendSignInLinkToEmail(auth, email, actionCodeSettings);
         window.localStorage.setItem("emailForSignIn", email);
-        showLoginInfo(t.linkSent(email));
+        showLoginInfo(`${t.linkSentPrefix} ${email}`);
       } catch (err) {
         showLoginError(err.message);
       }
@@ -1366,7 +1464,7 @@
     if (isSignInWithEmailLink(auth, window.location.href)) {
       let email = window.localStorage.getItem("emailForSignIn");
       if (!email) {
-        email = window.prompt("Email manzilingizni kiriting:");
+        email = window.prompt("Email:");
       }
       if (email) {
         signInWithEmailLink(auth, email, window.location.href)
@@ -1383,7 +1481,7 @@
     });
 
     saveTgStatsBtn.addEventListener("click", async () => {
-      const t = i18n[currentLang];
+      const t = getT();
       const nextCh = Math.max(0, parseInt(channelSubsInput.value, 10) || 0);
       const nextGr = Math.max(0, parseInt(groupMembersInput.value, 10) || 0);
       try {
@@ -1403,11 +1501,11 @@
     });
 
     saveDevPhotoBtn.addEventListener("click", async () => {
-      const t = i18n[currentLang];
+      const t = getT();
       const photoUrl = devPhotoInput.value.trim() || DEFAULT_DEV_AVATAR;
       try {
         await setDoc(doc(db, "settings", "developer"), { photoUrl }, { merge: true });
-        showAdminInfo(t.saveBtn + "!");
+        showAdminInfo(`${t.saveBtn}!`);
       } catch (err) {
         showAdminError(err.message);
       }
@@ -1440,13 +1538,14 @@
     });
 
     addApkBtn.addEventListener("click", async () => {
+      const t = getT();
       const name = document.getElementById("new-name").value.trim();
       const desc = document.getElementById("new-desc").value.trim();
       const ver = document.getElementById("new-ver").value.trim() || "v1.0";
       const file = document.getElementById("new-file").value.trim();
 
       if (!name || !file) {
-        showAdminError("Ilova nomi va fayl/havola majburiy.");
+        showAdminError("Name / File");
         return;
       }
 
@@ -1463,17 +1562,17 @@
         document.getElementById("new-ver").value = "";
         document.getElementById("new-file").value = "";
         selectedFilePill.classList.add("hidden");
-        showAdminInfo("Saqlandi!");
+        showAdminInfo(`${t.saveBtn}!`);
       } catch (err) {
         showAdminError(err.message);
       }
     });
 
     function renderApps() {
-      const t = i18n[currentLang];
+      const t = getT();
       const isAdmin = isAdminEmail(verifiedEmail);
       if (!appsCache.length) {
-        apkListEl.innerHTML = `<p class="subtitle">${t.emptyList}</p>`;
+        apkListEl.innerHTML = `<p class="subtitle">${escapeHtml(t.emptyList)}</p>`;
         return;
       }
       apkListEl.innerHTML = appsCache
@@ -1487,8 +1586,8 @@
                 <small>${escapeHtml(appItem.file)}</small>
               </div>
               <div class="apk-actions">
-                <a class="btn" href="${escapeAttr(href)}" download>${t.dlBtn}</a>
-                ${isAdmin ? `<button type="button" class="btn-danger" data-del-app="${appItem.id}">${t.delBtn}</button>` : ""}
+                <a class="btn" href="${escapeAttr(href)}" download>${escapeHtml(t.dlBtn)}</a>
+                ${isAdmin ? `<button type="button" class="btn-danger" data-del-app="${appItem.id}">${escapeHtml(t.delBtn)}</button>` : ""}
               </div>
             </div>
           `;
@@ -1503,35 +1602,86 @@
     }
 
     function renderUsers() {
-      const t = i18n[currentLang];
+      const t = getT();
       if (!isAdminEmail(verifiedEmail)) return;
       if (!usersCache.length) {
-        usersListEl.innerHTML = `<p class="user-row-meta">${t.emptyUsers}</p>`;
+        usersListEl.innerHTML = `<p class="user-row-meta">${escapeHtml(t.emptyUsers)}</p>`;
         return;
       }
       usersListEl.innerHTML = usersCache
         .map((u) => {
           const mainAdmin = isSuperAdmin(u.email);
           const uIsAdmin = mainAdmin || u.isAdmin === true;
+          const muteInfo = getMuteStatus(u);
+          const muteStatusLabel = muteInfo.muted
+            ? muteInfo.forever
+              ? `${t.mutedTag} (${t.durForever})`
+              : `${t.mutedTag} (${new Date(muteInfo.untilMs).toLocaleString()})`
+            : "";
+
           return `
             <div class="user-row">
               <div>
                 <div class="user-row-email">${escapeHtml(u.email)}</div>
-                <div class="user-row-meta">${mainAdmin ? t.superAdminTag : uIsAdmin ? "ADMIN" : "USER"}</div>
+                <div class="user-row-meta">
+                  ${mainAdmin ? escapeHtml(t.superAdminTag) : uIsAdmin ? "ADMIN" : "USER"}
+                  ${muteStatusLabel ? ` • <span style="color:var(--warn)">${escapeHtml(muteStatusLabel)}</span>` : ""}
+                </div>
               </div>
               <div class="user-row-actions">
                 ${
                   mainAdmin
                     ? ""
-                    : `<button type="button" class="btn-sm" data-toggle-admin="${u.id}" data-next-admin="${!uIsAdmin}">
-                        ${uIsAdmin ? t.revokeAdminBtn : t.makeAdminBtn}
-                      </button>`
+                    : `
+                      <select class="mute-duration-select" data-mute-dur="${u.id}">
+                        <option value="1h">${escapeHtml(t.dur1h)}</option>
+                        <option value="24h">${escapeHtml(t.dur24h)}</option>
+                        <option value="7d">${escapeHtml(t.dur7d)}</option>
+                        <option value="forever">${escapeHtml(t.durForever)}</option>
+                      </select>
+                      <button type="button" class="${muteInfo.muted ? "btn-sm" : "btn-warn-sm"}" data-toggle-mute="${u.id}" data-currently-muted="${muteInfo.muted}">
+                        ${muteInfo.muted ? escapeHtml(t.unmuteBtn) : escapeHtml(t.muteBtn)}
+                      </button>
+                      <button type="button" class="btn-sm" data-toggle-admin="${u.id}" data-next-admin="${!uIsAdmin}">
+                        ${uIsAdmin ? escapeHtml(t.revokeAdminBtn) : escapeHtml(t.makeAdminBtn)}
+                      </button>
+                    `
                 }
               </div>
             </div>
           `;
         })
         .join("");
+
+      usersListEl.querySelectorAll("[data-toggle-mute]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const t = getT();
+          const userId = btn.dataset.toggleMute;
+          const currentlyMuted = btn.dataset.currentlyMuted === "true";
+          const durSelect = usersListEl.querySelector(`[data-mute-dur="${userId}"]`);
+          const dur = durSelect ? durSelect.value : "24h";
+
+          if (currentlyMuted) {
+            await updateDoc(doc(db, "users", userId), {
+              isMuted: false,
+              mutedUntil: null
+            });
+          } else {
+            let mutedUntil = null;
+            const now = Date.now();
+            if (dur === "1h") mutedUntil = now + 60 * 60 * 1000;
+            else if (dur === "24h") mutedUntil = now + 24 * 60 * 60 * 1000;
+            else if (dur === "7d") mutedUntil = now + 7 * 24 * 60 * 60 * 1000;
+            else mutedUntil = null;
+
+            await updateDoc(doc(db, "users", userId), {
+              isMuted: true,
+              mutedUntil
+            });
+          }
+          showAdminInfo(t.muteSavedText);
+        });
+      });
 
       usersListEl.querySelectorAll("[data-toggle-admin]").forEach((btn) => {
         btn.addEventListener("click", async () => {
@@ -1542,7 +1692,14 @@
     }
 
     sendFeedbackBtn.addEventListener("click", async () => {
-      const t = i18n[currentLang];
+      const t = getT();
+      const rec = getUserRecord(verifiedEmail);
+      const muteInfo = getMuteStatus(rec);
+      if (!isAdminEmail(verifiedEmail) && muteInfo.muted) {
+        showFeedbackError(muteInfo.forever ? t.mutedForeverText : `${t.mutedUntilPrefix} ${new Date(muteInfo.untilMs).toLocaleString()}`);
+        return;
+      }
+
       const text = feedbackInput.value.trim();
       if (!text) {
         showFeedbackError(t.feedbackEmpty);
@@ -1563,12 +1720,12 @@
     });
 
     function renderMessages() {
-      const t = i18n[currentLang];
+      const t = getT();
       const isAdmin = isAdminEmail(verifiedEmail);
 
       if (isAdmin) {
         if (!messagesCache.length) {
-          adminMessagesListEl.innerHTML = `<p class="user-row-meta">${t.emptyMsgs}</p>`;
+          adminMessagesListEl.innerHTML = `<p class="user-row-meta">${escapeHtml(t.emptyMsgs)}</p>`;
         } else {
           adminMessagesListEl.innerHTML = messagesCache
             .map(
@@ -1581,8 +1738,8 @@
                   <div class="reply-form">
                     <textarea class="reply-textarea" data-reply-input="${m.id}" placeholder="${escapeAttr(t.phReply)}">${escapeHtml(m.reply || "")}</textarea>
                     <div class="msg-actions">
-                      <button type="button" class="btn-sm" data-save-reply="${m.id}">${t.sendReplyBtn}</button>
-                      <button type="button" class="btn-danger-sm" data-del-msg="${m.id}">${t.delBtn}</button>
+                      <button type="button" class="btn-sm" data-save-reply="${m.id}">${escapeHtml(t.sendReplyBtn)}</button>
+                      <button type="button" class="btn-danger-sm" data-del-msg="${m.id}">${escapeHtml(t.delBtn)}</button>
                     </div>
                   </div>
                 </div>
@@ -1609,7 +1766,7 @@
 
       const mine = messagesCache.filter((m) => normalizeEmail(m.email) === normalizeEmail(verifiedEmail));
       if (!mine.length) {
-        userMessagesListEl.innerHTML = `<p class="user-row-meta">${t.emptyMyMsgs}</p>`;
+        userMessagesListEl.innerHTML = `<p class="user-row-meta">${escapeHtml(t.emptyMyMsgs)}</p>`;
       } else {
         userMessagesListEl.innerHTML = mine
           .map(
@@ -1618,7 +1775,7 @@
                 <p class="msg-body">${escapeHtml(m.text)}</p>
                 ${
                   m.reply
-                    ? `<div class="admin-reply-box"><span class="admin-reply-label">${t.adminLabel}</span>${escapeHtml(m.reply)}</div>`
+                    ? `<div class="admin-reply-box"><span class="admin-reply-label">${escapeHtml(t.adminLabel)}</span>${escapeHtml(m.reply)}</div>`
                     : ""
                 }
               </div>
@@ -1644,6 +1801,7 @@
       const admin = isAdminEmail(verifiedEmail);
       adminBadge.classList.toggle("hidden", !admin);
       adminPanel.classList.toggle("hidden", !admin);
+      syncMuteUI();
       renderApps();
       renderUsers();
       renderMessages();
