@@ -19,6 +19,7 @@
       --tg-hover: #1b87bc;
       --success: #22c55e;
       --warn: #f59e0b;
+      --danger: #ef4444;
       --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
 
@@ -36,14 +37,11 @@
       --tg-hover: #0077b3;
       --success: #16a34a;
       --warn: #d97706;
+      --danger: #dc2626;
       --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -54,11 +52,7 @@
       transition: background 0.25s ease, color 0.25s ease;
     }
 
-    .container {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 24px 16px 64px;
-    }
+    .container { max-width: 1160px; margin: 0 auto; padding: 24px 16px 64px; }
 
     header {
       display: flex;
@@ -74,23 +68,26 @@
       margin-bottom: 18px;
     }
 
-    .brand h1 {
-      font-size: 1.6rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .brand p {
-      color: var(--muted);
-      font-size: 0.94rem;
-      margin-top: 3px;
-    }
+    .brand h1 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand p { color: var(--muted); font-size: 0.94rem; margin-top: 3px; }
 
     .header-controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
+    }
+
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 600;
     }
 
     .lang-switch {
@@ -113,10 +110,7 @@
       cursor: pointer;
     }
 
-    .lang-btn.active {
-      background: var(--accent-2);
-      color: #fff;
-    }
+    .lang-btn.active { background: var(--accent-2); color: #fff; }
 
     .btn {
       display: inline-flex;
@@ -135,30 +129,13 @@
       transition: transform 0.15s ease, opacity 0.2s ease, background 0.2s ease;
     }
 
-    .btn:hover {
-      transform: translateY(-1px);
-      opacity: 0.96;
-    }
-
-    .btn-sm {
-      padding: 7px 11px;
-      font-size: 0.83rem;
-      border-radius: 9px;
-    }
-
-    .btn-tg {
-      background: var(--tg);
-    }
-
-    .btn-tg:hover {
-      background: var(--tg-hover);
-    }
-
-    .btn-ghost {
-      background: var(--surface-2);
-      border-color: var(--border);
-      color: var(--text);
-    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.96; }
+    .btn-sm { padding: 7px 11px; font-size: 0.82rem; border-radius: 9px; }
+    .btn-tg { background: var(--tg); }
+    .btn-tg:hover { background: var(--tg-hover); }
+    .btn-ghost { background: var(--surface-2); border-color: var(--border); color: var(--text); }
+    .btn-success { background: var(--success); color: #052e16; }
+    .btn-danger { background: var(--danger); color: #fff; }
 
     .stats-bar {
       display: grid;
@@ -167,75 +144,85 @@
       margin-bottom: 18px;
     }
 
-    .stat-card {
+    .stat-card, .admin-panel, .controls-panel, .card, .state-box, .modal {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 18px;
       box-shadow: var(--shadow);
     }
 
-    .stat-label {
-      font-size: 0.82rem;
-      color: var(--muted);
+    .stat-card { border-radius: 14px; padding: 14px 18px; }
+    .stat-label { font-size: 0.82rem; color: var(--muted); }
+    .stat-value { font-size: 1.35rem; font-weight: 800; margin-top: 2px; color: var(--accent); }
+
+    /* Admin Panel */
+    .admin-panel {
+      display: none;
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 18px;
+      border-color: rgba(56, 189, 248, 0.35);
     }
 
-    .stat-value {
-      font-size: 1.35rem;
-      font-weight: 800;
-      margin-top: 2px;
-      color: var(--accent);
-    }
+    .admin-panel.visible { display: block; }
 
-    .controls-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 20px;
-      box-shadow: var(--shadow);
-    }
-
-    .controls-row {
+    .admin-header {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .admin-badge {
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--success);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 10px;
       margin-bottom: 12px;
     }
 
-    .search-input {
-      flex: 1 1 260px;
-      padding: 11px 14px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 0.95rem;
-      outline: none;
-    }
-
-    .select-input {
-      padding: 11px 13px;
+    .field-input, .field-textarea, .search-input, .select-input {
+      width: 100%;
+      padding: 10px 13px;
       border-radius: 11px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
       font-size: 0.92rem;
       outline: none;
-      min-width: 170px;
+      font-family: inherit;
     }
 
-    .search-input:focus,
-    .select-input:focus {
+    .field-textarea { min-height: 76px; resize: vertical; margin-bottom: 12px; }
+    .field-input:focus, .field-textarea:focus, .search-input:focus, .select-input:focus {
       border-color: var(--accent);
     }
 
-    .quick-chips {
+    .checkbox-row {
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       gap: 8px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 12px;
     }
 
+    .controls-panel { border-radius: 16px; padding: 16px; margin-bottom: 20px; }
+    .controls-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .search-input { flex: 1 1 260px; }
+    .select-input { width: auto; min-width: 170px; }
+
+    .quick-chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip {
       border: 1px solid var(--border);
       background: var(--surface-2);
@@ -246,12 +233,7 @@
       font-weight: 600;
       cursor: pointer;
     }
-
-    .chip.active {
-      background: var(--accent);
-      color: #04101d;
-      border-color: var(--accent);
-    }
+    .chip.active { background: var(--accent); color: #04101d; border-color: var(--accent); }
 
     .grid {
       display: grid;
@@ -260,66 +242,23 @@
     }
 
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
       border-radius: 16px;
       padding: 18px;
-      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
     }
 
-    .badges-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
+    .badges-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+    .badge { padding: 2px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+    .badge-ver { background: rgba(56, 189, 248, 0.15); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.3); }
+    .badge-new { background: rgba(34, 197, 94, 0.16); color: var(--success); border: 1px solid rgba(34, 197, 94, 0.35); }
+    .badge-platform { background: rgba(245, 158, 11, 0.15); color: var(--warn); border: 1px solid rgba(245, 158, 11, 0.35); }
 
-    .badge {
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-    }
-
-    .badge-ver {
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-    }
-
-    .badge-new {
-      background: rgba(34, 197, 94, 0.16);
-      color: var(--success);
-      border: 1px solid rgba(34, 197, 94, 0.35);
-    }
-
-    .badge-platform {
-      background: rgba(245, 158, 11, 0.15);
-      color: var(--warn);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-    }
-
-    .card h2 {
-      font-size: 1.16rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .meta {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .desc {
-      font-size: 0.92rem;
-      margin-bottom: 10px;
-    }
+    .card h2 { font-size: 1.16rem; font-weight: 700; margin-bottom: 4px; }
+    .meta { font-size: 0.82rem; color: var(--muted); margin-bottom: 10px; }
+    .desc { font-size: 0.92rem; margin-bottom: 10px; }
 
     .what-box {
       background: var(--surface-2);
@@ -330,13 +269,7 @@
       color: var(--muted);
       margin-bottom: 10px;
     }
-
-    .what-box strong {
-      color: var(--text);
-      display: block;
-      font-size: 0.8rem;
-      margin-bottom: 2px;
-    }
+    .what-box strong { color: var(--text); display: block; font-size: 0.8rem; margin-bottom: 2px; }
 
     .changelog-box {
       background: var(--surface-2);
@@ -345,30 +278,19 @@
       font-size: 0.82rem;
       color: var(--muted);
     }
+    .changelog-box strong { color: var(--accent); display: block; margin-bottom: 2px; }
 
-    .changelog-box strong {
-      color: var(--accent);
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    .card-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 7px; }
 
     .state-box {
       grid-column: 1 / -1;
       text-align: center;
       padding: 40px 18px;
-      background: var(--surface);
-      border: 1px solid var(--border);
       border-radius: 16px;
       color: var(--muted);
     }
 
-    /* Modal */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -379,19 +301,13 @@
       padding: 16px;
       z-index: 50;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal {
       width: 100%;
       max-width: 560px;
-      background: var(--surface);
-      border: 1px solid var(--border);
       border-radius: 18px;
       padding: 22px;
-      box-shadow: var(--shadow);
       max-height: 90vh;
       overflow-y: auto;
     }
@@ -401,13 +317,41 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
-    .modal-body p,
-    .modal-body div {
-      margin-bottom: 10px;
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
     }
+
+    .tab-btn {
+      padding: 9px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-2);
+      color: #fff;
+      border-color: var(--accent-2);
+    }
+
+    .oauth-stack {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .modal-body p, .modal-body div { margin-bottom: 10px; }
 
     .toast {
       position: fixed;
@@ -427,11 +371,7 @@
       transition: opacity 0.2s ease, transform 0.2s ease;
       z-index: 60;
     }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateY(0); }
 
     footer {
       margin-top: 40px;
@@ -445,36 +385,35 @@
       color: var(--muted);
       font-size: 0.9rem;
     }
-
-    footer a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    footer a:hover {
-      text-decoration: underline;
-    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <div class="brand">
-        <h1 id="siteTitle">AppInstall</h1>
+        <h1>AppInstall</h1>
         <p id="siteSubtitle">Foydali ilovalar, yangi versiyalar va Telegram hamjamiyati</p>
       </div>
       <div class="header-controls">
+        <div id="userArea" class="user-pill">
+          <span id="userStatusText">Mehmon</span>
+        </div>
+        <button type="button" id="openAuthBtn" class="btn btn-sm">Kirish / Ro‘yxat</button>
+        <button type="button" id="logoutBtn" class="btn btn-sm btn-ghost" style="display:none;">Chiqish</button>
+
         <div class="lang-switch" aria-label="Til tanlash">
           <button type="button" class="lang-btn active" data-lang="uz">UZ</button>
           <button type="button" class="lang-btn" data-lang="ru">RU</button>
           <button type="button" class="lang-btn" data-lang="en">EN</button>
         </div>
-        <button type="button" id="themeToggle" class="btn btn-ghost">☀️ / 🌙</button>
+        <button type="button" id="themeToggle" class="btn btn-sm btn-ghost">☀️ / 🌙</button>
         <a
           href="https://t.me/+dD1UtaCd8g4yYzFi"
           target="_blank"
           rel="noopener noreferrer"
-          class="btn btn-tg"
+          class="btn btn-sm btn-tg"
           id="groupJoinBtn"
         >
           Telegram guruh
@@ -483,7 +422,7 @@
           href="https://t.me/apppinstall"
           target="_blank"
           rel="noopener noreferrer"
-          class="btn btn-ghost"
+          class="btn btn-sm btn-ghost"
           id="channelLinkBtn"
         >
           Telegram kanal
@@ -504,6 +443,42 @@
         <div class="stat-label" id="lblTgMembers">Telegram guruh a’zolari</div>
         <div class="stat-value" id="tgMembersCount">—</div>
       </div>
+    </section>
+
+    <!-- Admin Panel (faqat bunyodbek20162203@gmail.com uchun) -->
+    <section id="adminPanel" class="admin-panel">
+      <div class="admin-header">
+        <div>
+          <h2>Admin Panel</h2>
+          <p class="meta" style="margin:0;">Admin akkaunt: <b>bunyodbek20162203@gmail.com</b></p>
+        </div>
+        <span class="admin-badge">ADMIN REJIMI FAOL</span>
+      </div>
+
+      <form id="appForm">
+        <input type="hidden" id="editDocId" />
+        <div class="form-grid">
+          <input type="text" id="appName" class="field-input" placeholder="Ilova nomi *" required />
+          <input type="text" id="appVersion" class="field-input" placeholder="Versiya (masalan: 1.0)" value="1.0" />
+          <input type="text" id="appCategory" class="field-input" placeholder="Kategoriya (masalan: Utilitlar)" />
+          <input type="text" id="appPlatform" class="field-input" placeholder="Platforma (Android, Windows, Web)" />
+          <input type="text" id="appSize" class="field-input" placeholder="Hajmi (masalan: 15 MB)" />
+          <input type="url" id="appUrl" class="field-input" placeholder="Yuklab olish havolasi (ixtiyoriy)" />
+        </div>
+        <textarea id="appDesc" class="field-textarea" placeholder="Tavsif (Description)"></textarea>
+        <textarea id="appWhat" class="field-textarea" placeholder="Nima qiladi (What it does)"></textarea>
+        <input type="text" id="appChangelog" class="field-input" placeholder="Versiya o‘zgarishlari (Changelog)" style="margin-bottom:12px;" />
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="appIsNew" checked />
+          <span>Yangi ilova belgisi (NEW) ko‘rsatilsin</span>
+        </label>
+
+        <div class="card-actions">
+          <button type="submit" id="saveAppBtn" class="btn btn-success">Saqlash / Qo‘shish</button>
+          <button type="button" id="resetFormBtn" class="btn btn-ghost">Tozalash</button>
+        </div>
+      </form>
     </section>
 
     <section class="controls-panel">
@@ -527,7 +502,7 @@
     </section>
 
     <main id="appsGrid" class="grid">
-      <div class="state-box" id="loadingBox">Ilovalar yuklanmoqda...</div>
+      <div class="state-box">Ilovalar yuklanmoqda...</div>
     </main>
 
     <footer>
@@ -544,7 +519,39 @@
     </footer>
   </div>
 
-  <!-- Batafsil ma'lumot modal oynasi -->
+  <!-- Kirish / Ro'yxatdan o'tish Modal -->
+  <div id="authModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="authModalTitle">Kirish</h2>
+        <button type="button" id="closeAuthBtn" class="btn btn-sm btn-ghost">✕</button>
+      </div>
+
+      <div class="tabs">
+        <button type="button" id="tabLogin" class="tab-btn active">Kirish</button>
+        <button type="button" id="tabRegister" class="tab-btn">Ro‘yxatdan o‘tish</button>
+      </div>
+
+      <form id="authForm">
+        <div class="form-grid" style="grid-template-columns:1fr;">
+          <input type="email" id="authEmail" class="field-input" placeholder="Email manzil" required />
+          <input type="password" id="authPassword" class="field-input" placeholder="Parol (kamida 6 belgi)" minlength="6" required />
+        </div>
+        <button type="submit" id="authSubmitBtn" class="btn" style="width:100%;">Kirish</button>
+      </form>
+
+      <div class="oauth-stack">
+        <button type="button" id="googleLoginBtn" class="btn btn-ghost" style="width:100%;">
+          Google orqali kirish
+        </button>
+        <button type="button" id="appleLoginBtn" class="btn btn-ghost" style="width:100%;">
+          Apple orqali kirish
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Batafsil Modal -->
   <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal">
       <div class="modal-header">
@@ -565,12 +572,27 @@
       collection,
       getDocs,
       doc,
-      getDoc
+      getDoc,
+      addDoc,
+      updateDoc,
+      deleteDoc
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      signInWithPopup,
+      GoogleAuthProvider,
+      OAuthProvider,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     const GROUP_URL = "https://t.me/+dD1UtaCd8g4yYzFi";
     const CHANNEL_URL = "https://t.me/apppinstall";
+    const ADMIN_EMAIL = "bunyodbek20162203@gmail.com";
 
+    // Firebase loyiha sozlamalaringizni kiriting
     const firebaseConfig = {
       apiKey: "YOUR_API_KEY",
       authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
@@ -593,9 +615,7 @@
         sortNewest: "Eng yangilari",
         sortAsc: "Nomi (A–Z)",
         sortDesc: "Nomi (Z–A)",
-        loading: "Ilovalar yuklanmoqda...",
         empty: "Mos ilova topilmadi.",
-        errorLoad: "Ilovalarni yuklashda xato yuz berdi. Firebase sozlamalarini tekshiring.",
         categoryLabel: "Kategoriya",
         sizeLabel: "Hajmi",
         whatItDoes: "Nima qiladi:",
@@ -607,7 +627,10 @@
         newBadge: "YANGI",
         footerGroup: "Guruh havolasi",
         footerChannel: "Kanal havolasi",
-        copyright: "Barcha huquqlar himoyalangan"
+        copyright: "Barcha huquqlar himoyalangan",
+        guest: "Mehmon",
+        loginRegister: "Kirish / Ro‘yxat",
+        logout: "Chiqish"
       },
       ru: {
         subtitle: "Полезные приложения, новые версии и сообщество в Telegram",
@@ -621,9 +644,7 @@
         sortNewest: "Сначала новые",
         sortAsc: "Название (А–Я)",
         sortDesc: "Название (Я–А)",
-        loading: "Загрузка приложений...",
         empty: "Подходящие приложения не найдены.",
-        errorLoad: "Ошибка загрузки приложений. Проверьте настройки Firebase.",
         categoryLabel: "Категория",
         sizeLabel: "Размер",
         whatItDoes: "Что делает:",
@@ -635,7 +656,10 @@
         newBadge: "НОВОЕ",
         footerGroup: "Ссылка на группу",
         footerChannel: "Ссылка на канал",
-        copyright: "Все права защищены"
+        copyright: "Все права защищены",
+        guest: "Гость",
+        loginRegister: "Вход / Регистрация",
+        logout: "Выйти"
       },
       en: {
         subtitle: "Useful apps, new releases, and Telegram community",
@@ -649,9 +673,7 @@
         sortNewest: "Newest First",
         sortAsc: "Name (A–Z)",
         sortDesc: "Name (Z–A)",
-        loading: "Loading apps...",
         empty: "No matching apps found.",
-        errorLoad: "Failed to load apps. Check your Firebase configuration.",
         categoryLabel: "Category",
         sizeLabel: "Size",
         whatItDoes: "What it does:",
@@ -663,15 +685,23 @@
         newBadge: "NEW",
         footerGroup: "Group Link",
         footerChannel: "Channel Link",
-        copyright: "All rights reserved"
+        copyright: "All rights reserved",
+        guest: "Guest",
+        loginRegister: "Sign In / Sign Up",
+        logout: "Sign Out"
       }
     };
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+    const firebaseApp = initializeApp(firebaseConfig);
+    const db = getFirestore(firebaseApp);
+    const auth = getAuth(firebaseApp);
+    const googleProvider = new GoogleAuthProvider();
+    const appleProvider = new OAuthProvider("apple.com");
 
     let currentLang = localStorage.getItem("appinstall_lang") || "uz";
     let currentTheme = localStorage.getItem("appinstall_theme") || "dark";
+    let authMode = "login";
+    let currentUser = null;
     let allApps = [];
 
     const appsGrid = document.getElementById("appsGrid");
@@ -682,14 +712,18 @@
     const totalAppsCount = document.getElementById("totalAppsCount");
     const tgSubsCount = document.getElementById("tgSubsCount");
     const tgMembersCount = document.getElementById("tgMembersCount");
+    const adminPanel = document.getElementById("adminPanel");
+    const userStatusText = document.getElementById("userStatusText");
+    const openAuthBtn = document.getElementById("openAuthBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const authModal = document.getElementById("authModal");
     const detailModal = document.getElementById("detailModal");
     const toastEl = document.getElementById("toast");
-    document.getElementById("year").textContent = new Date().getFullYear();
 
     function showToast(msg) {
       toastEl.textContent = msg;
       toastEl.classList.add("show");
-      setTimeout(() => toastEl.classList.remove("show"), 2200);
+      setTimeout(() => toastEl.classList.remove("show"), 2400);
     }
 
     function escapeHtml(val) {
@@ -703,11 +737,32 @@
     function pickFirst(obj, keys, fallback = "") {
       for (const k of keys) {
         const v = obj[k];
-        if (v !== undefined && v !== null && String(v).trim() !== "") {
-          return String(v).trim();
-        }
+        if (v !== undefined && v !== null && String(v).trim() !== "") return String(v).trim();
       }
       return fallback;
+    }
+
+    function isAdminUser(user) {
+      const email = (user?.email || "").trim().toLowerCase();
+      return email === ADMIN_EMAIL.toLowerCase();
+    }
+
+    function updateUserUI() {
+      const t = i18n[currentLang] || i18n.uz;
+      if (currentUser?.email) {
+        const adminTag = isAdminUser(currentUser) ? " [ADMIN]" : "";
+        userStatusText.textContent = `${currentUser.email}${adminTag}`;
+        openAuthBtn.style.display = "none";
+        logoutBtn.style.display = "inline-flex";
+        logoutBtn.textContent = t.logout;
+      } else {
+        userStatusText.textContent = t.guest;
+        openAuthBtn.style.display = "inline-flex";
+        openAuthBtn.textContent = t.loginRegister;
+        logoutBtn.style.display = "none";
+      }
+      adminPanel.classList.toggle("visible", isAdminUser(currentUser));
+      renderApps();
     }
 
     function applyTheme() {
@@ -744,6 +799,7 @@
         <option value="name-asc">${t.sortAsc}</option>
         <option value="name-desc">${t.sortDesc}</option>
       `;
+      updateUserUI();
     }
 
     function populateCategories(items, selectedValue = "") {
@@ -786,8 +842,7 @@
     }
 
     function getLocalizedField(item, baseKey) {
-      const langKey = `${baseKey}_${currentLang}`;
-      return item[langKey] || item[baseKey] || "";
+      return item[`${baseKey}_${currentLang}`] || item[baseKey] || "";
     }
 
     function renderApps() {
@@ -795,6 +850,7 @@
       const query = searchInput.value.trim().toLowerCase();
       const selectedCat = categoryFilter.value;
       const sortBy = sortFilter.value;
+      const canManage = isAdminUser(currentUser);
 
       let filtered = allApps.filter((item) => {
         const matchesCat = !selectedCat || item.category === selectedCat;
@@ -805,13 +861,9 @@
         return matchesCat && matchesQuery;
       });
 
-      if (sortBy === "name-asc") {
-        filtered.sort((a, b) => a.name.localeCompare(b.name));
-      } else if (sortBy === "name-desc") {
-        filtered.sort((a, b) => b.name.localeCompare(a.name));
-      } else {
-        filtered.sort((a, b) => b.orderIndex - a.orderIndex);
-      }
+      if (sortBy === "name-asc") filtered.sort((a, b) => a.name.localeCompare(b.name));
+      else if (sortBy === "name-desc") filtered.sort((a, b) => b.name.localeCompare(a.name));
+      else filtered.sort((a, b) => b.orderIndex - a.orderIndex);
 
       if (!filtered.length) {
         appsGrid.innerHTML = `<div class="state-box">${t.empty}</div>`;
@@ -819,7 +871,7 @@
       }
 
       appsGrid.innerHTML = filtered
-        .map((item, idx) => {
+        .map((item) => {
           const desc = getLocalizedField(item, "description");
           const what = getLocalizedField(item, "whatItDoes");
           const changelog = getLocalizedField(item, "changelog");
@@ -839,42 +891,32 @@
                   ${item.size ? ` · ${t.sizeLabel}: ${escapeHtml(item.size)}` : ""}
                 </div>
                 ${desc ? `<p class="desc">${escapeHtml(desc)}</p>` : ""}
-                ${
-                  what
-                    ? `<div class="what-box"><strong>${t.whatItDoes}</strong>${escapeHtml(what)}</div>`
-                    : ""
-                }
-                ${
-                  changelog
-                    ? `<div class="changelog-box"><strong>${t.changelog}</strong>${escapeHtml(changelog)}</div>`
-                    : ""
-                }
+                ${what ? `<div class="what-box"><strong>${t.whatItDoes}</strong>${escapeHtml(what)}</div>` : ""}
+                ${changelog ? `<div class="changelog-box"><strong>${t.changelog}</strong>${escapeHtml(changelog)}</div>` : ""}
               </div>
 
               <div class="card-actions">
-                <a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">
-                  ${t.download}
-                </a>
-                <a href="${GROUP_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-tg">
-                  ${t.groupBtn}
-                </a>
-                <button type="button" class="btn btn-sm btn-ghost" data-modal-id="${escapeHtml(item.id)}">
-                  ${t.details}
-                </button>
-                <button type="button" class="btn btn-sm btn-ghost" data-copy-url="${escapeHtml(link)}">
-                  ${t.copyLink}
-                </button>
+                <a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">${t.download}</a>
+                <a href="${GROUP_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-tg">${t.groupBtn}</a>
+                <button type="button" class="btn btn-sm btn-ghost" data-modal-id="${escapeHtml(item.id)}">${t.details}</button>
+                <button type="button" class="btn btn-sm btn-ghost" data-copy-url="${escapeHtml(link)}">${t.copyLink}</button>
+                ${
+                  canManage
+                    ? `<button type="button" class="btn btn-sm btn-ghost" data-edit-id="${escapeHtml(item.id)}">Tahrirlash</button>
+                       <button type="button" class="btn btn-sm btn-danger" data-del-id="${escapeHtml(item.id)}">O‘chirish</button>`
+                    : ""
+                }
               </div>
             </article>
           `;
         })
         .join("");
 
-      appsGrid.querySelectorAll("[data-modal-id]").forEach((btn) => {
-        btn.addEventListener("click", () => openDetailModal(btn.dataset.modalId));
-      });
+      appsGrid.querySelectorAll("[data-modal-id]").forEach((btn) =>
+        btn.addEventListener("click", () => openDetailModal(btn.dataset.modalId))
+      );
 
-      appsGrid.querySelectorAll("[data-copy-url]").forEach((btn) => {
+      appsGrid.querySelectorAll("[data-copy-url]").forEach((btn) =>
         btn.addEventListener("click", async () => {
           try {
             await navigator.clipboard.writeText(btn.dataset.copyUrl);
@@ -882,8 +924,16 @@
           } catch {
             showToast(btn.dataset.copyUrl);
           }
-        });
-      });
+        })
+      );
+
+      appsGrid.querySelectorAll("[data-edit-id]").forEach((btn) =>
+        btn.addEventListener("click", () => startEditApp(btn.dataset.editId))
+      );
+
+      appsGrid.querySelectorAll("[data-del-id]").forEach((btn) =>
+        btn.addEventListener("click", () => deleteAppItem(btn.dataset.delId))
+      );
     }
 
     function openDetailModal(id) {
@@ -912,14 +962,158 @@
         <a href="${GROUP_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-tg">${t.groupBtn}</a>
         <a href="${CHANNEL_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">${t.channelBtn}</a>
       `;
-
       detailModal.classList.add("open");
     }
 
-    document.getElementById("closeModalBtn").addEventListener("click", () => {
-      detailModal.classList.remove("open");
+    // Auth Modal & Actions
+    function setAuthTab(mode) {
+      authMode = mode;
+      document.getElementById("tabLogin").classList.toggle("active", mode === "login");
+      document.getElementById("tabRegister").classList.toggle("active", mode === "register");
+      document.getElementById("authModalTitle").textContent = mode === "login" ? "Kirish" : "Ro‘yxatdan o‘tish";
+      document.getElementById("authSubmitBtn").textContent = mode === "login" ? "Kirish" : "Ro‘yxatdan o‘tish";
+    }
+
+    openAuthBtn.addEventListener("click", () => {
+      setAuthTab("login");
+      authModal.classList.add("open");
     });
 
+    document.getElementById("closeAuthBtn").addEventListener("click", () => authModal.classList.remove("open"));
+    authModal.addEventListener("click", (e) => {
+      if (e.target === authModal) authModal.classList.remove("open");
+    });
+
+    document.getElementById("tabLogin").addEventListener("click", () => setAuthTab("login"));
+    document.getElementById("tabRegister").addEventListener("click", () => setAuthTab("register"));
+
+    document.getElementById("authForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value;
+
+      try {
+        if (authMode === "login") {
+          await signInWithEmailAndPassword(auth, email, password);
+          showToast("Muvaffaqiyatli kirdingiz!");
+        } else {
+          await createUserWithEmailAndPassword(auth, email, password);
+          showToast("Ro‘yxatdan o‘tish muvaffaqiyatli!");
+        }
+        authModal.classList.remove("open");
+        document.getElementById("authForm").reset();
+      } catch (err) {
+        showToast(err.message || "Avtorizatsiya xatosi");
+      }
+    });
+
+    document.getElementById("googleLoginBtn").addEventListener("click", async () => {
+      try {
+        await signInWithPopup(auth, googleProvider);
+        authModal.classList.remove("open");
+        showToast("Google orqali kirdingiz!");
+      } catch (err) {
+        showToast(err.message || "Google kirish xatosi");
+      }
+    });
+
+    document.getElementById("appleLoginBtn").addEventListener("click", async () => {
+      try {
+        await signInWithPopup(auth, appleProvider);
+        authModal.classList.remove("open");
+        showToast("Apple orqali kirdingiz!");
+      } catch (err) {
+        showToast(err.message || "Apple kirish xatosi");
+      }
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      await signOut(auth);
+      showToast("Akkauntdan chiqildi");
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      updateUserUI();
+    });
+
+    // Admin CRUD
+    function resetAppForm() {
+      document.getElementById("editDocId").value = "";
+      document.getElementById("appForm").reset();
+      document.getElementById("appVersion").value = "1.0";
+      document.getElementById("appIsNew").checked = true;
+    }
+
+    document.getElementById("resetFormBtn").addEventListener("click", resetAppForm);
+
+    function startEditApp(id) {
+      const item = allApps.find((a) => a.id === id);
+      if (!item) return;
+      document.getElementById("editDocId").value = item.id;
+      document.getElementById("appName").value = item.name;
+      document.getElementById("appVersion").value = item.version;
+      document.getElementById("appCategory").value = item.category;
+      document.getElementById("appPlatform").value = item.platform;
+      document.getElementById("appSize").value = item.size;
+      document.getElementById("appUrl").value = item.downloadUrl;
+      document.getElementById("appDesc").value = item.description;
+      document.getElementById("appWhat").value = item.whatItDoes;
+      document.getElementById("appChangelog").value = item.changelog;
+      document.getElementById("appIsNew").checked = item.isNew;
+      adminPanel.scrollIntoView({ behavior: "smooth" });
+    }
+
+    async function deleteAppItem(id) {
+      if (!isAdminUser(currentUser)) return;
+      try {
+        await deleteDoc(doc(db, "apps", id));
+        showToast("Ilova o‘chirildi");
+        await loadApps();
+      } catch (err) {
+        showToast("O‘chirishda xato: " + err.message);
+      }
+    }
+
+    document.getElementById("appForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isAdminUser(currentUser)) {
+        showToast("Faqat admin o‘zgartira oladi!");
+        return;
+      }
+
+      const editId = document.getElementById("editDocId").value.trim();
+      const payload = {
+        name: document.getElementById("appName").value.trim(),
+        version: document.getElementById("appVersion").value.trim() || "1.0",
+        category: document.getElementById("appCategory").value.trim(),
+        platform: document.getElementById("appPlatform").value.trim(),
+        size: document.getElementById("appSize").value.trim(),
+        downloadUrl: document.getElementById("appUrl").value.trim(),
+        description: document.getElementById("appDesc").value.trim(),
+        whatItDoes: document.getElementById("appWhat").value.trim(),
+        changelog: document.getElementById("appChangelog").value.trim(),
+        isNew: document.getElementById("appIsNew").checked
+      };
+
+      if (!payload.name) return;
+
+      try {
+        if (editId) {
+          await updateDoc(doc(db, "apps", editId), payload);
+          showToast("Ilova yangilandi!");
+        } else {
+          await addDoc(collection(db, "apps"), payload);
+          showToast("Yangi ilova qo‘shildi!");
+        }
+        resetAppForm();
+        await loadApps();
+      } catch (err) {
+        showToast("Saqlashda xato: " + err.message);
+      }
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => detailModal.classList.remove("open"));
     detailModal.addEventListener("click", (e) => {
       if (e.target === detailModal) detailModal.classList.remove("open");
     });
@@ -953,12 +1147,11 @@
           if (data.groupMembers !== undefined) tgMembersCount.textContent = data.groupMembers;
         }
       } catch (err) {
-        console.error("Statistikani yuklashda xato:", err);
+        console.error("Statistika xatosi:", err);
       }
     }
 
     async function loadApps() {
-      const t = i18n[currentLang] || i18n.uz;
       try {
         const snap = await getDocs(collection(db, "apps"));
         allApps = [];
@@ -998,8 +1191,8 @@
         populateCategories(allApps, categoryFilter.value);
         renderApps();
       } catch (err) {
-        console.error("Ilovalarni yuklashda xato:", err);
-        appsGrid.innerHTML = `<div class="state-box">${t.errorLoad}</div>`;
+        console.error("Ilovalar xatosi:", err);
+        appsGrid.innerHTML = `<div class="state-box">Firebase sozlamalarini tekshiring.</div>`;
       }
     }
 
