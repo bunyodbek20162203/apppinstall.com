@@ -11,7 +11,7 @@ CHANNEL_ID = os.environ["TG_CHANNEL_ID"].strip()
 GROUP_ID = (os.environ.get("TG_GROUP_ID") or CHANNEL_ID).strip()
 ADMIN_CHAT_ID = os.environ["ADMIN_CHAT_ID"].strip()
 SITE_URL = "https://t.me/apppinstall"
-APPS_COLLECTION = "apps"  # Firestore'dagi ilovalar kolleksiyasi nomi
+APPS_COLLECTION = "apps"
 
 
 def get_count(chat_id: str) -> int:
@@ -43,7 +43,8 @@ def translate_text(text: str, target_lang: str) -> str:
     if not clean:
         return "—"
     try:
-        return GoogleTranslator(source="auto", target=target_lang).translate(clean)
+        translated = GoogleTranslator(source="auto", target=target_lang).translate(clean)
+        return translated or clean
     except Exception:
         return clean
 
@@ -62,11 +63,9 @@ def check_and_post_new_apps(db: firestore.Client) -> None:
         size = str(data.get("size") or "").strip()
         category = str(data.get("category") or "").strip()
 
-        # Shu versiya avval kanalga tashlangan bo'lsa, o'tkazib yuboramiz
         if str(data.get("announcedVersion") or "") == version:
             continue
 
-        # Tarjimalar: RU -> UZ -> EN
         desc_ru = html.escape(translate_text(desc, "ru"))
         desc_uz = html.escape(translate_text(desc, "uz"))
         desc_en = html.escape(translate_text(desc, "en"))
@@ -128,7 +127,6 @@ def main() -> None:
     creds = service_account.Credentials.from_service_account_info(sa_info)
     db = firestore.Client(project=sa_info["project_id"], credentials=creds)
 
-    # 1. Statistika faqat sizning shaxsiy chatga yuboriladi
     stats_ref = db.collection("settings").document("telegram_stats")
     snapshot = stats_ref.get()
     prev_data = snapshot.to_dict() if snapshot.exists else {}
@@ -160,7 +158,6 @@ def main() -> None:
     else:
         print(f"Obunachilar o'zgarmadi -> Kanal: {subs}")
 
-    # 2. Saytdagi yangi ilovalarni RU -> UZ -> EN formatda kanalga tashlash
     check_and_post_new_apps(db)
 
 
