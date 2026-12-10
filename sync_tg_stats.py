@@ -5,8 +5,8 @@ from google.cloud import firestore
 from google.oauth2 import service_account
 
 BOT_TOKEN = os.environ["TG_BOT_TOKEN"]
-CHANNEL_ID = os.environ["TG_CHANNEL_ID"]  # masalan: @apppinstall yoki -100...
-GROUP_ID = os.environ.get("TG_GROUP_ID", CHANNEL_ID)
+CHANNEL_ID = os.environ["TG_CHANNEL_ID"].strip()
+GROUP_ID = (os.environ.get("TG_GROUP_ID") or CHANNEL_ID).strip()
 
 def get_count(chat_id):
     url = f"https://api.telegram.org/bot{BOT_TOKEN}/getChatMemberCount"
