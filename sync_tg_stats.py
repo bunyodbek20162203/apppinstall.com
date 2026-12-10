@@ -10,7 +10,7 @@ BOT_TOKEN = os.environ["TG_BOT_TOKEN"].strip()
 CHANNEL_ID = os.environ["TG_CHANNEL_ID"].strip()
 GROUP_ID = (os.environ.get("TG_GROUP_ID") or CHANNEL_ID).strip()
 ADMIN_CHAT_ID = os.environ["ADMIN_CHAT_ID"].strip()
-SITE_URL = "https://t.me/apppinstall"
+DEFAULT_SITE_URL = "https://t.me/apppinstall"
 APPS_COLLECTION = "apps"
 
 
@@ -30,7 +30,7 @@ def send_tg_message(chat_id: str, text: str) -> None:
             "chat_id": chat_id,
             "text": text,
             "parse_mode": "HTML",
-            "disable_web_page_preview": True,
+            "disable_web_page_preview": False,
         },
         timeout=15,
     ).json()
@@ -41,7 +41,7 @@ def send_tg_message(chat_id: str, text: str) -> None:
 def translate_text(text: str, target_lang: str) -> str:
     clean = (text or "").strip()
     if not clean:
-        return "—"
+        return ""
     try:
         translated = GoogleTranslator(source="auto", target=target_lang).translate(clean)
         return translated or clean
@@ -49,34 +49,52 @@ def translate_text(text: str, target_lang: str) -> str:
         return clean
 
 
+def first_non_empty(data: dict, keys: list[str]) -> str:
+    for key in keys:
+        val = data.get(key)
+        if val is not None and str(val).strip():
+            return str(val).strip()
+    return ""
+
+
 def check_and_post_new_apps(db: firestore.Client) -> None:
     docs = db.collection(APPS_COLLECTION).stream()
 
     for doc in docs:
         data = doc.to_dict() or {}
-        name = str(data.get("name") or data.get("title") or "").strip()
+        name = first_non_empty(data, ["name", "title", "appName"])
         if not name:
             continue
 
-        version = str(data.get("version") or "1.0").strip()
-        desc = str(data.get("description") or data.get("desc") or "").strip()
-        size = str(data.get("size") or "").strip()
-        category = str(data.get("category") or "").strip()
+        version = first_non_empty(data, ["version", "ver"]) or "1.0"
+        desc = first_non_empty(data, ["description", "desc", "about"])
+        what_it_does = first_non_empty(
+            data,
+            ["whatItDoes", "what_it_does", "capabilities", "functions", "features", "purpose", "role"],
+        )
+        size = first_non_empty(data, ["size", "fileSize"])
+        category = first_non_empty(data, ["category", "cat"])
+        app_link = first_non_empty(data, ["url", "link", "siteUrl", "site_url", "website", "downloadUrl"]) or DEFAULT_SITE_URL
 
         if str(data.get("announcedVersion") or "") == version:
             continue
 
-        desc_ru = html.escape(translate_text(desc, "ru"))
-        desc_uz = html.escape(translate_text(desc, "uz"))
-        desc_en = html.escape(translate_text(desc, "en"))
+        safe_name = html.escape(name)
+        safe_ver = html.escape(version)
+        safe_size = html.escape(size)
+        safe_link = html.escape(app_link)
+
+        desc_ru = html.escape(translate_text(desc, "ru")) if desc else ""
+        desc_uz = html.escape(translate_text(desc, "uz")) if desc else ""
+        desc_en = html.escape(translate_text(desc, "en")) if desc else ""
+
+        what_ru = html.escape(translate_text(what_it_does, "ru")) if what_it_does else ""
+        what_uz = html.escape(translate_text(what_it_does, "uz")) if what_it_does else ""
+        what_en = html.escape(translate_text(what_it_does, "en")) if what_it_does else ""
 
         cat_ru = html.escape(translate_text(category, "ru")) if category else ""
         cat_uz = html.escape(translate_text(category, "uz")) if category else ""
         cat_en = html.escape(translate_text(category, "en")) if category else ""
-
-        safe_name = html.escape(name)
-        safe_ver = html.escape(version)
-        safe_size = html.escape(size)
 
         ru_block = (
             f"🇷🇺 <b>Новое приложение на сайте!</b>\n"
@@ -84,7 +102,9 @@ def check_and_post_new_apps(db: firestore.Client) -> None:
             f"🏷 <b>Версия:</b> {safe_ver}\n"
             + (f"📂 <b>Категория:</b> {cat_ru}\n" if cat_ru else "")
             + (f"📦 <b>Размер:</b> {safe_size}\n" if safe_size else "")
-            + f"📝 <b>Описание:</b> {desc_ru}"
+            + (f"⚙️ <b>Что делает:</b> {what_ru}\n" if what_ru else "")
+            + (f"📝 <b>Описание:</b> {desc_ru}\n" if desc_ru else "")
+            + f"🔗 <b>Ссылка:</b> {safe_link}"
         )
 
         uz_block = (
@@ -93,7 +113,9 @@ def check_and_post_new_apps(db: firestore.Client) -> None:
             f"🏷 <b>Versiyasi:</b> {safe_ver}\n"
             + (f"📂 <b>Kategoriya:</b> {cat_uz}\n" if cat_uz else "")
             + (f"📦 <b>Hajmi:</b> {safe_size}\n" if safe_size else "")
-            + f"📝 <b>Ma’lumot:</b> {desc_uz}"
+            + (f"⚙️ <b>Nima qiladi:</b> {what_uz}\n" if what_uz else "")
+            + (f"📝 <b>Ma’lumot:</b> {desc_uz}\n" if desc_uz else "")
+            + f"🔗 <b>Havola:</b> {safe_link}"
         )
 
         en_block = (
@@ -102,7 +124,9 @@ def check_and_post_new_apps(db: firestore.Client) -> None:
             f"🏷 <b>Version:</b> {safe_ver}\n"
             + (f"📂 <b>Category:</b> {cat_en}\n" if cat_en else "")
             + (f"📦 <b>Size:</b> {safe_size}\n" if safe_size else "")
-            + f"📝 <b>Description:</b> {desc_en}"
+            + (f"⚙️ <b>What it does:</b> {what_en}\n" if what_en else "")
+            + (f"📝 <b>Description:</b> {desc_en}\n" if desc_en else "")
+            + f"🔗 <b>Link:</b> {safe_link}"
         )
 
         full_post = (
@@ -110,8 +134,7 @@ def check_and_post_new_apps(db: firestore.Client) -> None:
             f"━━━━━━━━━━━━━━\n\n"
             f"{uz_block}\n\n"
             f"━━━━━━━━━━━━━━\n\n"
-            f"{en_block}\n\n"
-            f"🔗 {SITE_URL}"
+            f"{en_block}"
         )
 
         send_tg_message(CHANNEL_ID, full_post)
