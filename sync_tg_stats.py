@@ -9,7 +9,6 @@ from google.oauth2 import service_account
 BOT_TOKEN = os.environ["TG_BOT_TOKEN"].strip()
 CHANNEL_ID = os.environ["TG_CHANNEL_ID"].strip()
 GROUP_ID = (os.environ.get("TG_GROUP_ID") or CHANNEL_ID).strip()
-ADMIN_CHAT_ID = os.environ["ADMIN_CHAT_ID"].strip()
 DEFAULT_SITE_URL = "https://bunyodbek20162203.github.io/apppinstall.com/"
 APPS_COLLECTION = "apps"
 
@@ -36,6 +35,12 @@ def send_tg_message(chat_id: str, text: str) -> None:
     ).json()
     if not res.get("ok"):
         raise RuntimeError(f"Xabar yuborishda xato ({chat_id}): {res}")
+
+
+def send_to_targets(text: str) -> None:
+    send_tg_message(CHANNEL_ID, text)
+    if GROUP_ID and GROUP_ID != CHANNEL_ID:
+        send_tg_message(GROUP_ID, text)
 
 
 def translate_text(text: str, target_lang: str) -> str:
@@ -74,7 +79,10 @@ def check_and_post_new_apps(db: firestore.Client) -> None:
         )
         size = first_non_empty(data, ["size", "fileSize"])
         category = first_non_empty(data, ["category", "cat"])
-        app_link = first_non_empty(data, ["url", "link", "siteUrl", "site_url", "website", "downloadUrl"]) or DEFAULT_SITE_URL
+        app_link = (
+            first_non_empty(data, ["url", "link", "siteUrl", "site_url", "website", "downloadUrl"])
+            or DEFAULT_SITE_URL
+        )
 
         if str(data.get("announcedVersion") or "") == version:
             continue
@@ -137,9 +145,9 @@ def check_and_post_new_apps(db: firestore.Client) -> None:
             f"{en_block}"
         )
 
-        send_tg_message(CHANNEL_ID, full_post)
+        send_to_targets(full_post)
         doc.reference.set({"announcedVersion": version}, merge=True)
-        print(f"Kanalga e'lon yuborildi -> {name} (v{version})")
+        print(f"Kanal va guruhga e'lon yuborildi -> {name} (v{version})")
 
 
 def main() -> None:
@@ -171,13 +179,14 @@ def main() -> None:
             sign = "+" if diff > 0 else ""
             diff_text = f" ({sign}{diff})"
 
-        admin_msg = (
-            f"📊 <b>Obunachilar statistikasi yangilandi:</b>\n"
-            f"📢 Kanal: <b>{subs}</b>{diff_text}\n"
-            f"💬 Guruh: <b>{members}</b>"
+        stats_msg = (
+            f"📊 <b>Statistika yangilandi:</b>\n"
+            f"📢 Kanal obunachilari: <b>{subs}</b>{diff_text}\n"
+            f"💬 Guruh a’zolari: <b>{members}</b>\n"
+            f"🔗 {DEFAULT_SITE_URL}"
         )
-        send_tg_message(ADMIN_CHAT_ID, admin_msg)
-        print(f"Adminga yuborildi -> Kanal: {subs}{diff_text}")
+        send_to_targets(stats_msg)
+        print(f"Kanal va guruhga statistika yuborildi -> Kanal: {subs}{diff_text}")
     else:
         print(f"Obunachilar o'zgarmadi -> Kanal: {subs}")
 
