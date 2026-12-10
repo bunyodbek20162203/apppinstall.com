@@ -54,6 +54,35 @@
 
     .container { max-width: 1160px; margin: 0 auto; padding: 24px 16px 64px; }
 
+    .hero-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .hero-logo {
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #16a34a, #22c55e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow);
+      border: 2px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .hero-logo svg {
+      width: 44px;
+      height: 44px;
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
     header {
       display: flex;
       flex-wrap: wrap;
@@ -154,7 +183,6 @@
     .stat-label { font-size: 0.82rem; color: var(--muted); }
     .stat-value { font-size: 1.35rem; font-weight: 800; margin-top: 2px; color: var(--accent); }
 
-    /* Admin Panel */
     .admin-panel {
       display: none;
       border-radius: 18px;
@@ -290,7 +318,6 @@
       color: var(--muted);
     }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -343,13 +370,24 @@
       border-color: var(--accent-2);
     }
 
-    .oauth-stack {
+    .oauth-grid {
       display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 8px;
       margin-top: 12px;
       padding-top: 12px;
       border-top: 1px solid var(--border);
     }
+
+    .phone-box {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: none;
+    }
+    .phone-box.open { display: block; }
 
     .modal-body p, .modal-body div { margin-bottom: 10px; }
 
@@ -391,6 +429,14 @@
 </head>
 <body>
   <div class="container">
+    <div class="hero-banner">
+      <div class="hero-logo" title="AppInstall">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 4v12m0 0l-4-4m4 4l4-4M5 20h14" />
+        </svg>
+      </div>
+    </div>
+
     <header>
       <div class="brand">
         <h1>AppInstall</h1>
@@ -445,7 +491,6 @@
       </div>
     </section>
 
-    <!-- Admin Panel (faqat bunyodbek20162203@gmail.com uchun) -->
     <section id="adminPanel" class="admin-panel">
       <div class="admin-header">
         <div>
@@ -540,13 +585,26 @@
         <button type="submit" id="authSubmitBtn" class="btn" style="width:100%;">Kirish</button>
       </form>
 
-      <div class="oauth-stack">
-        <button type="button" id="googleLoginBtn" class="btn btn-ghost" style="width:100%;">
-          Google orqali kirish
-        </button>
-        <button type="button" id="appleLoginBtn" class="btn btn-ghost" style="width:100%;">
-          Apple orqali kirish
-        </button>
+      <div class="oauth-grid">
+        <button type="button" id="googleLoginBtn" class="btn btn-sm btn-ghost">Google</button>
+        <button type="button" id="appleLoginBtn" class="btn btn-sm btn-ghost">Apple</button>
+        <button type="button" id="phoneToggleBtn" class="btn btn-sm btn-ghost">Telefon (SMS)</button>
+        <button type="button" id="anonLoginBtn" class="btn btn-sm btn-ghost">Anonim kirish</button>
+      </div>
+
+      <div id="phoneBox" class="phone-box">
+        <div class="form-grid" style="grid-template-columns:1fr; margin-bottom:8px;">
+          <input type="tel" id="phoneInput" class="field-input" placeholder="+998901234567" />
+        </div>
+        <button type="button" id="sendSmsBtn" class="btn btn-sm" style="margin-bottom:8px;">Kod yuborish</button>
+        <div id="recaptcha-container"></div>
+
+        <div id="smsVerifyRow" style="display:none; margin-top:8px;">
+          <div class="form-grid" style="grid-template-columns:1fr; margin-bottom:8px;">
+            <input type="text" id="smsCodeInput" class="field-input" placeholder="SMS kod" />
+          </div>
+          <button type="button" id="verifySmsBtn" class="btn btn-sm btn-success">Kodni tasdiqlash</button>
+        </div>
       </div>
     </div>
   </div>
@@ -583,6 +641,9 @@
       signInWithEmailAndPassword,
       createUserWithEmailAndPassword,
       signInWithPopup,
+      signInAnonymously,
+      RecaptchaVerifier,
+      signInWithPhoneNumber,
       GoogleAuthProvider,
       OAuthProvider,
       signOut
@@ -592,12 +653,12 @@
     const CHANNEL_URL = "https://t.me/apppinstall";
     const ADMIN_EMAIL = "bunyodbek20162203@gmail.com";
 
-    // Firebase loyiha sozlamalaringizni kiriting
+    // Firebase Console -> Project settings -> General bo'limidan haqiqiy qiymatlarni kiriting
     const firebaseConfig = {
       apiKey: "YOUR_API_KEY",
-      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      authDomain: "appsinstall-4a0b5.firebaseapp.com",
+      projectId: "appsinstall-4a0b5",
+      storageBucket: "appsinstall-4a0b5.appspot.com",
       messagingSenderId: "YOUR_SENDER_ID",
       appId: "YOUR_APP_ID"
     };
@@ -702,6 +763,7 @@
     let currentTheme = localStorage.getItem("appinstall_theme") || "dark";
     let authMode = "login";
     let currentUser = null;
+    let confirmationResult = null;
     let allApps = [];
 
     const appsGrid = document.getElementById("appsGrid");
@@ -723,7 +785,7 @@
     function showToast(msg) {
       toastEl.textContent = msg;
       toastEl.classList.add("show");
-      setTimeout(() => toastEl.classList.remove("show"), 2400);
+      setTimeout(() => toastEl.classList.remove("show"), 2600);
     }
 
     function escapeHtml(val) {
@@ -743,15 +805,16 @@
     }
 
     function isAdminUser(user) {
-      const email = (user?.email || "").trim().toLowerCase();
-      return email === ADMIN_EMAIL.toLowerCase();
+      return (user?.email || "").trim().toLowerCase() === ADMIN_EMAIL.toLowerCase();
     }
 
     function updateUserUI() {
       const t = i18n[currentLang] || i18n.uz;
-      if (currentUser?.email) {
-        const adminTag = isAdminUser(currentUser) ? " [ADMIN]" : "";
-        userStatusText.textContent = `${currentUser.email}${adminTag}`;
+      if (currentUser) {
+        const label = currentUser.email
+          ? `${currentUser.email}${isAdminUser(currentUser) ? " [ADMIN]" : ""}`
+          : currentUser.phoneNumber || "Anonim foydalanuvchi";
+        userStatusText.textContent = label;
         openAuthBtn.style.display = "none";
         logoutBtn.style.display = "inline-flex";
         logoutBtn.textContent = t.logout;
@@ -965,7 +1028,6 @@
       detailModal.classList.add("open");
     }
 
-    // Auth Modal & Actions
     function setAuthTab(mode) {
       authMode = mode;
       document.getElementById("tabLogin").classList.toggle("active", mode === "login");
@@ -1027,6 +1089,48 @@
       }
     });
 
+    document.getElementById("anonLoginBtn").addEventListener("click", async () => {
+      try {
+        await signInAnonymously(auth);
+        authModal.classList.remove("open");
+        showToast("Anonim kirish bajarildi!");
+      } catch (err) {
+        showToast(err.message || "Anonim kirish xatosi");
+      }
+    });
+
+    document.getElementById("phoneToggleBtn").addEventListener("click", () => {
+      const box = document.getElementById("phoneBox");
+      box.classList.toggle("open");
+      if (box.classList.contains("open") && !window.recaptchaVerifier) {
+        window.recaptchaVerifier = new RecaptchaVerifier(auth, "recaptcha-container", { size: "normal" });
+      }
+    });
+
+    document.getElementById("sendSmsBtn").addEventListener("click", async () => {
+      const phone = document.getElementById("phoneInput").value.trim();
+      if (!phone) return;
+      try {
+        confirmationResult = await signInWithPhoneNumber(auth, phone, window.recaptchaVerifier);
+        document.getElementById("smsVerifyRow").style.display = "block";
+        showToast("SMS kod yuborildi!");
+      } catch (err) {
+        showToast(err.message || "SMS yuborishda xato");
+      }
+    });
+
+    document.getElementById("verifySmsBtn").addEventListener("click", async () => {
+      const code = document.getElementById("smsCodeInput").value.trim();
+      if (!confirmationResult || !code) return;
+      try {
+        await confirmationResult.confirm(code);
+        authModal.classList.remove("open");
+        showToast("Telefon orqali kirdingiz!");
+      } catch (err) {
+        showToast(err.message || "Kod noto‘g‘ri");
+      }
+    });
+
     logoutBtn.addEventListener("click", async () => {
       await signOut(auth);
       showToast("Akkauntdan chiqildi");
@@ -1037,7 +1141,6 @@
       updateUserUI();
     });
 
-    // Admin CRUD
     function resetAppForm() {
       document.getElementById("editDocId").value = "";
       document.getElementById("appForm").reset();
