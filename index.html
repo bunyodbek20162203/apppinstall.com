@@ -19,6 +19,7 @@
       --accent-hover: #4ade80;
       --accent-text: #052e16;
       --danger: #ef4444;
+      --warn: #f59e0b;
       --border: rgba(148, 163, 184, 0.22);
       --pill-bg: rgba(255, 255, 255, 0.06);
       --shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
@@ -168,6 +169,34 @@
       transform: translateY(-1px);
     }
 
+    .video-box {
+      background: var(--pill-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+
+    .video-box-title {
+      margin: 0 0 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .site-video-player {
+      width: 100%;
+      max-height: 280px;
+      border-radius: 10px;
+      background: #000;
+      display: block;
+    }
+
+    .video-empty-note {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
     .auth-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -270,6 +299,17 @@
 
     .btn-sm:hover {
       background: var(--accent-hover);
+    }
+
+    .btn-warn-sm {
+      border: 1px solid var(--warn);
+      background: rgba(245, 158, 11, 0.14);
+      color: #fbbf24;
+      font-weight: 700;
+      font-size: 11.5px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
     }
 
     .btn-secondary {
@@ -411,6 +451,17 @@
       margin-left: 6px;
     }
 
+    .badge-muted {
+      background: rgba(239, 68, 68, 0.18);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      margin-left: 6px;
+    }
+
     .admin-box, .feedback-box {
       border: 1px dashed var(--accent);
       background: var(--pill-bg);
@@ -494,6 +545,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .msg-card {
@@ -620,276 +672,6 @@
     .apk-info small { font-size: 11.5px; color: var(--muted); }
 
     .apk-actions { display: flex; gap: 8px; align-items: center; }
-
-    /* ================= AI AGENT + CHAP OYNA + FIREBASE BACKUP ================= */
-    #ai-agent-fab {
-      position: fixed;
-      bottom: 18px;
-      right: 18px;
-      z-index: 9998;
-      border: none;
-      background: var(--accent);
-      color: var(--accent-text);
-      font-weight: 700;
-      font-size: 13.5px;
-      padding: 11px 16px;
-      border-radius: 999px;
-      cursor: pointer;
-      box-shadow: var(--shadow);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    #ai-agent-fab:hover {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
-    }
-
-    #ai-mute-widget-btn {
-      position: fixed;
-      bottom: 18px;
-      left: 18px;
-      z-index: 9999;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 12.5px;
-      padding: 10px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      box-shadow: var(--shadow);
-      display: none;
-      align-items: center;
-      gap: 6px;
-    }
-
-    #ai-mute-widget-btn.visible {
-      display: inline-flex;
-    }
-
-    #ai-mute-widget-btn.muted {
-      border-color: var(--danger);
-      color: #f87171;
-    }
-
-    #ai-left-sidebar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 285px;
-      height: 100vh;
-      background: var(--card);
-      color: var(--text);
-      border-right: 1px solid var(--border);
-      z-index: 10000;
-      display: none;
-      flex-direction: column;
-      padding: 14px;
-      gap: 12px;
-      overflow-y: auto;
-      box-shadow: var(--shadow);
-    }
-
-    #ai-left-sidebar.open {
-      display: flex;
-    }
-
-    .ai-side-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .ai-side-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-      font-weight: 700;
-      margin-bottom: 5px;
-    }
-
-    .ai-side-card {
-      background: var(--pill-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      display: grid;
-      gap: 8px;
-    }
-
-    .ai-side-card input {
-      padding: 7px 9px;
-      font-size: 12px;
-      border-radius: 9px;
-    }
-
-    .ai-hist-list {
-      display: grid;
-      gap: 6px;
-      max-height: 155px;
-      overflow-y: auto;
-    }
-
-    .ai-hist-item {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 9px;
-      font-size: 12px;
-      cursor: pointer;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .ai-hist-item.active,
-    .ai-hist-item:hover {
-      border-color: var(--accent);
-    }
-
-    .ai-chip-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .ai-quick-chip {
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 5px 9px;
-      font-size: 11px;
-      cursor: pointer;
-      text-align: left;
-    }
-
-    .ai-quick-chip:hover {
-      border-color: var(--accent);
-    }
-
-    #ai-agent-window {
-      position: fixed;
-      bottom: 70px;
-      right: 18px;
-      width: 420px;
-      max-width: calc(100vw - 36px);
-      height: 520px;
-      max-height: calc(100vh - 96px);
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      z-index: 10001;
-      display: none;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-
-    #ai-agent-window.open {
-      display: flex;
-    }
-
-    @media (min-width: 780px) {
-      #ai-agent-window.open.sidebar-visible {
-        left: 301px;
-        right: 18px;
-        bottom: 18px;
-        top: 18px;
-        width: auto;
-        height: auto;
-        max-width: none;
-        max-height: none;
-      }
-    }
-
-    .ai-win-header {
-      background: var(--pill-bg);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .ai-lang-switch {
-      display: flex;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    .ai-lang-btn {
-      border: none;
-      background: var(--bg);
-      color: var(--muted);
-      padding: 5px 9px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .ai-lang-btn.active {
-      background: var(--accent);
-      color: var(--accent-text);
-    }
-
-    .ai-messages-box {
-      flex: 1;
-      padding: 12px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .ai-bubble {
-      max-width: 85%;
-      padding: 9px 12px;
-      border-radius: 12px;
-      font-size: 13px;
-      line-height: 1.45;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    .ai-bubble.user {
-      align-self: flex-end;
-      background: var(--accent);
-      color: var(--accent-text);
-      font-weight: 500;
-    }
-
-    .ai-bubble.bot {
-      align-self: flex-start;
-      background: var(--pill-bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-
-    .ai-input-bar {
-      border-top: 1px solid var(--border);
-      background: var(--pill-bg);
-      padding: 10px;
-      display: flex;
-      gap: 8px;
-      align-items: flex-end;
-    }
-
-    .ai-input-bar textarea {
-      min-height: 42px;
-      max-height: 110px;
-      padding: 8px 10px;
-      font-size: 13px;
-    }
   </style>
 </head>
 <body>
@@ -930,6 +712,13 @@
       <a class="social-btn" id="group-link" href="https://t.me/apppinstall" target="_blank" rel="noopener noreferrer">
         💬 Kanal Guruhi
       </a>
+    </div>
+
+    <!-- SAYT HAQIDA VIDEO -->
+    <div class="video-box" id="site-video-box">
+      <p class="video-box-title" id="site-video-title">🎬 Sayt haqida video</p>
+      <video id="site-video-player" class="site-video-player hidden" controls preload="metadata"></video>
+      <p class="video-empty-note" id="site-video-empty">Sayt haqida video hali qo‘shilmagan (Admin panel orqali havola kiriting).</p>
     </div>
 
     <section id="login-screen">
@@ -978,6 +767,7 @@
         <div>
           <span id="current-email"></span>
           <span class="badge hidden" id="admin-badge">ADMIN</span>
+          <span class="badge-muted hidden" id="muted-badge">MUTED</span>
         </div>
         <button type="button" class="btn-ghost" id="logout-btn">Chiqish</button>
       </div>
@@ -1010,6 +800,11 @@
             <button type="button" class="btn" id="save-dev-photo-btn">Saqlash</button>
           </div>
 
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="site-video-input" placeholder="Sayt haqida video havolasi yoki fayli (masalan: intro.mp4)" />
+            <button type="button" class="btn" id="save-site-video-btn">Video</button>
+          </div>
+
           <div class="drop-zone" id="drop-zone">
             <input type="file" id="apk-file-input" accept=".apk,.exe,application/vnd.android.package-archive,application/x-msdownload,*/*" class="hidden" />
             <p id="drop-title">APK yoki EXE faylni shu yerga tortib tashlang yoki bosing</p>
@@ -1026,7 +821,7 @@
           <div class="error-text hidden" id="admin-error"></div>
         </div>
 
-        <h3 id="users-heading">Tizimdagi foydalanuvchilar va Admin boshqaruvi</h3>
+        <h3 id="users-heading">Tizimdagi foydalanuvchilar, Mute va Admin boshqaruvi</h3>
         <div class="users-list" id="users-list"></div>
 
         <h3 id="admin-msgs-heading">Foydalanuvchilardan kelgan xabarlar</h3>
@@ -1056,91 +851,6 @@
     </section>
   </main>
 
-  <!-- AI AGENT QO'SHGAN MUTE TUGMASI -->
-  <button type="button" id="ai-mute-widget-btn">🔊 Mute</button>
-
-  <!-- AI AGENT TUGMASI -->
-  <button type="button" id="ai-agent-fab">🤖 AI Agent</button>
-
-  <!-- CHAP OYNA -->
-  <aside id="ai-left-sidebar" aria-label="AI Agent Chap Panel">
-    <div class="ai-side-head">
-      <strong id="ai-side-title">☰ AI Panel</strong>
-      <button type="button" class="btn-ghost" id="ai-close-side-btn">✕</button>
-    </div>
-
-    <div>
-      <div class="ai-side-label">Free Gemini API Key</div>
-      <div class="ai-side-card">
-        <input type="password" id="ai-gemini-key-input" placeholder="AIza... (aistudio.google.com)" />
-        <div style="display:flex; gap:6px;">
-          <button type="button" class="btn-sm" id="ai-save-key-btn" style="flex:1;">Saqlash</button>
-          <button type="button" class="btn-ghost" id="ai-clear-key-btn">Tozalash</button>
-        </div>
-        <small id="ai-api-status" style="color:var(--muted); font-size:11px;">Rejim: Local + Gemini Ready</small>
-      </div>
-    </div>
-
-    <div>
-      <div class="ai-side-label" id="ai-hist-label">Suhbatlar tarixi</div>
-      <div class="ai-side-card">
-        <div class="ai-hist-list" id="ai-hist-list"></div>
-        <button type="button" class="btn-sm" id="ai-new-chat-btn">+ Yangi suhbat</button>
-      </div>
-    </div>
-
-    <div>
-      <div class="ai-side-label" id="ai-tools-label">Qo‘shimcha funksiyalar</div>
-      <div class="ai-side-card">
-        <div class="ai-chip-wrap" id="ai-quick-chips"></div>
-        <div style="display:flex; gap:6px;">
-          <button type="button" class="btn-ghost" id="ai-summary-btn" style="flex:1;">📌 Xulosa</button>
-          <button type="button" class="btn-ghost" id="ai-swap-lang-btn" style="flex:1;">🌐 UZ ↔ RU</button>
-        </div>
-      </div>
-    </div>
-
-    <div>
-      <div class="ai-side-label">Firebase Backup</div>
-      <div class="ai-side-card">
-        <div style="display:flex; gap:6px;">
-          <button type="button" class="btn-sm" id="ai-fb-backup-btn" style="flex:1;">☁️ Backup</button>
-          <button type="button" class="btn-ghost" id="ai-fb-restore-btn" style="flex:1;">⬇️ Yuklash</button>
-        </div>
-        <div style="display:flex; gap:6px;">
-          <button type="button" class="btn-ghost" id="ai-export-json-btn" style="flex:1;">📄 JSON</button>
-          <button type="button" class="btn-danger-sm" id="ai-clear-chats-btn" style="flex:1;">🗑 Tozalash</button>
-        </div>
-        <small id="ai-fb-status" style="color:var(--muted); font-size:11px;">Firebase tayyor</small>
-      </div>
-    </div>
-  </aside>
-
-  <!-- AI AGENT OYNASI (O'ZBEKCHA / RUSCHA) -->
-  <section id="ai-agent-window" aria-label="AI Agent Oynasi">
-    <div class="ai-win-header">
-      <div style="display:flex; align-items:center; gap:8px;">
-        <button type="button" class="btn-ghost" id="ai-toggle-side-btn" title="Chap panel">☰</button>
-        <strong id="ai-win-title" style="font-size:14px;">🤖 AI Agent</strong>
-      </div>
-
-      <div style="display:flex; align-items:center; gap:6px;">
-        <div class="ai-lang-switch">
-          <button type="button" class="ai-lang-btn active" data-agent-lang="uz">UZB</button>
-          <button type="button" class="ai-lang-btn" data-agent-lang="ru">RUS</button>
-        </div>
-        <button type="button" class="btn-ghost" id="ai-close-win-btn">✕</button>
-      </div>
-    </div>
-
-    <div class="ai-messages-box" id="ai-messages-box"></div>
-
-    <div class="ai-input-bar">
-      <textarea id="ai-prompt-input" placeholder="Xabaringizni o‘zbekcha yoki ruscha yozing..."></textarea>
-      <button type="button" class="btn-sm" id="ai-send-btn" style="height:42px; padding:0 14px;">Yuborish</button>
-    </div>
-  </section>
-
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
@@ -1165,7 +875,6 @@
       addDoc,
       deleteDoc,
       doc,
-      getDoc,
       setDoc,
       updateDoc,
       onSnapshot,
@@ -1201,6 +910,7 @@
     let messagesCache = [];
     let channelSubscribersCount = 0;
     let groupMembersCount = 0;
+    let siteVideoUrl = "";
     let confirmationResult = null;
     let recaptchaVerifier = null;
 
@@ -1214,6 +924,11 @@
         devRole: "Android & Robotics Developer",
         channelBtn: "📢 Kanal",
         groupBtn: "💬 Kanal Guruhi",
+        videoTitle: "🎬 Sayt haqida video",
+        videoEmpty: "Sayt haqida video hali qo‘shilmagan (Admin panel orqali havola kiriting).",
+        phSiteVideo: "Sayt haqida video havolasi yoki fayli (masalan: intro.mp4)",
+        saveVideoBtn: "Videoni saqlash",
+        videoSaved: "Sayt videosi saqlandi!",
         tgStatsHeading: "Kanal obunachilari va Guruh a’zolari soni",
         lblChannelSubs: "📢 Kanalga obuna bo‘lganlar",
         lblGroupMembers: "💬 Guruhga qo‘shilganlar",
@@ -1243,10 +958,14 @@
         phVer: "Versiya (masalan: v1.0)",
         phFile: "Fayl nomi (masalan: app.apk yoki setup.exe) yoki havola",
         addBtn: "Qo‘shish va Bulutga Saqlash",
-        usersHeading: "Tizimdagi foydalanuvchilar va Admin boshqaruvi",
+        usersHeading: "Tizimdagi foydalanuvchilar, Mute va Admin boshqaruvi",
         emptyUsers: "Hozircha foydalanuvchi qayd etilmagan.",
         makeAdminBtn: "Admin qilish",
         revokeAdminBtn: "Adminlikni olish",
+        muteBtn: "Mute qilish",
+        unmuteBtn: "Mute olib tashlash",
+        mutedStatusText: "MUTED (Xabar yozolmaydi)",
+        userMutedErr: "Siz admin tomonidan mute qilingansiz. Xabar yubora olmaysiz.",
         superAdminTag: "ASOSIY ADMIN",
         adminMsgsHeading: "Foydalanuvchilardan kelgan xabarlar",
         emptyMsgs: "Hozircha xabar kelmagan.",
@@ -1276,6 +995,11 @@
         devRole: "Android & Robotics Developer",
         channelBtn: "📢 Channel",
         groupBtn: "💬 Channel Group",
+        videoTitle: "🎬 About the Site Video",
+        videoEmpty: "No site video added yet (enter a video URL in Admin panel).",
+        phSiteVideo: "Site video URL or file (e.g. intro.mp4)",
+        saveVideoBtn: "Save Video",
+        videoSaved: "Site video saved!",
         tgStatsHeading: "Channel Subscribers & Group Members",
         lblChannelSubs: "📢 Channel subscribers",
         lblGroupMembers: "💬 Group members",
@@ -1305,10 +1029,14 @@
         phVer: "Version (e.g. v1.0)",
         phFile: "File name (e.g. app.apk or setup.exe) or URL",
         addBtn: "Add & Save to Cloud",
-        usersHeading: "Registered Users & Admin Management",
+        usersHeading: "Users, Mute & Admin Management",
         emptyUsers: "No users recorded yet.",
         makeAdminBtn: "Make Admin",
         revokeAdminBtn: "Remove Admin",
+        muteBtn: "Mute",
+        unmuteBtn: "Unmute",
+        mutedStatusText: "MUTED (Cannot send messages)",
+        userMutedErr: "You have been muted by an admin and cannot send messages.",
         superAdminTag: "MAIN ADMIN",
         adminMsgsHeading: "Messages from Users",
         emptyMsgs: "No messages yet.",
@@ -1338,6 +1066,11 @@
         devRole: "Android & Robotics Developer",
         channelBtn: "📢 Канал",
         groupBtn: "💬 Группа канала",
+        videoTitle: "🎬 Видео о сайте",
+        videoEmpty: "Видео о сайте пока не добавлено (укажите ссылку в админ-панели).",
+        phSiteVideo: "Ссылка или файл видео о сайте (например: intro.mp4)",
+        saveVideoBtn: "Сохранить видео",
+        videoSaved: "Видео о сайте сохранено!",
         tgStatsHeading: "Подписчики канала и участники группы",
         lblChannelSubs: "📢 Подписчиков в канале",
         lblGroupMembers: "💬 Участников в группе",
@@ -1367,10 +1100,14 @@
         phVer: "Версия (например: v1.0)",
         phFile: "Имя файла (например: app.apk или setup.exe) или ссылка",
         addBtn: "Добавить и сохранить в облако",
-        usersHeading: "Пользователи и управление админами",
+        usersHeading: "Пользователи, Mute и управление админами",
         emptyUsers: "Пользователей пока нет.",
         makeAdminBtn: "Сделать админом",
         revokeAdminBtn: "Снять админку",
+        muteBtn: "Замутить",
+        unmuteBtn: "Размутить",
+        mutedStatusText: "MUTED (Не может писать)",
+        userMutedErr: "Администратор замутил ваш аккаунт. Отправка сообщений недоступна.",
         superAdminTag: "ГЛАВНЫЙ АДМИН",
         adminMsgsHeading: "Сообщения от пользователей",
         emptyMsgs: "Сообщений пока нет.",
@@ -1406,6 +1143,7 @@
     const loginError = document.getElementById("login-error");
     const currentEmailEl = document.getElementById("current-email");
     const adminBadge = document.getElementById("admin-badge");
+    const mutedBadge = document.getElementById("muted-badge");
     const adminPanel = document.getElementById("admin-panel");
     const logoutBtn = document.getElementById("logout-btn");
     const apkListEl = document.getElementById("apk-list");
@@ -1418,6 +1156,10 @@
     const devAvatarEl = document.getElementById("dev-avatar");
     const devPhotoInput = document.getElementById("dev-photo-input");
     const saveDevPhotoBtn = document.getElementById("save-dev-photo-btn");
+    const siteVideoInput = document.getElementById("site-video-input");
+    const saveSiteVideoBtn = document.getElementById("save-site-video-btn");
+    const siteVideoPlayer = document.getElementById("site-video-player");
+    const siteVideoEmpty = document.getElementById("site-video-empty");
     const usersListEl = document.getElementById("users-list");
     const feedbackInput = document.getElementById("feedback-input");
     const sendFeedbackBtn = document.getElementById("send-feedback-btn");
@@ -1459,6 +1201,26 @@
       return usersCache.some((u) => normalizeEmail(u.email) === normalized && u.isAdmin === true);
     }
 
+    function isUserMuted(email) {
+      const normalized = normalizeEmail(email);
+      if (!normalized || isSuperAdmin(normalized)) return false;
+      return usersCache.some((u) => normalizeEmail(u.email) === normalized && u.isMuted === true);
+    }
+
+    function renderSiteVideo() {
+      const t = i18n[currentLang];
+      if (siteVideoUrl) {
+        siteVideoPlayer.src = siteVideoUrl;
+        siteVideoPlayer.classList.remove("hidden");
+        siteVideoEmpty.classList.add("hidden");
+      } else {
+        siteVideoPlayer.removeAttribute("src");
+        siteVideoPlayer.classList.add("hidden");
+        siteVideoEmpty.textContent = t.videoEmpty;
+        siteVideoEmpty.classList.remove("hidden");
+      }
+    }
+
     function renderTgStatsUI() {
       channelSubsCountEl.textContent = String(channelSubscribersCount);
       groupMembersCountEl.textContent = String(groupMembersCount);
@@ -1498,6 +1260,9 @@
       document.getElementById("dev-role").textContent = t.devRole;
       channelLinkEl.textContent = t.channelBtn;
       groupLinkEl.textContent = t.groupBtn;
+      document.getElementById("site-video-title").textContent = t.videoTitle;
+      siteVideoInput.placeholder = t.phSiteVideo;
+      saveSiteVideoBtn.textContent = t.saveVideoBtn;
       document.getElementById("tg-stats-heading").textContent = t.tgStatsHeading;
       document.getElementById("lbl-channel-subs").textContent = t.lblChannelSubs;
       document.getElementById("lbl-group-members").textContent = t.lblGroupMembers;
@@ -1531,6 +1296,7 @@
       document.getElementById("site-title").textContent = t.siteTitle;
       document.getElementById("site-sub").textContent = t.siteSub;
 
+      renderSiteVideo();
       renderApps();
       renderUsers();
       renderMessages();
@@ -1769,6 +1535,19 @@
       }
     });
 
+    saveSiteVideoBtn.addEventListener("click", async () => {
+      const t = i18n[currentLang];
+      const videoUrl = siteVideoInput.value.trim();
+      try {
+        await setDoc(doc(db, "settings", "site_video"), { videoUrl }, { merge: true });
+        siteVideoUrl = videoUrl;
+        renderSiteVideo();
+        showAdminInfo(t.videoSaved);
+      } catch (err) {
+        showAdminError(err.message);
+      }
+    });
+
     dropZone.addEventListener("click", () => apkFileInput.click());
     dropZone.addEventListener("dragover", (e) => {
       e.preventDefault();
@@ -1869,25 +1648,39 @@
         .map((u) => {
           const mainAdmin = isSuperAdmin(u.email);
           const uIsAdmin = mainAdmin || u.isAdmin === true;
+          const uIsMuted = !mainAdmin && u.isMuted === true;
+          const roleLabel = mainAdmin ? t.superAdminTag : uIsAdmin ? "ADMIN" : "USER";
           return `
             <div class="user-row">
               <div>
                 <div class="user-row-email">${escapeHtml(u.email)}</div>
-                <div class="user-row-meta">${mainAdmin ? t.superAdminTag : uIsAdmin ? "ADMIN" : "USER"}</div>
+                <div class="user-row-meta">${roleLabel}${uIsMuted ? ` • ${t.mutedStatusText}` : ""}</div>
               </div>
               <div class="user-row-actions">
                 ${
                   mainAdmin
                     ? ""
-                    : `<button type="button" class="btn-sm" data-toggle-admin="${u.id}" data-next-admin="${!uIsAdmin}">
+                    : `
+                      <button type="button" class="btn-warn-sm" data-toggle-mute="${u.id}" data-next-mute="${!uIsMuted}">
+                        ${uIsMuted ? t.unmuteBtn : t.muteBtn}
+                      </button>
+                      <button type="button" class="btn-sm" data-toggle-admin="${u.id}" data-next-admin="${!uIsAdmin}">
                         ${uIsAdmin ? t.revokeAdminBtn : t.makeAdminBtn}
-                      </button>`
+                      </button>
+                    `
                 }
               </div>
             </div>
           `;
         })
         .join("");
+
+      usersListEl.querySelectorAll("[data-toggle-mute]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const nextMuted = btn.dataset.nextMute === "true";
+          await updateDoc(doc(db, "users", btn.dataset.toggleMute), { isMuted: nextMuted });
+        });
+      });
 
       usersListEl.querySelectorAll("[data-toggle-admin]").forEach((btn) => {
         btn.addEventListener("click", async () => {
@@ -1899,6 +1692,10 @@
 
     sendFeedbackBtn.addEventListener("click", async () => {
       const t = i18n[currentLang];
+      if (isUserMuted(verifiedEmail)) {
+        showFeedbackError(t.userMutedErr);
+        return;
+      }
       const text = feedbackInput.value.trim();
       if (!text) {
         showFeedbackError(t.feedbackEmpty);
@@ -1998,8 +1795,12 @@
 
     function syncRoleUI() {
       const admin = isAdminEmail(verifiedEmail);
+      const muted = isUserMuted(verifiedEmail);
       adminBadge.classList.toggle("hidden", !admin);
+      mutedBadge.classList.toggle("hidden", !muted);
       adminPanel.classList.toggle("hidden", !admin);
+      feedbackInput.disabled = muted;
+      sendFeedbackBtn.disabled = muted;
       renderApps();
       renderUsers();
       renderMessages();
@@ -2024,6 +1825,16 @@
       if (snap.exists() && snap.data().photoUrl) {
         devAvatarEl.src = snap.data().photoUrl;
         devPhotoInput.value = snap.data().photoUrl;
+      }
+    });
+
+    onSnapshot(doc(db, "settings", "site_video"), (snap) => {
+      if (snap.exists()) {
+        siteVideoUrl = (snap.data().videoUrl || "").trim();
+        if (document.activeElement !== siteVideoInput) {
+          siteVideoInput.value = siteVideoUrl;
+        }
+        renderSiteVideo();
       }
     });
 
@@ -2053,558 +1864,7 @@
     applyTheme(currentTheme);
     applyLang(currentLang);
     renderTgStatsUI();
-
-    /* ================= HAQIQIY AI AGENT (GEMINI FREE API + SITE MUTATOR) ================= */
-    const AI_LOCAL_KEY = "apk_hub_real_ai_agent_v2";
-    const GEMINI_KEY_STORAGE = "apk_hub_gemini_api_key_v1";
-
-    const aiDict = {
-      uz: {
-        sideTitle: "☰ AI Panel",
-        histLabel: "Suhbatlar tarixi",
-        toolsLabel: "Qo‘shimcha funksiyalar",
-        newChat: "+ Yangi suhbat",
-        summary: "📌 Xulosa",
-        swapLang: "🌐 UZ ↔ RU",
-        winTitle: "🤖 AI Agent (O‘zbekcha / Ruscha)",
-        placeholder: "Masalan: 'saytga mute qo‘sh' yoki savol yozing...",
-        send: "Yuborish",
-        greeting: "Salom! Men haqiqiy AI Agentman. Menga 'saytga mute qo‘sh', 'yorug‘ dizayn qil', 'ruscha qil' deb saytni o‘zgartirishni buyurishingiz yoki Gemini API kalitini kiritib (chap panelda) bepul AI javoblar olishingiz mumkin.",
-        chips: [
-          "Saytga mute qo‘sh",
-          "Yorug‘ dizaynga o‘tkaz",
-          "Saytdagi APK va EXE ilovalarni tahlil qil",
-          "Напиши короткий ответ на русском"
-        ]
-      },
-      ru: {
-        sideTitle: "☰ AI Панель",
-        histLabel: "История чатов",
-        toolsLabel: "Дополнительные функции",
-        newChat: "+ Новый чат",
-        summary: "📌 Выжимка",
-        swapLang: "🌐 UZ ↔ RU",
-        winTitle: "🤖 AI Agent (Узбекский / Русский)",
-        placeholder: "Например: 'добавь mute на сайт' или напишите вопрос...",
-        send: "Отправить",
-        greeting: "Привет! Я реальный AI Agent. Вы можете попросить меня изменить сайт (например, добавить mute или сменить тему) или ввести бесплатный Gemini API ключ в левой панели.",
-        chips: [
-          "Добавь mute на сайт",
-          "Включи светлую тему",
-          "Проанализируй список APK и EXE на сайте",
-          "O‘zbek tilida qisqacha javob ber"
-        ]
-      }
-    };
-
-    const aiState = {
-      lang: "uz",
-      winOpen: false,
-      sideOpen: true,
-      muteAdded: false,
-      isMuted: false,
-      chats: [],
-      activeId: null
-    };
-
-    const aiDom = {
-      fab: document.getElementById("ai-agent-fab"),
-      muteBtn: document.getElementById("ai-mute-widget-btn"),
-      side: document.getElementById("ai-left-sidebar"),
-      win: document.getElementById("ai-agent-window"),
-      geminiKeyInput: document.getElementById("ai-gemini-key-input"),
-      saveKeyBtn: document.getElementById("ai-save-key-btn"),
-      clearKeyBtn: document.getElementById("ai-clear-key-btn"),
-      apiStatus: document.getElementById("ai-api-status"),
-      toggleSideBtn: document.getElementById("ai-toggle-side-btn"),
-      closeSideBtn: document.getElementById("ai-close-side-btn"),
-      closeWinBtn: document.getElementById("ai-close-win-btn"),
-      sideTitle: document.getElementById("ai-side-title"),
-      histLabel: document.getElementById("ai-hist-label"),
-      toolsLabel: document.getElementById("ai-tools-label"),
-      histList: document.getElementById("ai-hist-list"),
-      newChatBtn: document.getElementById("ai-new-chat-btn"),
-      quickChips: document.getElementById("ai-quick-chips"),
-      summaryBtn: document.getElementById("ai-summary-btn"),
-      swapLangBtn: document.getElementById("ai-swap-lang-btn"),
-      fbBackupBtn: document.getElementById("ai-fb-backup-btn"),
-      fbRestoreBtn: document.getElementById("ai-fb-restore-btn"),
-      exportJsonBtn: document.getElementById("ai-export-json-btn"),
-      clearChatsBtn: document.getElementById("ai-clear-chats-btn"),
-      fbStatus: document.getElementById("ai-fb-status"),
-      winTitle: document.getElementById("ai-win-title"),
-      messagesBox: document.getElementById("ai-messages-box"),
-      promptInput: document.getElementById("ai-prompt-input"),
-      sendBtn: document.getElementById("ai-send-btn")
-    };
-
-    // Saytdagi barcha media/ovozlarni boshqaruvchi global Mute mexanizmi
-    function applySiteMuteState(muted) {
-      aiState.isMuted = Boolean(muted);
-      saveAiLocal();
-
-      document.querySelectorAll("audio, video").forEach((el) => {
-        el.muted = aiState.isMuted;
-      });
-
-      if (!window.__aiMediaPatched) {
-        window.__aiMediaPatched = true;
-        const origPlay = HTMLMediaElement.prototype.play;
-        HTMLMediaElement.prototype.play = function (...args) {
-          this.muted = aiState.isMuted;
-          return origPlay.apply(this, args);
-        };
-      }
-
-      if (aiState.isMuted && "speechSynthesis" in window) {
-        try { window.speechSynthesis.cancel(); } catch (e) {}
-      }
-
-      aiDom.muteBtn.classList.toggle("muted", aiState.isMuted);
-      aiDom.muteBtn.textContent = aiState.isMuted ? "🔇 Muted" : "🔊 Mute";
-    }
-
-    function enableMuteWidgetOnSite() {
-      aiState.muteAdded = true;
-      saveAiLocal();
-      aiDom.muteBtn.classList.add("visible");
-      applySiteMuteState(aiState.isMuted);
-    }
-
-    aiDom.muteBtn.addEventListener("click", () => {
-      applySiteMuteState(!aiState.isMuted);
-    });
-
-    function saveAiLocal() {
-      localStorage.setItem(AI_LOCAL_KEY, JSON.stringify(aiState));
-    }
-
-    function getGeminiKey() {
-      return (localStorage.getItem(GEMINI_KEY_STORAGE) || "").trim();
-    }
-
-    function updateApiStatusLabel() {
-      const key = getGeminiKey();
-      aiDom.apiStatus.textContent = key
-        ? "Gemini API ulangan ✓ (Bepul rejim)"
-        : "API kalit kiritilmagan (Aqlli + Buyruq rejimi)";
-    }
-
-    function createAiChat(silent = false) {
-      const id = "ai_" + Date.now();
-      aiState.chats.unshift({
-        id,
-        title: aiState.lang === "ru" ? "Новый чат" : "Yangi suhbat",
-        messages: [{ role: "bot", text: aiDict[aiState.lang].greeting }]
-      });
-      aiState.activeId = id;
-      if (!silent) {
-        saveAiLocal();
-        renderAiAll();
-      }
-    }
-
-    function loadAiLocal() {
-      try {
-        const raw = localStorage.getItem(AI_LOCAL_KEY);
-        if (raw) Object.assign(aiState, JSON.parse(raw));
-      } catch (e) {}
-      if (!aiState.chats.length) {
-        createAiChat(true);
-      } else if (!aiState.activeId) {
-        aiState.activeId = aiState.chats[0].id;
-      }
-      aiDom.geminiKeyInput.value = getGeminiKey();
-      updateApiStatusLabel();
-      if (aiState.muteAdded) {
-        enableMuteWidgetOnSite();
-      }
-    }
-
-    function getCurrentAiChat() {
-      return aiState.chats.find((c) => c.id === aiState.activeId) || aiState.chats[0];
-    }
-
-    function detectAiReplyLang(text) {
-      const cyr = (text.match(/[а-яА-ЯёЁ]/g) || []).length;
-      return cyr >= 2 ? "ru" : aiState.lang;
-    }
-
-    // Saytga buyruq berish (AI javobidagi [[ACTION:...]] yoki to‘g‘ridan-to‘g‘ri buyruq)
-    function executeSiteCommand(cmdString, replyLang = "uz") {
-      const raw = (cmdString || "").trim().toLowerCase();
-      if (!raw) return null;
-
-      if (raw.includes("add_mute") || raw.includes("mute qo") || raw.includes("добавь mute") || raw.includes("mute")) {
-        enableMuteWidgetOnSite();
-        if (raw.includes("unmute") || raw.includes("ovozni yoq") || raw.includes("включи звук")) {
-          applySiteMuteState(false);
-          return replyLang === "ru"
-            ? "Кнопка Mute добавлена на сайт и звук включён (Unmuted)."
-            : "Saytga Mute tugmasi qo‘shildi va ovoz yoqildi.";
-        }
-        applySiteMuteState(true);
-        return replyLang === "ru"
-          ? "Кнопка Mute добавлена на сайт и звук сайта приглушён (Muted)."
-          : "Saytga Mute tugmasi qo‘shildi va sayt ovozi o‘chirildi.";
-      }
-
-      if (raw.includes("unmute") || raw.includes("ovozni yoq") || raw.includes("включи звук")) {
-        enableMuteWidgetOnSite();
-        applySiteMuteState(false);
-        return replyLang === "ru" ? "Звук сайта включён." : "Sayt ovozi yoqildi.";
-      }
-
-      if (raw.includes("theme_light") || raw.includes("yorug") || raw.includes("светл")) {
-        applyTheme("light");
-        return replyLang === "ru" ? "Тема сайта изменена на светлую." : "Sayt dizayni Yorug‘ rejimga o‘tkazildi.";
-      }
-
-      if (raw.includes("theme_cyber") || raw.includes("kiber") || raw.includes("кибер")) {
-        applyTheme("cyber");
-        return replyLang === "ru" ? "Тема сайта изменена на кибер-тему." : "Sayt dizayni Kiber rejimga o‘tkazildi.";
-      }
-
-      if (raw.includes("theme_dark") || raw.includes("tungi") || raw.includes("тёмн") || raw.includes("темн")) {
-        applyTheme("dark");
-        return replyLang === "ru" ? "Тема сайта изменена на тёмную." : "Sayt dizayni Tungi rejimga o‘tkazildi.";
-      }
-
-      if (raw.includes("lang_ru") || raw.includes("ruscha") || raw.includes("на русский") || raw.includes("по-русски")) {
-        applyLang("ru");
-        aiState.lang = "ru";
-        saveAiLocal();
-        renderAiAll();
-        return "Язык сайта и AI Agent переключён на русский.";
-      }
-
-      if (raw.includes("lang_uz") || raw.includes("o‘zbekcha") || raw.includes("ozbekcha") || raw.includes("на узбекский")) {
-        applyLang("uz");
-        aiState.lang = "uz";
-        saveAiLocal();
-        renderAiAll();
-        return "Sayt va AI Agent tili o‘zbekchaga o‘tkazildi.";
-      }
-
-      if (raw.includes("lang_en") || raw.includes("inglizcha") || raw.includes("english")) {
-        applyLang("en");
-        return "Site language switched to English.";
-      }
-
-      return null;
-    }
-
-    async function callGeminiFreeApi(userText, lang) {
-      const apiKey = getGeminiKey();
-      if (!apiKey) return null;
-
-      const chat = getCurrentAiChat();
-      const historyContents = chat.messages.slice(-6).map((m) => ({
-        role: m.role === "user" ? "user" : "model",
-        parts: [{ text: m.text }]
-      }));
-
-      const siteContext = `
-Sen APK & EXE Hub saytiga o‘rnatilgan haqiqiy AI Agent yordamchisisan.
-Agar foydalanuvchi saytni o‘zgartirishni so‘rasa (masalan: mute qo‘shish, ovozni o‘chirish/yoqish, yorug‘/tungi/kiber dizayn qilish, tilni o‘zbekcha/ruscha/inglizcha qilish), javob oxiriga bitta buyruq yoz:
-- [[ACTION:ADD_MUTE]]
-- [[ACTION:UNMUTE]]
-- [[ACTION:THEME_LIGHT]]
-- [[ACTION:THEME_DARK]]
-- [[ACTION:THEME_CYBER]]
-- [[ACTION:LANG_UZ]]
-- [[ACTION:LANG_RU]]
-- [[ACTION:LANG_EN]]
-Saytdagi fayllar soni: ${appsCache.length}. Javob tili: ${lang === "ru" ? "ruscha" : "o‘zbekcha"}.
-`;
-
-      const payload = {
-        systemInstruction: { parts: [{ text: siteContext }] },
-        contents: [...historyContents, { role: "user", parts: [{ text: userText }] }]
-      };
-
-      const models = ["gemini-2.5-flash", "gemini-2.0-flash"];
-      for (const model of models) {
-        try {
-          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-          const res = await fetch(endpoint, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          });
-          if (!res.ok) continue;
-          const data = await res.json();
-          const candidateText = data.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("").trim();
-          if (candidateText) return candidateText;
-        } catch (err) {
-          // keyingi modelga o‘tadi
-        }
-      }
-      return null;
-    }
-
-    async function generateAgentResponse(userText) {
-      const lang = detectAiReplyLang(userText);
-
-      // 1. Avval bevosita saytga buyruq berilganligini tekshiramiz
-      const directActionMsg = executeSiteCommand(userText, lang);
-
-      // 2. Agar Gemini API kaliti bor bo‘lsa, haqiqiy Gemini javobini olamiz
-      const geminiRaw = await callGeminiFreeApi(userText, lang);
-      if (geminiRaw) {
-        const actionMatch = geminiRaw.match(/\[\[ACTION:([^\]]+)\]\]/i);
-        const cleanText = geminiRaw.replace(/\[\[ACTION:[^\]]+\]\]/gi, "").trim();
-        if (actionMatch) {
-          const actMsg = executeSiteCommand(actionMatch[1], lang);
-          return cleanText ? `${cleanText}\n\n✓ ${actMsg}` : `✓ ${actMsg}`;
-        }
-        return directActionMsg ? `${cleanText}\n\n✓ ${directActionMsg}` : cleanText;
-      }
-
-      // 3. API kalit bo‘lmasa, to‘g‘ridan-to‘g‘ri buyruq yoki aqlli lokal javob qaytaramiz
-      if (directActionMsg) {
-        return `✓ ${directActionMsg}`;
-      }
-
-      const low = userText.toLowerCase();
-      const appsSummary = appsCache.length
-        ? appsCache.map((a) => `${a.name} (${a.ver || "v1.0"})`).join(", ")
-        : (lang === "ru" ? "пока нет файлов" : "hozircha fayllar yo‘q");
-
-      if (low.includes("apk") || low.includes("exe") || low.includes("ro‘yxat") || low.includes("список")) {
-        return lang === "ru"
-          ? `На сайте сейчас доступно файлов: ${appsCache.length}.\nСписок: ${appsSummary}.\n\nВы можете ввести бесплатный Gemini API ключ в левой панели для полноценных ответов AI.`
-          : `Saytda hozir ${appsCache.length} ta fayl mavjud.\nRo‘yxat: ${appsSummary}.\n\nTo‘liq AI javoblar uchun chap panelga bepul Gemini API kalitini kiritishingiz mumkin.`;
-      }
-
-      return lang === "ru"
-        ? `AI Agent (RU): «${userText}»\n\n• Чтобы я отвечал через реальный Gemini API, вставьте бесплатный ключ AIza... в левой панели.\n• Также вы можете написать: "добавь mute на сайт", "включи светлую тему" или "на узбекский".`
-        : `AI Agent (UZ): «${userText}»\n\n• Haqiqiy Gemini API orqali javob berishim uchun chap panelga bepul AIza... kalitini kiriting.\n• Yoki saytni o‘zgartirish uchun: "saytga mute qo‘sh", "yorug‘ dizayn qil" deb yozing.`;
-    }
-
-    async function sendAiPrompt(customText = null) {
-      const text = (customText ?? aiDom.promptInput.value).trim();
-      if (!text) return;
-
-      const chat = getCurrentAiChat();
-      chat.messages.push({ role: "user", text });
-      if (chat.title === "Yangi suhbat" || chat.title === "Новый чат") {
-        chat.title = text.slice(0, 26);
-      }
-      if (!customText) aiDom.promptInput.value = "";
-      saveAiLocal();
-      renderAiChat();
-      renderAiHistory();
-
-      const reply = await generateAgentResponse(text);
-      chat.messages.push({ role: "bot", text: reply });
-      saveAiLocal();
-      renderAiChat();
-    }
-
-    function updateAiVisibility() {
-      aiDom.win.classList.toggle("open", aiState.winOpen);
-      aiDom.side.classList.toggle("open", aiState.winOpen && aiState.sideOpen);
-      aiDom.win.classList.toggle("sidebar-visible", aiState.winOpen && aiState.sideOpen);
-    }
-
-    function renderAiLang() {
-      const t = aiDict[aiState.lang];
-      aiDom.sideTitle.textContent = t.sideTitle;
-      aiDom.histLabel.textContent = t.histLabel;
-      aiDom.toolsLabel.textContent = t.toolsLabel;
-      aiDom.newChatBtn.textContent = t.newChat;
-      aiDom.summaryBtn.textContent = t.summary;
-      aiDom.swapLangBtn.textContent = t.swapLang;
-      aiDom.winTitle.textContent = t.winTitle;
-      aiDom.promptInput.placeholder = t.placeholder;
-      aiDom.sendBtn.textContent = t.send;
-
-      document.querySelectorAll("[data-agent-lang]").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.agentLang === aiState.lang);
-      });
-
-      aiDom.quickChips.innerHTML = "";
-      t.chips.forEach((chipText) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "ai-quick-chip";
-        b.textContent = chipText;
-        b.onclick = () => sendAiPrompt(chipText);
-        aiDom.quickChips.appendChild(b);
-      });
-    }
-
-    function renderAiHistory() {
-      aiDom.histList.innerHTML = "";
-      aiState.chats.forEach((c) => {
-        const div = document.createElement("div");
-        div.className = "ai-hist-item" + (c.id === aiState.activeId ? " active" : "");
-        div.textContent = c.title;
-        div.onclick = () => {
-          aiState.activeId = c.id;
-          saveAiLocal();
-          renderAiChat();
-          renderAiHistory();
-        };
-        aiDom.histList.appendChild(div);
-      });
-    }
-
-    function renderAiChat() {
-      const chat = getCurrentAiChat();
-      aiDom.messagesBox.innerHTML = "";
-      chat.messages.forEach((m) => {
-        const div = document.createElement("div");
-        div.className = "ai-bubble " + m.role;
-        div.textContent = m.text;
-        aiDom.messagesBox.appendChild(div);
-      });
-      aiDom.messagesBox.scrollTop = aiDom.messagesBox.scrollHeight;
-    }
-
-    function renderAiAll() {
-      renderAiLang();
-      renderAiHistory();
-      renderAiChat();
-      updateAiVisibility();
-    }
-
-    async function backupAiToFirebase() {
-      const backupDocId = verifiedEmail ? encodeURIComponent(verifiedEmail) : "guest_backup";
-      try {
-        await setDoc(
-          doc(db, "ai_agent_backups", backupDocId),
-          {
-            email: verifiedEmail || "guest",
-            lang: aiState.lang,
-            muteAdded: aiState.muteAdded,
-            isMuted: aiState.isMuted,
-            chatsJson: JSON.stringify(aiState.chats),
-            updatedAt: serverTimestamp()
-          },
-          { merge: true }
-        );
-        aiDom.fbStatus.textContent = "Firebase Backup: Saqlandi ✓";
-      } catch (err) {
-        aiDom.fbStatus.textContent = "Firebase xato: " + err.message;
-      }
-    }
-
-    async function restoreAiFromFirebase() {
-      const backupDocId = verifiedEmail ? encodeURIComponent(verifiedEmail) : "guest_backup";
-      try {
-        const snap = await getDoc(doc(db, "ai_agent_backups", backupDocId));
-        if (!snap.exists() || !snap.data().chatsJson) {
-          aiDom.fbStatus.textContent = "Firebase'da zaxira topilmadi";
-          return;
-        }
-        const d = snap.data();
-        aiState.chats = JSON.parse(d.chatsJson);
-        aiState.activeId = aiState.chats[0]?.id || null;
-        if (typeof d.muteAdded === "boolean") aiState.muteAdded = d.muteAdded;
-        if (typeof d.isMuted === "boolean") aiState.isMuted = d.isMuted;
-        if (aiState.muteAdded) enableMuteWidgetOnSite();
-        saveAiLocal();
-        renderAiAll();
-        aiDom.fbStatus.textContent = "Firebase'dan yuklandi ✓";
-      } catch (err) {
-        aiDom.fbStatus.textContent = "Yuklashda xato: " + err.message;
-      }
-    }
-
-    aiDom.saveKeyBtn.onclick = () => {
-      const val = aiDom.geminiKeyInput.value.trim();
-      if (val) {
-        localStorage.setItem(GEMINI_KEY_STORAGE, val);
-      } else {
-        localStorage.removeItem(GEMINI_KEY_STORAGE);
-      }
-      updateApiStatusLabel();
-    };
-
-    aiDom.clearKeyBtn.onclick = () => {
-      aiDom.geminiKeyInput.value = "";
-      localStorage.removeItem(GEMINI_KEY_STORAGE);
-      updateApiStatusLabel();
-    };
-
-    aiDom.fab.onclick = () => {
-      aiState.winOpen = !aiState.winOpen;
-      if (aiState.winOpen) aiState.sideOpen = true;
-      saveAiLocal();
-      updateAiVisibility();
-    };
-
-    aiDom.toggleSideBtn.onclick = () => {
-      aiState.sideOpen = !aiState.sideOpen;
-      saveAiLocal();
-      updateAiVisibility();
-    };
-
-    aiDom.closeSideBtn.onclick = () => {
-      aiState.sideOpen = false;
-      saveAiLocal();
-      updateAiVisibility();
-    };
-
-    aiDom.closeWinBtn.onclick = () => {
-      aiState.winOpen = false;
-      saveAiLocal();
-      updateAiVisibility();
-    };
-
-    document.querySelectorAll("[data-agent-lang]").forEach((btn) => {
-      btn.onclick = () => {
-        aiState.lang = btn.dataset.agentLang;
-        saveAiLocal();
-        renderAiAll();
-      };
-    });
-
-    aiDom.swapLangBtn.onclick = () => {
-      aiState.lang = aiState.lang === "uz" ? "ru" : "uz";
-      saveAiLocal();
-      renderAiAll();
-    };
-
-    aiDom.sendBtn.onclick = () => sendAiPrompt();
-    aiDom.promptInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" && !e.shiftKey) {
-        e.preventDefault();
-        sendAiPrompt();
-      }
-    });
-
-    aiDom.newChatBtn.onclick = () => createAiChat(false);
-
-    aiDom.summaryBtn.onclick = () => {
-      const lastBot = [...getCurrentAiChat().messages].reverse().find((m) => m.role === "bot")?.text || "";
-      sendAiPrompt(
-        aiState.lang === "ru"
-          ? "Сделай краткую выжимку: " + lastBot.slice(0, 140)
-          : "Qisqacha xulosa chiqar: " + lastBot.slice(0, 140)
-      );
-    };
-
-    aiDom.fbBackupBtn.onclick = backupAiToFirebase;
-    aiDom.fbRestoreBtn.onclick = restoreAiFromFirebase;
-
-    aiDom.exportJsonBtn.onclick = () => {
-      const blob = new Blob([JSON.stringify(aiState.chats, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "ai-agent-backup.json";
-      a.click();
-    };
-
-    aiDom.clearChatsBtn.onclick = () => {
-      aiState.chats = [];
-      createAiChat(false);
-    };
-
-    loadAiLocal();
-    renderAiAll();
+    renderSiteVideo();
   </script>
 </body>
 </html>
