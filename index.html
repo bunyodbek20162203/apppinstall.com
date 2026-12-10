@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>APK &amp; EXE Hub — Yuklab Olish</title>
+  <title>APK &amp; EXE Hub — GitHub Edition</title>
   <link
     rel="icon"
     type="image/svg+xml"
@@ -20,8 +20,10 @@
       --accent-text: #052e16;
       --danger: #ef4444;
       --warn: #f59e0b;
+      --info: #38bdf8;
       --border: rgba(148, 163, 184, 0.22);
       --pill-bg: rgba(255, 255, 255, 0.06);
+      --code-bg: #090d16;
       --shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
     }
 
@@ -35,6 +37,7 @@
       --accent-text: #ffffff;
       --border: rgba(15, 23, 42, 0.14);
       --pill-bg: rgba(15, 23, 42, 0.05);
+      --code-bg: #0f172a;
       --shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
     }
 
@@ -48,6 +51,7 @@
       --accent-text: #ffffff;
       --border: rgba(236, 72, 153, 0.35);
       --pill-bg: rgba(236, 72, 153, 0.12);
+      --code-bg: #06030d;
       --shadow: 0 14px 36px rgba(236, 72, 153, 0.22);
     }
 
@@ -61,14 +65,14 @@
       color: var(--text);
       display: flex;
       justify-content: center;
-      align-items: center;
+      align-items: flex-start;
       padding: 20px;
       transition: background 0.25s ease, color 0.25s ease;
     }
 
     .container {
       width: 100%;
-      max-width: 580px;
+      max-width: 720px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 20px;
@@ -80,6 +84,7 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
+      align-items: center;
       gap: 10px;
       margin-bottom: 18px;
       padding-bottom: 14px;
@@ -115,6 +120,16 @@
       font-weight: 600;
     }
 
+    .lang-select {
+      width: auto;
+      max-width: 210px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
     .dev-card {
       display: flex;
       align-items: center;
@@ -132,6 +147,16 @@
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid var(--accent);
+      background: var(--bg);
+      flex-shrink: 0;
+    }
+
+    .mini-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--accent);
       background: var(--bg);
       flex-shrink: 0;
     }
@@ -197,7 +222,7 @@
       color: var(--muted);
     }
 
-    .auth-tabs {
+    .auth-tabs, .nav-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
@@ -208,18 +233,22 @@
       border: 1px solid var(--border);
     }
 
-    .auth-tab {
+    .nav-tabs {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .auth-tab, .nav-tab {
       border: none;
       background: transparent;
       color: var(--muted);
       font-weight: 700;
-      font-size: 13.5px;
-      padding: 9px 12px;
+      font-size: 13px;
+      padding: 9px 10px;
       border-radius: 9px;
       cursor: pointer;
     }
 
-    .auth-tab.active {
+    .auth-tab.active, .nav-tab.active {
       background: var(--accent);
       color: var(--accent-text);
     }
@@ -232,7 +261,7 @@
       margin: 0 0 18px;
       color: var(--muted);
       text-align: center;
-      font-size: 14.5px;
+      font-size: 14px;
       line-height: 1.5;
     }
 
@@ -241,7 +270,7 @@
       gap: 10px;
     }
 
-    input, textarea {
+    input, textarea, select {
       width: 100%;
       padding: 11px 13px;
       border-radius: 11px;
@@ -258,13 +287,21 @@
       resize: vertical;
     }
 
+    .code-textarea {
+      min-height: 140px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      background: var(--code-bg);
+      color: #e2e8f0;
+    }
+
     .reply-textarea {
       min-height: 64px;
       font-size: 13px;
       padding: 9px 11px;
     }
 
-    input:focus, textarea:focus { border-color: var(--accent); }
+    input:focus, textarea:focus, select:focus { border-color: var(--accent); }
 
     .btn {
       display: inline-block;
@@ -272,8 +309,8 @@
       background: var(--accent);
       color: var(--accent-text);
       font-weight: 700;
-      font-size: 14.5px;
-      padding: 12px 18px;
+      font-size: 14px;
+      padding: 11px 16px;
       border-radius: 12px;
       cursor: pointer;
       text-decoration: none;
@@ -295,6 +332,10 @@
       padding: 6px 11px;
       border-radius: 8px;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
     .btn-sm:hover {
@@ -391,15 +432,7 @@
       cursor: pointer;
     }
 
-    .btn-danger {
-      border: none;
-      background: var(--danger);
-      color: #fff;
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 12px;
-      cursor: pointer;
-    }
+    .btn-ghost:hover { border-color: var(--accent); }
 
     .btn-danger-sm {
       border: none;
@@ -437,8 +470,16 @@
       border: 1px solid var(--border);
       padding: 10px 14px;
       border-radius: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       font-size: 13px;
+      flex-wrap: wrap;
+    }
+
+    .user-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
     }
 
     .badge {
@@ -448,7 +489,26 @@
       padding: 2px 8px;
       border-radius: 999px;
       font-size: 11px;
-      margin-left: 6px;
+    }
+
+    .badge-verified {
+      background: rgba(56, 189, 248, 0.16);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+    }
+
+    .badge-type {
+      background: var(--pill-bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
     }
 
     .badge-muted {
@@ -459,20 +519,35 @@
       padding: 2px 8px;
       border-radius: 999px;
       font-size: 11px;
-      margin-left: 6px;
     }
 
-    .admin-box, .feedback-box {
-      border: 1px dashed var(--accent);
+    .section-box, .admin-box, .feedback-box {
+      border: 1px solid var(--border);
       background: var(--pill-bg);
       border-radius: 16px;
       padding: 16px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
-    .admin-box h2, .feedback-box h2 { margin: 0 0 12px; font-size: 16px; }
-    .admin-box h3, .feedback-box h3 { margin: 16px 0 8px; font-size: 14px; }
+    .admin-box {
+      border: 1px dashed var(--accent);
+    }
+
+    .section-box h2, .admin-box h2, .feedback-box h2 { margin: 0 0 12px; font-size: 16px; }
+    .section-box h3, .admin-box h3, .feedback-box h3 { margin: 14px 0 8px; font-size: 14px; }
     .grid-inputs { display: grid; gap: 10px; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .two-col, .nav-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
 
     .tg-stats-grid {
       display: grid;
@@ -653,25 +728,156 @@
       font-weight: 600;
     }
 
-    .apk-list { display: grid; gap: 12px; margin-bottom: 20px; }
+    .filter-bar {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .filter-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .apk-list { display: grid; gap: 14px; margin-bottom: 20px; }
 
     .apk-item {
       background: var(--pill-bg);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
+      border-radius: 16px;
+      padding: 15px 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .repo-head {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+      align-items: flex-start;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .apk-info h3 { margin: 0 0 4px; font-size: 16px; }
-    .apk-info p { margin: 0 0 4px; font-size: 13px; color: var(--muted); }
-    .apk-info small { font-size: 11.5px; color: var(--muted); }
+    .repo-author {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+      cursor: pointer;
+    }
 
-    .apk-actions { display: flex; gap: 8px; align-items: center; }
+    .repo-author:hover strong {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .repo-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .repo-title-row h3 {
+      margin: 0;
+      font-size: 16.5px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag-pill {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .changelog-box {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--bg);
+      border-left: 3px solid var(--accent);
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+
+    .script-preview {
+      background: var(--code-bg);
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      max-height: 220px;
+      overflow: auto;
+      white-space: pre;
+      margin: 0;
+    }
+
+    .repo-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .issues-panel {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .issue-item {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+      font-size: 12.5px;
+    }
+
+    .issue-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .profile-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .profile-banner-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .profile-avatar-lg {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      background: var(--card);
+    }
   </style>
 </head>
 <body>
@@ -685,10 +891,8 @@
       </div>
 
       <div class="control-group">
-        <span class="group-label" id="lbl-lang">Til:</span>
-        <button class="chip active" data-lang="uz">UZ</button>
-        <button class="chip" data-lang="en">EN</button>
-        <button class="chip" data-lang="ru">RU</button>
+        <span class="group-label" id="lbl-lang">Til (64):</span>
+        <select id="lang-select" class="lang-select" aria-label="Language selector"></select>
       </div>
     </div>
 
@@ -733,6 +937,8 @@
       </div>
 
       <div class="form-stack">
+        <input type="text" id="register-display-name" class="hidden" placeholder="Ismingiz yoki Username (ixtiyoriy)" />
+        <input type="url" id="register-avatar-url" class="hidden" placeholder="Profil rasmi havolasi (ixtiyoriy)" />
         <input type="email" id="login-email" placeholder="email@example.com" />
         <input type="password" id="login-password" placeholder="Parol (kamida 6 belgi)" />
         <input type="password" id="register-password-confirm" class="hidden" placeholder="Parolni qayta kiriting" />
@@ -764,14 +970,102 @@
 
     <section id="main-screen" class="hidden">
       <div class="user-bar">
-        <div>
-          <span id="current-email"></span>
+        <div class="user-bar-left">
+          <img id="current-user-avatar" class="mini-avatar" alt="Avatar" />
+          <div>
+            <strong id="current-display-name"></strong>
+            <div style="font-size:11.5px; color:var(--muted);" id="current-email"></div>
+          </div>
           <span class="badge hidden" id="admin-badge">ADMIN</span>
           <span class="badge-muted hidden" id="muted-badge">MUTED</span>
         </div>
         <button type="button" class="btn-ghost" id="logout-btn">Chiqish</button>
       </div>
 
+      <div class="nav-tabs">
+        <button type="button" class="nav-tab active" data-view="explore" id="nav-explore">📦 Repozitoriyalar (APK/Skript)</button>
+        <button type="button" class="nav-tab" data-view="create" id="nav-create">+ Yangi Ilova / Skript</button>
+        <button type="button" class="nav-tab" data-view="profile" id="nav-profile">👤 Mening Profilim</button>
+      </div>
+
+      <!-- 1. YANGI ILOVA YOKI SKRIPT YARATISH -->
+      <div class="section-box hidden" id="create-repo-box">
+        <h2 id="create-repo-title">+ Yangi Ilova (APK/EXE) yoki Skript yaratish</h2>
+        <div class="grid-inputs">
+          <div class="two-col">
+            <select id="repo-type-select">
+              <option value="app">📱 Ilova / Dastur (APK / EXE / Havola)</option>
+              <option value="script">💻 Skript / Kod (Python, JS, C++, HTML...)</option>
+            </select>
+            <select id="repo-category-select">
+              <option value="Android">Android</option>
+              <option value="Windows">Windows</option>
+              <option value="Python">Python</option>
+              <option value="JavaScript">JavaScript / Web</option>
+              <option value="Arduino">Arduino / Robotics</option>
+              <option value="Bot">Telegram Bot</option>
+              <option value="Utility">Utility / Boshqa</option>
+            </select>
+          </div>
+
+          <input type="text" id="new-name" placeholder="Loyiha yoki skript nomi" />
+          <input type="text" id="new-desc" placeholder="Qisqacha izoh (README)" />
+
+          <div class="two-col">
+            <input type="text" id="new-ver" placeholder="Versiya (masalan: v1.0)" />
+            <input type="text" id="new-tags" placeholder="Teglar (vergul bilan: game, bot, tool)" />
+          </div>
+
+          <input type="text" id="new-changelog" placeholder="Changelog: bu versiyada nima yangilik bor? (ixtiyoriy)" />
+
+          <div id="app-file-inputs" class="grid-inputs">
+            <div class="drop-zone" id="drop-zone">
+              <input type="file" id="apk-file-input" accept=".apk,.exe,.zip,.py,.js,.cpp,.html,.txt,*/*" class="hidden" />
+              <p id="drop-title">Faylni shu yerga tortib tashlang yoki bosing</p>
+              <small id="drop-sub">Eslatma: fayl nomi yoki GitHub/bulut yuklab olish havolasini kiriting</small>
+              <span class="selected-file-pill hidden" id="selected-file-pill"></span>
+            </div>
+            <input type="text" id="new-file" placeholder="Fayl nomi (masalan: app.apk, setup.exe) yoki havola" />
+          </div>
+
+          <div id="script-code-inputs" class="grid-inputs hidden">
+            <input type="text" id="script-filename" placeholder="Skript fayl nomi (masalan: main.py yoki index.js)" />
+            <textarea id="script-code-area" class="code-textarea" placeholder="# Skript kodini shu yerga yozing yoki joylashtiring..."></textarea>
+          </div>
+
+          <button type="button" class="btn" id="add-apk-btn">Nashr qilish (Publish)</button>
+          <div class="info-text hidden" id="repo-create-info"></div>
+          <div class="error-text hidden" id="repo-create-error"></div>
+        </div>
+      </div>
+
+      <!-- 2. MENING PROFILIM VA OBUNALAR -->
+      <div class="section-box hidden" id="profile-box">
+        <div class="profile-banner">
+          <div class="profile-banner-info">
+            <img id="profile-big-avatar" class="profile-avatar-lg" alt="Profil rasmi" />
+            <div>
+              <h2 style="margin:0 0 4px;" id="profile-big-name">User</h2>
+              <div style="font-size:12.5px; color:var(--muted);" id="profile-big-bio">Bio yozilmagan</div>
+              <div style="font-size:12px; margin-top:4px; color:var(--accent);" id="profile-stats-line">0 loyiha • 0 obunachi</div>
+            </div>
+          </div>
+        </div>
+
+        <h3 id="edit-profile-heading">Profilni tahrirlash (Rasm ixtiyoriy)</h3>
+        <div class="grid-inputs">
+          <input type="text" id="prof-name-input" placeholder="Ko‘rinadigan ism (Nickname)" />
+          <input type="url" id="prof-avatar-input" placeholder="Profil rasmi havolasi (ixtiyoriy, bo‘sh qoldirish mumkin)" />
+          <input type="text" id="prof-bio-input" placeholder="O‘zingiz haqingizda qisqa ma’lumot (Bio)" />
+          <button type="button" class="btn" id="save-profile-btn">Profilni saqlash</button>
+          <div class="info-text hidden" id="profile-info"></div>
+        </div>
+
+        <h3 id="community-devs-heading">Hamjamiyat dasturchilari (Obuna bo‘lish / Follow)</h3>
+        <div class="users-list" id="community-devs-list"></div>
+      </div>
+
+      <!-- ADMIN PANEL -->
       <div class="admin-box hidden" id="admin-panel">
         <h3 id="tg-stats-heading">Kanal obunachilari va Guruh a’zolari soni</h3>
         <div class="tg-stats-grid">
@@ -793,7 +1087,7 @@
         </div>
         <button type="button" class="btn-secondary" id="save-tg-stats-btn">Statistikani saqlash</button>
 
-        <h2 id="admin-title">+ Yangi APK yoki EXE qo‘shish (Barcha qurilmalar uchun)</h2>
+        <h2 style="margin-top:14px;" id="admin-title">⚙️ Sayt sozlamalari va Admin boshqaruvi</h2>
         <div class="grid-inputs">
           <div style="display:flex; gap:8px;">
             <input type="text" id="dev-photo-input" placeholder="Dasturchi rasm fayli yoki havolasi (masalan: dev.jpg)" />
@@ -805,18 +1099,6 @@
             <button type="button" class="btn" id="save-site-video-btn">Video</button>
           </div>
 
-          <div class="drop-zone" id="drop-zone">
-            <input type="file" id="apk-file-input" accept=".apk,.exe,application/vnd.android.package-archive,application/x-msdownload,*/*" class="hidden" />
-            <p id="drop-title">APK yoki EXE faylni shu yerga tortib tashlang yoki bosing</p>
-            <small id="drop-sub">Eslatma: haqiqiy .apk yoki .exe faylni GitHub repozitoriyasiga ham yuklang</small>
-            <span class="selected-file-pill hidden" id="selected-file-pill"></span>
-          </div>
-
-          <input type="text" id="new-name" placeholder="Ilova yoki dastur nomi" />
-          <input type="text" id="new-desc" placeholder="Qisqacha izoh" />
-          <input type="text" id="new-ver" placeholder="Versiya (masalan: v1.0)" />
-          <input type="text" id="new-file" placeholder="Fayl nomi (masalan: app.apk yoki setup.exe) yoki havola" />
-          <button type="button" class="btn" id="add-apk-btn">Qo‘shish va Bulutga Saqlash</button>
           <div class="info-text hidden" id="admin-info"></div>
           <div class="error-text hidden" id="admin-error"></div>
         </div>
@@ -828,10 +1110,38 @@
         <div class="messages-list" id="admin-messages-list"></div>
       </div>
 
-      <h1 id="site-title">Ilovalar (APK / EXE)</h1>
-      <p class="subtitle" id="site-sub">Kerakli APK yoki EXE faylni tanlab yuklab oling.</p>
+      <!-- 3. BARCHA REPOZITORIYLAR -->
+      <div id="explore-view">
+        <h1 id="site-title">Ilovalar va Skriptlar (GitHub Hub)</h1>
+        <p class="subtitle" id="site-sub">Foydalanuvchilar va adminlar yaratgan APK, EXE va skriptlarni yuklab oling yoki kodini ko‘ring.</p>
 
-      <div class="apk-list" id="apk-list"></div>
+        <div class="filter-bar">
+          <input type="search" id="search-repo-input" placeholder="🔍 Nomi, teg yoki muallif bo‘yicha qidirish..." />
+          <select id="filter-category-select">
+            <option value="ALL">Barcha kategoriyalar</option>
+            <option value="app">📱 Faqat Ilovalar</option>
+            <option value="script">💻 Faqat Skriptlar</option>
+            <option value="Android">Android</option>
+            <option value="Windows">Windows</option>
+            <option value="Python">Python</option>
+            <option value="JavaScript">JavaScript / Web</option>
+            <option value="Arduino">Arduino / Robotics</option>
+            <option value="Bot">Telegram Bot</option>
+          </select>
+          <select id="sort-repo-select">
+            <option value="newest">🕒 Eng yangilari</option>
+            <option value="stars">⭐ Eng ko‘p Star</option>
+            <option value="downloads">⬇ Eng ko‘p yuklangan</option>
+          </select>
+        </div>
+
+        <div id="author-filter-banner" class="user-bar hidden">
+          <span id="author-filter-text"></span>
+          <button type="button" class="btn-ghost" id="clear-author-filter-btn">✕ Barchasini ko‘rsatish</button>
+        </div>
+
+        <div class="apk-list" id="apk-list"></div>
+      </div>
 
       <div class="feedback-box" id="user-feedback-box">
         <h2 id="feedback-title">Adminga xabar / so‘rov yuborish</h2>
@@ -877,6 +1187,9 @@
       doc,
       setDoc,
       updateDoc,
+      increment,
+      arrayUnion,
+      arrayRemove,
       onSnapshot,
       query,
       orderBy,
@@ -905,6 +1218,9 @@
 
     let verifiedEmail = "";
     let authMode = "login";
+    let activeView = "explore";
+    let authorFilterEmail = "";
+    let openIssuesMap = {};
     let appsCache = [];
     let usersCache = [];
     let messagesCache = [];
@@ -914,224 +1230,435 @@
     let confirmationResult = null;
     let recaptchaVerifier = null;
 
-    const i18n = {
+    /* 64 TA TIL RO'YXATI */
+    const LANGUAGES_64 = [
+      { code: "uz", name: "🇺🇿 O‘zbekcha" },
+      { code: "en", name: "🇬🇧 English" },
+      { code: "ru", name: "🇷🇺 Русский" },
+      { code: "tr", name: "🇹🇷 Türkçe" },
+      { code: "kk", name: "🇰🇿 Қазақша" },
+      { code: "ky", name: "🇰🇬 Кыргызча" },
+      { code: "tg", name: "🇹🇯 Тоҷикӣ" },
+      { code: "tk", name: "🇹🇲 Türkmençe" },
+      { code: "az", name: "🇦🇿 Azərbaycan" },
+      { code: "ug", name: "🌐 ئۇيغۇرچە", rtl: true },
+      { code: "tt", name: "🌐 Татарча" },
+      { code: "ba", name: "🌐 Башҡортса" },
+      { code: "de", name: "🇩🇪 Deutsch" },
+      { code: "fr", name: "🇫🇷 Français" },
+      { code: "es", name: "🇪🇸 Español" },
+      { code: "it", name: "🇮🇹 Italiano" },
+      { code: "pt", name: "🇵🇹 Português" },
+      { code: "ar", name: "🇸🇦 العربية", rtl: true },
+      { code: "fa", name: "🇮🇷 فارسی", rtl: true },
+      { code: "he", name: "🇮🇱 עברית", rtl: true },
+      { code: "ur", name: "🇵🇰 اردو", rtl: true },
+      { code: "ps", name: "🇦🇫 پښتو", rtl: true },
+      { code: "hi", name: "🇮🇳 हिन्दी" },
+      { code: "bn", name: "🇧🇩 বাংলা" },
+      { code: "pa", name: "🇮🇳 ਪੰਜਾਬੀ" },
+      { code: "ta", name: "🇮🇳 தமிழ்" },
+      { code: "te", name: "🇮🇳 తెలుగు" },
+      { code: "mr", name: "🇮🇳 मराठी" },
+      { code: "gu", name: "🇮🇳 ગુજરાતી" },
+      { code: "zh", name: "🇨🇳 中文" },
+      { code: "ja", name: "🇯🇵 日本語" },
+      { code: "ko", name: "🇰🇷 한국어" },
+      { code: "id", name: "🇮🇩 Bahasa Indonesia" },
+      { code: "ms", name: "🇲🇾 Bahasa Melayu" },
+      { code: "vi", name: "🇻🇳 Tiếng Việt" },
+      { code: "th", name: "🇹🇭 ไทย" },
+      { code: "sw", name: "🇰🇪 Kiswahili" },
+      { code: "pl", name: "🇵🇱 Polski" },
+      { code: "uk", name: "🇺🇦 Українська" },
+      { code: "be", name: "🇧🇾 Беларуская" },
+      { code: "nl", name: "🇳🇱 Nederlands" },
+      { code: "sv", name: "🇸🇪 Svenska" },
+      { code: "da", name: "🇩🇰 Dansk" },
+      { code: "no", name: "🇳🇴 Norsk" },
+      { code: "fi", name: "🇫🇮 Suomi" },
+      { code: "is", name: "🇮🇸 Íslenska" },
+      { code: "ga", name: "🇮🇪 Gaeilge" },
+      { code: "el", name: "🇬🇷 Ελληνικά" },
+      { code: "cs", name: "🇨🇿 Čeština" },
+      { code: "sk", name: "🇸🇰 Slovenčina" },
+      { code: "hu", name: "🇭🇺 Magyar" },
+      { code: "ro", name: "🇷🇴 Română" },
+      { code: "bg", name: "🇧🇬 Български" },
+      { code: "hr", name: "🇭🇷 Hrvatski" },
+      { code: "sr", name: "🇷🇸 Српски" },
+      { code: "sl", name: "🇸🇮 Slovenščina" },
+      { code: "bs", name: "🇧🇦 Bosanski" },
+      { code: "mk", name: "🇲🇰 Македонски" },
+      { code: "sq", name: "🇦🇱 Shqip" },
+      { code: "lt", name: "🇱🇹 Lietuvių" },
+      { code: "lv", name: "🇱🇻 Latviešu" },
+      { code: "et", name: "🇪🇪 Eesti" },
+      { code: "mt", name: "🇲🇹 Malti" },
+      { code: "ca", name: "🌐 Català" }
+    ];
+
+    const baseEn = {
+      lblTheme: "Theme:",
+      lblLang: "Lang (64):",
+      tDark: "Dark",
+      tLight: "Light",
+      tCyber: "Cyber",
+      devRole: "Android & Robotics Developer",
+      channelBtn: "📢 Channel",
+      groupBtn: "💬 Channel Group",
+      videoTitle: "🎬 About the Site Video",
+      videoEmpty: "No site video added yet (enter a video URL in Admin panel).",
+      phSiteVideo: "Site video URL or file (e.g. intro.mp4)",
+      saveVideoBtn: "Save Video",
+      videoSaved: "Site video saved!",
+      tgStatsHeading: "Channel Subscribers & Group Members",
+      lblChannelSubs: "📢 Channel subscribers",
+      lblGroupMembers: "💬 Group members",
+      saveTgStatsBtn: "Save statistics",
+      tgStatsSaved: "Channel and group statistics saved!",
+      authTitle: "Account Access",
+      authSub: "Sign in with email & password or create a new account.",
+      tabLogin: "Sign In",
+      tabRegister: "Register",
+      phPass: "Password (min 6 chars)",
+      phPassConfirm: "Confirm password",
+      emailLinkBtn: "Send sign-in link (Passwordless)",
+      orText: "other sign-in methods",
+      loginErr: "Please enter a valid email address.",
+      passShortErr: "Password must be at least 6 characters.",
+      passMismatchErr: "Passwords do not match.",
+      regSuccess: "Account created successfully!",
+      linkSent: (mail) => `Sign-in link sent to ${mail}. Check your inbox (and Spam folder).`,
+      logout: "Log out",
+      navExplore: "📦 Repositories",
+      navCreate: "+ New App / Script",
+      navProfile: "👤 My Profile",
+      createRepoTitle: "+ Create New App (APK/EXE) or Script",
+      publishBtn: "Publish Repository",
+      repoPublished: "Repository published successfully!",
+      adminTitle: "⚙️ Site Settings & Admin Management",
+      phDevPhoto: "Developer image file or URL (e.g. dev.jpg)",
+      saveBtn: "Save",
+      dropTitle: "Drag & drop file here or click to choose",
+      dropSub: "Note: enter file name or GitHub/cloud download URL",
+      phName: "App or script name",
+      phDesc: "Short description (README)",
+      phVer: "Version (e.g. v1.0)",
+      phFile: "File name (e.g. app.apk, setup.exe) or URL",
+      usersHeading: "Users, Mute & Admin Management",
+      emptyUsers: "No users recorded yet.",
+      makeAdminBtn: "Make Admin",
+      revokeAdminBtn: "Remove Admin",
+      muteBtn: "Mute",
+      unmuteBtn: "Unmute",
+      mutedStatusText: "MUTED (Restricted)",
+      userMutedErr: "You have been muted by an admin and cannot perform this action.",
+      superAdminTag: "MAIN ADMIN",
+      adminMsgsHeading: "Messages from Users",
+      emptyMsgs: "No messages yet.",
+      phReply: "Write a reply to this user...",
+      sendReplyBtn: "Save Reply",
+      replySaved: "Reply saved!",
+      adminLabel: "Admin reply:",
+      myMsgsHeading: "My Messages & Admin Replies",
+      emptyMyMsgs: "You haven't sent any messages yet.",
+      feedbackTitle: "Send a Message / Request to Admin",
+      phFeedback: "Write what APK or EXE you need, suggestions, or anything else...",
+      sendFeedbackBtn: "Send to Admin",
+      feedbackSent: "Your message has been sent to the admin!",
+      feedbackEmpty: "Please write a message first.",
+      siteTitle: "Apps & Scripts (GitHub Hub)",
+      siteSub: "Download APKs, EXEs, and scripts published by users and admins.",
+      dlBtn: "⬇ Download",
+      dlScriptBtn: "⬇ Download Script",
+      copyBtn: "📋 Copy",
+      copiedBtn: "✓ Copied",
+      delBtn: "Delete",
+      verifyBtn: "✓ Verify",
+      unverifyBtn: "Unverify",
+      followBtn: "+ Follow",
+      followingBtn: "✓ Following",
+      issuesBtn: "💬 Issues / Comments",
+      addCommentPh: "Write a comment or issue...",
+      sendCommentBtn: "Post",
+      emptyList: "No matching apps or scripts found."
+    };
+
+    const customOverrides = {
       uz: {
-        lblTheme: "Dizayn:",
-        lblLang: "Til:",
-        tDark: "Tungi",
-        tLight: "Yorug‘",
-        tCyber: "Kiber",
-        devRole: "Android & Robotics Developer",
-        channelBtn: "📢 Kanal",
-        groupBtn: "💬 Kanal Guruhi",
-        videoTitle: "🎬 Sayt haqida video",
+        lblTheme: "Dizayn:", lblLang: "Til (64):", tDark: "Tungi", tLight: "Yorug‘", tCyber: "Kiber",
+        channelBtn: "📢 Kanal", groupBtn: "💬 Kanal Guruhi", videoTitle: "🎬 Sayt haqida video",
         videoEmpty: "Sayt haqida video hali qo‘shilmagan (Admin panel orqali havola kiriting).",
         phSiteVideo: "Sayt haqida video havolasi yoki fayli (masalan: intro.mp4)",
-        saveVideoBtn: "Videoni saqlash",
-        videoSaved: "Sayt videosi saqlandi!",
+        saveVideoBtn: "Videoni saqlash", videoSaved: "Sayt videosi saqlandi!",
         tgStatsHeading: "Kanal obunachilari va Guruh a’zolari soni",
-        lblChannelSubs: "📢 Kanalga obuna bo‘lganlar",
-        lblGroupMembers: "💬 Guruhga qo‘shilganlar",
-        saveTgStatsBtn: "Statistikani saqlash",
-        tgStatsSaved: "Kanal va guruh statistikasi saqlandi!",
-        authTitle: "Hisobga kirish",
-        authSub: "Email va parol orqali kiring yoki yangi hisob yarating.",
-        tabLogin: "Kirish",
-        tabRegister: "Ro‘yxatdan o‘tish",
-        phPass: "Parol (kamida 6 belgi)",
-        phPassConfirm: "Parolni qayta kiriting",
-        emailLinkBtn: "Pochtaga havola yuborish (Passwordless)",
-        orText: "boshqa usullar bilan kirish",
-        loginErr: "Iltimos, to‘g‘ri email manzilini kiriting.",
-        passShortErr: "Parol kamida 6 ta belgidan iborat bo‘lishi kerak.",
-        passMismatchErr: "Parollar bir xil emas.",
+        lblChannelSubs: "📢 Kanalga obuna bo‘lganlar", lblGroupMembers: "💬 Guruhga qo‘shilganlar",
+        saveTgStatsBtn: "Statistikani saqlash", tgStatsSaved: "Kanal va guruh statistikasi saqlandi!",
+        authTitle: "Hisobga kirish", authSub: "Email va parol orqali kiring yoki yangi hisob yarating.",
+        tabLogin: "Kirish", tabRegister: "Ro‘yxatdan o‘tish", phPass: "Parol (kamida 6 belgi)",
+        phPassConfirm: "Parolni qayta kiriting", emailLinkBtn: "Pochtaga havola yuborish (Passwordless)",
+        orText: "boshqa usullar bilan kirish", loginErr: "Iltimos, to‘g‘ri email manzilini kiriting.",
+        passShortErr: "Parol kamida 6 ta belgidan iborat bo‘lishi kerak.", passMismatchErr: "Parollar bir xil emas.",
         regSuccess: "Hisob muvaffaqiyatli yaratildi!",
         linkSent: (mail) => `Tasdiqlash havolasi ${mail} manziliga yuborildi. Pochtani (va Spam papkani) tekshiring.`,
-        logout: "Chiqish",
-        adminTitle: "+ Yangi APK yoki EXE qo‘shish (Barcha qurilmalar uchun)",
-        phDevPhoto: "Dasturchi rasm fayli yoki havolasi (masalan: dev.jpg)",
-        saveBtn: "Saqlash",
-        dropTitle: "APK yoki EXE faylni shu yerga tortib tashlang yoki bosing",
-        dropSub: "Eslatma: haqiqiy .apk yoki .exe faylni GitHub repozitoriyasiga ham yuklang",
-        phName: "Ilova yoki dastur nomi",
-        phDesc: "Qisqacha izoh",
-        phVer: "Versiya (masalan: v1.0)",
-        phFile: "Fayl nomi (masalan: app.apk yoki setup.exe) yoki havola",
-        addBtn: "Qo‘shish va Bulutga Saqlash",
-        usersHeading: "Tizimdagi foydalanuvchilar, Mute va Admin boshqaruvi",
-        emptyUsers: "Hozircha foydalanuvchi qayd etilmagan.",
-        makeAdminBtn: "Admin qilish",
-        revokeAdminBtn: "Adminlikni olish",
-        muteBtn: "Mute qilish",
-        unmuteBtn: "Mute olib tashlash",
-        mutedStatusText: "MUTED (Xabar yozolmaydi)",
-        userMutedErr: "Siz admin tomonidan mute qilingansiz. Xabar yubora olmaysiz.",
-        superAdminTag: "ASOSIY ADMIN",
-        adminMsgsHeading: "Foydalanuvchilardan kelgan xabarlar",
-        emptyMsgs: "Hozircha xabar kelmagan.",
-        phReply: "Foydalanuvchiga javob yozing...",
-        sendReplyBtn: "Javobni saqlash",
-        replySaved: "Javob saqlandi!",
-        adminLabel: "Admin javobi:",
-        myMsgsHeading: "Mening xabarlarim va Admin javoblari",
-        emptyMyMsgs: "Siz hali xabar yubormagansiz.",
+        logout: "Chiqish", navExplore: "📦 Repozitoriyalar", navCreate: "+ Ilova / Skript", navProfile: "👤 Profilim",
+        createRepoTitle: "+ Yangi Ilova (APK/EXE) yoki Skript yaratish", publishBtn: "Nashr qilish (Publish)",
+        repoPublished: "Loyiha muvaffaqiyatli nashr qilindi!", adminTitle: "⚙️ Sayt sozlamalari va Admin boshqaruvi",
+        phDevPhoto: "Dasturchi rasm fayli yoki havolasi (masalan: dev.jpg)", saveBtn: "Saqlash",
+        dropTitle: "Faylni shu yerga tortib tashlang yoki bosing",
+        dropSub: "Eslatma: fayl nomi yoki GitHub/bulut yuklab olish havolasini kiriting",
+        phName: "Loyiha yoki skript nomi", phDesc: "Qisqacha izoh (README)", phVer: "Versiya (masalan: v1.0)",
+        phFile: "Fayl nomi (masalan: app.apk, setup.exe) yoki havola",
+        usersHeading: "Tizimdagi foydalanuvchilar, Mute va Admin boshqaruvi", emptyUsers: "Hozircha foydalanuvchi qayd etilmagan.",
+        makeAdminBtn: "Admin qilish", revokeAdminBtn: "Adminlikni olish", muteBtn: "Mute qilish",
+        unmuteBtn: "Mute olib tashlash", mutedStatusText: "MUTED (Yozolmaydi / Joylolmaydi)",
+        userMutedErr: "Siz admin tomonidan mute qilingansiz. Bu amalni bajara olmaysiz.",
+        superAdminTag: "ASOSIY ADMIN", adminMsgsHeading: "Foydalanuvchilardan kelgan xabarlar",
+        emptyMsgs: "Hozircha xabar kelmagan.", phReply: "Foydalanuvchiga javob yozing...",
+        sendReplyBtn: "Javobni saqlash", replySaved: "Javob saqlandi!", adminLabel: "Admin javobi:",
+        myMsgsHeading: "Mening xabarlarim va Admin javoblari", emptyMyMsgs: "Siz hali xabar yubormagansiz.",
         feedbackTitle: "Adminga xabar / so‘rov yuborish",
         phFeedback: "Sizga qanday APK yoki EXE kerak, nimani o‘zgartirish kerak yoki boshqa fikrlaringizni yozing...",
-        sendFeedbackBtn: "Adminga yuborish",
-        feedbackSent: "Xabaringiz adminga yuborildi!",
-        feedbackEmpty: "Iltimos, avval biror narsa yozing.",
-        siteTitle: "Ilovalar (APK / EXE)",
-        siteSub: "Kerakli APK yoki EXE faylni tanlab yuklab oling.",
-        dlBtn: "⬇ Yuklab olish",
-        delBtn: "O‘chirish",
-        emptyList: "Hozircha fayl qo‘shilmagan."
-      },
-      en: {
-        lblTheme: "Theme:",
-        lblLang: "Lang:",
-        tDark: "Dark",
-        tLight: "Light",
-        tCyber: "Cyber",
-        devRole: "Android & Robotics Developer",
-        channelBtn: "📢 Channel",
-        groupBtn: "💬 Channel Group",
-        videoTitle: "🎬 About the Site Video",
-        videoEmpty: "No site video added yet (enter a video URL in Admin panel).",
-        phSiteVideo: "Site video URL or file (e.g. intro.mp4)",
-        saveVideoBtn: "Save Video",
-        videoSaved: "Site video saved!",
-        tgStatsHeading: "Channel Subscribers & Group Members",
-        lblChannelSubs: "📢 Channel subscribers",
-        lblGroupMembers: "💬 Group members",
-        saveTgStatsBtn: "Save statistics",
-        tgStatsSaved: "Channel and group statistics saved!",
-        authTitle: "Account Access",
-        authSub: "Sign in with email & password or create a new account.",
-        tabLogin: "Sign In",
-        tabRegister: "Register",
-        phPass: "Password (min 6 chars)",
-        phPassConfirm: "Confirm password",
-        emailLinkBtn: "Send sign-in link (Passwordless)",
-        orText: "other sign-in methods",
-        loginErr: "Please enter a valid email address.",
-        passShortErr: "Password must be at least 6 characters.",
-        passMismatchErr: "Passwords do not match.",
-        regSuccess: "Account created successfully!",
-        linkSent: (mail) => `Sign-in link sent to ${mail}. Check your inbox (and Spam folder).`,
-        logout: "Log out",
-        adminTitle: "+ Add New APK or EXE (Synced to all devices)",
-        phDevPhoto: "Developer image file or URL (e.g. dev.jpg)",
-        saveBtn: "Save",
-        dropTitle: "Drag & drop APK or EXE file here or click to choose",
-        dropSub: "Note: also upload the actual .apk or .exe file to your GitHub repo",
-        phName: "App or program name",
-        phDesc: "Short description",
-        phVer: "Version (e.g. v1.0)",
-        phFile: "File name (e.g. app.apk or setup.exe) or URL",
-        addBtn: "Add & Save to Cloud",
-        usersHeading: "Users, Mute & Admin Management",
-        emptyUsers: "No users recorded yet.",
-        makeAdminBtn: "Make Admin",
-        revokeAdminBtn: "Remove Admin",
-        muteBtn: "Mute",
-        unmuteBtn: "Unmute",
-        mutedStatusText: "MUTED (Cannot send messages)",
-        userMutedErr: "You have been muted by an admin and cannot send messages.",
-        superAdminTag: "MAIN ADMIN",
-        adminMsgsHeading: "Messages from Users",
-        emptyMsgs: "No messages yet.",
-        phReply: "Write a reply to this user...",
-        sendReplyBtn: "Save Reply",
-        replySaved: "Reply saved!",
-        adminLabel: "Admin reply:",
-        myMsgsHeading: "My Messages & Admin Replies",
-        emptyMyMsgs: "You haven't sent any messages yet.",
-        feedbackTitle: "Send a Message / Request to Admin",
-        phFeedback: "Write what APK or EXE you need, suggestions, or anything else...",
-        sendFeedbackBtn: "Send to Admin",
-        feedbackSent: "Your message has been sent to the admin!",
-        feedbackEmpty: "Please write a message first.",
-        siteTitle: "Apps & Programs (APK / EXE)",
-        siteSub: "Choose an APK or EXE file to download.",
-        dlBtn: "⬇ Download",
-        delBtn: "Delete",
-        emptyList: "No files added yet."
+        sendFeedbackBtn: "Adminga yuborish", feedbackSent: "Xabaringiz adminga yuborildi!",
+        feedbackEmpty: "Iltimos, avval biror narsa yozing.", siteTitle: "Ilovalar va Skriptlar (GitHub Hub)",
+        siteSub: "Foydalanuvchilar va adminlar yaratgan APK, EXE va skriptlarni yuklab oling yoki kodini ko‘ring.",
+        dlBtn: "⬇ Yuklab olish", dlScriptBtn: "⬇ Skriptni yuklash", copyBtn: "📋 Nusxalash",
+        copiedBtn: "✓ Nusxalandi", delBtn: "O‘chirish", verifyBtn: "✓ Tasdiqlash",
+        unverifyBtn: "Tasdiqni olish", followBtn: "+ Follow", followingBtn: "✓ Following",
+        issuesBtn: "💬 Issues / Izohlar", addCommentPh: "Izoh yoki savol yozing...",
+        sendCommentBtn: "Yuborish", emptyList: "Mos keluvchi loyiha yoki skript topilmadi."
       },
       ru: {
-        lblTheme: "Тема:",
-        lblLang: "Язык:",
-        tDark: "Тёмная",
-        tLight: "Светлая",
-        tCyber: "Кибер",
-        devRole: "Android & Robotics Developer",
-        channelBtn: "📢 Канал",
-        groupBtn: "💬 Группа канала",
-        videoTitle: "🎬 Видео о сайте",
-        videoEmpty: "Видео о сайте пока не добавлено (укажите ссылку в админ-панели).",
-        phSiteVideo: "Ссылка или файл видео о сайте (например: intro.mp4)",
-        saveVideoBtn: "Сохранить видео",
-        videoSaved: "Видео о сайте сохранено!",
-        tgStatsHeading: "Подписчики канала и участники группы",
-        lblChannelSubs: "📢 Подписчиков в канале",
-        lblGroupMembers: "💬 Участников в группе",
-        saveTgStatsBtn: "Сохранить статистику",
-        tgStatsSaved: "Статистика канала и группы сохранена!",
-        authTitle: "Вход в аккаунт",
-        authSub: "Войдите по email и паролю или создайте новый аккаунт.",
-        tabLogin: "Вход",
-        tabRegister: "Регистрация",
-        phPass: "Пароль (минимум 6 символов)",
-        phPassConfirm: "Повторите пароль",
-        emailLinkBtn: "Отправить ссылку на почту",
-        orText: "другие способы входа",
-        loginErr: "Пожалуйста, введите корректный email.",
-        passShortErr: "Пароль должен содержать минимум 6 символов.",
-        passMismatchErr: "Пароли не совпадают.",
-        regSuccess: "Аккаунт успешно создан!",
-        linkSent: (mail) => `Ссылка для входа отправлена на ${mail}. Проверьте почту и папку Спам.`,
-        logout: "Выйти",
-        adminTitle: "+ Добавить новый APK или EXE (Для всех устройств)",
-        phDevPhoto: "Файл или ссылка фото разработчика (например: dev.jpg)",
-        saveBtn: "Сохранить",
-        dropTitle: "Перетащите APK или EXE файл сюда или нажмите для выбора",
-        dropSub: "Примечание: также загрузите сам .apk или .exe файл в репозиторий GitHub",
-        phName: "Название приложения или программы",
-        phDesc: "Краткое описание",
-        phVer: "Версия (например: v1.0)",
-        phFile: "Имя файла (например: app.apk или setup.exe) или ссылка",
-        addBtn: "Добавить и сохранить в облако",
-        usersHeading: "Пользователи, Mute и управление админами",
-        emptyUsers: "Пользователей пока нет.",
-        makeAdminBtn: "Сделать админом",
-        revokeAdminBtn: "Снять админку",
-        muteBtn: "Замутить",
-        unmuteBtn: "Размутить",
-        mutedStatusText: "MUTED (Не может писать)",
-        userMutedErr: "Администратор замутил ваш аккаунт. Отправка сообщений недоступна.",
-        superAdminTag: "ГЛАВНЫЙ АДМИН",
-        adminMsgsHeading: "Сообщения от пользователей",
-        emptyMsgs: "Сообщений пока нет.",
-        phReply: "Напишите ответ пользователю...",
-        sendReplyBtn: "Сохранить ответ",
-        replySaved: "Ответ сохранён!",
-        adminLabel: "Ответ админа:",
-        myMsgsHeading: "Мои сообщения и ответы админа",
-        emptyMyMsgs: "Вы ещё не отправляли сообщений.",
-        feedbackTitle: "Отправить сообщение / запрос админу",
-        phFeedback: "Напишите, какой APK или EXE вам нужен, предложения или отзывы...",
-        sendFeedbackBtn: "Отправить админу",
-        feedbackSent: "Ваше сообщение отправлено админу!",
-        feedbackEmpty: "Пожалуйста, сначала напишите сообщение.",
-        siteTitle: "Приложения (APK / EXE)",
-        siteSub: "Выберите APK или EXE файл для скачивания.",
-        dlBtn: "⬇ Скачать",
-        delBtn: "Удалить",
-        emptyList: "Файлы пока не добавлены."
+        lblTheme: "Тема:", lblLang: "Язык (64):", tDark: "Тёмная", tLight: "Светлая", tCyber: "Кибер",
+        channelBtn: "📢 Канал", groupBtn: "💬 Группа канала", videoTitle: "🎬 Видео о сайте",
+        videoEmpty: "Видео о сайте пока не добавлено.", saveVideoBtn: "Сохранить видео",
+        authTitle: "Вход в аккаунт", tabLogin: "Вход", tabRegister: "Регистрация",
+        logout: "Выйти", navExplore: "📦 Репозитории", navCreate: "+ Приложение / Скрипт",
+        navProfile: "👤 Мой профиль", publishBtn: "Опубликовать",
+        siteTitle: "Приложения и Скрипты (GitHub Hub)",
+        siteSub: "Скачивайте APK, EXE и скрипты от пользователей и админов.",
+        dlBtn: "⬇ Скачать", dlScriptBtn: "⬇ Скачать скрипт", copyBtn: "📋 Копировать",
+        copiedBtn: "✓ Скопировано", delBtn: "Удалить", feedbackTitle: "Отправить сообщение админу",
+        sendFeedbackBtn: "Отправить админу", emptyList: "Подходящих проектов не найдено."
+      },
+      tr: {
+        lblTheme: "Tema:", lblLang: "Dil (64):", tDark: "Karanlık", tLight: "Aydınlık", tCyber: "Siber",
+        channelBtn: "📢 Kanal", groupBtn: "💬 Kanal Grubu", videoTitle: "🎬 Site Hakkında Video",
+        authTitle: "Hesap Girişi", tabLogin: "Giriş Yap", tabRegister: "Kayıt Ol",
+        logout: "Çıkış", navExplore: "📦 Depolar", navCreate: "+ Uygulama / Komut",
+        navProfile: "👤 Profilim", publishBtn: "Yayınla",
+        siteTitle: "Uygulamalar ve Komut Dosyaları",
+        dlBtn: "⬇ İndir", copyBtn: "📋 Kopyala", copiedBtn: "✓ Kopyalandı", delBtn: "Sil"
+      },
+      kk: {
+        lblTheme: "Дизайн:", lblLang: "Тіл (64):", tDark: "Қараңғы", tLight: "Жарық", tCyber: "Кибер",
+        channelBtn: "📢 Арна", groupBtn: "💬 Арна тобы", videoTitle: "🎬 Сайт туралы видео",
+        authTitle: "Аккаунтқа кіру", tabLogin: "Кіру", tabRegister: "Тіркелу",
+        logout: "Шығу", navExplore: "📦 Репозиторийлер", navCreate: "+ Қосымша / Скрипт",
+        navProfile: "👤 Профилім", publishBtn: "Жариялау", dlBtn: "⬇ Жүктеу", delBtn: "Жою"
+      },
+      ky: {
+        lblTheme: "Дизайн:", lblLang: "Тил (64):", tDark: "Караңгы", tLight: "Жарык", tCyber: "Кибер",
+        channelBtn: "📢 Канал", groupBtn: "💬 Канал тобу", videoTitle: "🎬 Сайт жөнүндө видео",
+        authTitle: "Аккаунтка кирүү", tabLogin: "Кирүү", tabRegister: "Катталуу",
+        logout: "Чыгуу", navExplore: "📦 Репозиторийлер", navCreate: "+ Тиркеме / Скрипт",
+        navProfile: "👤 Профилим", publishBtn: "Жарыялоо", dlBtn: "⬇ Жүктөө", delBtn: "Өчүрүү"
+      },
+      tg: {
+        lblTheme: "Тарҳ:", lblLang: "Забон (64):", tDark: "Торик", tLight: "Равшан", tCyber: "Кибер",
+        channelBtn: "📢 Канал", groupBtn: "💬 Гурӯҳи канал", videoTitle: "🎬 Видео дар бораи сайт",
+        authTitle: "Воридшавӣ ба ҳисоб", tabLogin: "Воридшавӣ", tabRegister: "Бақайдгирӣ",
+        logout: "Баромадан", navExplore: "📦 Репозиторийҳо", navCreate: "+ Барнома / Скрипт",
+        navProfile: "👤 Профили ман", publishBtn: "Нашр кардан", dlBtn: "⬇ Боргирӣ", delBtn: "Нест кардан"
+      },
+      tk: {
+        lblTheme: "Dizaýn:", lblLang: "Dil (64):", tDark: "Garaňky", tLight: "Ýagty", tCyber: "Kiber",
+        channelBtn: "📢 Kanal", groupBtn: "💬 Kanal Topary", videoTitle: "🎬 Saýt barada wideo",
+        authTitle: "Hasaba girmek", tabLogin: "Girmek", tabRegister: "Hasaba alyş",
+        logout: "Çykmak", navExplore: "📦 Repozitoriýalar", navCreate: "+ Programma / Skript",
+        navProfile: "👤 Profilim", publishBtn: "Neşir etmek", dlBtn: "⬇ Ýükle", delBtn: "Poz"
+      },
+      az: {
+        lblTheme: "Dizayn:", lblLang: "Dil (64):", tDark: "Qaranlıq", tLight: "İşıqlı", tCyber: "Kiber",
+        channelBtn: "📢 Kanal", groupBtn: "💬 Kanal Qrupu", videoTitle: "🎬 Sayt haqqında video",
+        authTitle: "Hesaba giriş", tabLogin: "Daxil ol", tabRegister: "Qeydiyyat",
+        logout: "Çıxış", navExplore: "📦 Repozitoriyalar", navCreate: "+ Tətbiq / Skript",
+        navProfile: "👤 Profilim", publishBtn: "Paylaş", dlBtn: "⬇ Yüklə", delBtn: "Sil"
+      },
+      de: {
+        lblTheme: "Design:", lblLang: "Sprache (64):", tDark: "Dunkel", tLight: "Hell", tCyber: "Cyber",
+        channelBtn: "📢 Kanal", groupBtn: "💬 Kanalgruppe", videoTitle: "🎬 Video über die Seite",
+        authTitle: "Anmeldung", tabLogin: "Anmelden", tabRegister: "Registrieren",
+        logout: "Abmelden", navExplore: "📦 Repositories", navCreate: "+ App / Skript",
+        navProfile: "👤 Mein Profil", publishBtn: "Veröffentlichen", dlBtn: "⬇ Herunterladen", delBtn: "Löschen"
+      },
+      fr: {
+        lblTheme: "Thème :", lblLang: "Langue (64) :", tDark: "Sombre", tLight: "Clair", tCyber: "Cyber",
+        channelBtn: "📢 Chaîne", groupBtn: "💬 Groupe", videoTitle: "🎬 Vidéo de présentation",
+        authTitle: "Connexion", tabLogin: "Se connecter", tabRegister: "S'inscrire",
+        logout: "Déconnexion", navExplore: "📦 Dépôts", navCreate: "+ App / Script",
+        navProfile: "👤 Mon Profil", publishBtn: "Publier", dlBtn: "⬇ Télécharger", delBtn: "Supprimer"
+      },
+      es: {
+        lblTheme: "Tema:", lblLang: "Idioma (64):", tDark: "Oscuro", tLight: "Claro", tCyber: "Ciber",
+        channelBtn: "📢 Canal", groupBtn: "💬 Grupo", videoTitle: "🎬 Video sobre el sitio",
+        authTitle: "Iniciar sesión", tabLogin: "Entrar", tabRegister: "Registrarse",
+        logout: "Salir", navExplore: "📦 Repositorios", navCreate: "+ App / Script",
+        navProfile: "👤 Mi Perfil", publishBtn: "Publicar", dlBtn: "⬇ Descargar", delBtn: "Eliminar"
+      },
+      it: {
+        lblTheme: "Tema:", lblLang: "Lingua (64):", tDark: "Scuro", tLight: "Chiaro", tCyber: "Cyber",
+        channelBtn: "📢 Canale", groupBtn: "💬 Gruppo", videoTitle: "🎬 Video sul sito",
+        authTitle: "Accesso", tabLogin: "Accedi", tabRegister: "Registrati",
+        logout: "Esci", navExplore: "📦 Repository", navCreate: "+ App / Script",
+        navProfile: "👤 Il mio Profilo", publishBtn: "Pubblica", dlBtn: "⬇ Scarica", delBtn: "Elimina"
+      },
+      pt: {
+        lblTheme: "Tema:", lblLang: "Idioma (64):", tDark: "Escuro", tLight: "Claro", tCyber: "Cyber",
+        channelBtn: "📢 Canal", groupBtn: "💬 Grupo", videoTitle: "🎬 Vídeo sobre o site",
+        authTitle: "Entrar na conta", tabLogin: "Entrar", tabRegister: "Registrar",
+        logout: "Sair", navExplore: "📦 Repositórios", navCreate: "+ App / Script",
+        navProfile: "👤 Meu Perfil", publishBtn: "Publicar", dlBtn: "⬇ Baixar", delBtn: "Excluir"
+      },
+      ar: {
+        lblTheme: "المظهر:", lblLang: "اللغة (64):", tDark: "داكن", tLight: "فاتح", tCyber: "سايبر",
+        channelBtn: "📢 القناة", groupBtn: "💬 مجموعة القناة", videoTitle: "🎬 فيديو حول الموقع",
+        authTitle: "تسجيل الدخول", tabLogin: "دخول", tabRegister: "إنشاء حساب",
+        logout: "خروج", navExplore: "📦 المستودعات", navCreate: "+ تطبيق / سكربت",
+        navProfile: "👤 ملفي الشخصي", publishBtn: "نشر", dlBtn: "⬇ تحميل", delBtn: "حذف"
+      },
+      fa: {
+        lblTheme: "پوسته:", lblLang: "زبان (64):", tDark: "تیره", tLight: "روشن", tCyber: "سایبر",
+        channelBtn: "📢 کانال", groupBtn: "💬 گروه کانال", videoTitle: "🎬 ویدیو درباره سایت",
+        authTitle: "ورود به حساب", tabLogin: "ورود", tabRegister: "ثبت‌نام",
+        logout: "خروج", navExplore: "📦 مخازن", navCreate: "+ برنامه / اسکریپت",
+        navProfile: "👤 پروفایل من", publishBtn: "انتشار", dlBtn: "⬇ دانلود", delBtn: "حذف"
+      },
+      he: {
+        lblTheme: "עיצוב:", lblLang: "שפה (64):", tDark: "כהה", tLight: "בהיר", tCyber: "סייבר",
+        channelBtn: "📢 ערוץ", groupBtn: "💬 קבוצה", videoTitle: "🎬 סרטון על האתר",
+        authTitle: "התחברות", tabLogin: "כניסה", tabRegister: "הרשמה",
+        logout: "התנתק", navExplore: "📦 מאגרים", navCreate: "+ אפליקציה / סקריפט",
+        navProfile: "👤 הפרופיל שלי", publishBtn: "פרסם", dlBtn: "⬇ הורד", delBtn: "מחק"
+      },
+      ur: {
+        lblTheme: "تھیم:", lblLang: "زبان (64):", tDark: "ڈارک", tLight: "لائٹ", tCyber: "سائبر",
+        channelBtn: "📢 چینل", groupBtn: "💬 چینل گروپ", videoTitle: "🎬 سائٹ کے بارے میں ویڈیو",
+        authTitle: "اکاؤنٹ لاگ ان", tabLogin: "لاگ ان", tabRegister: "رجسٹر کریں",
+        logout: "لاگ آؤٹ", navExplore: "📦 ریپوزٹریز", navCreate: "+ نیا ایپ / اسکرپٹ",
+        navProfile: "👤 میری پروفائل", publishBtn: "شائع کریں", dlBtn: "⬇ ڈاؤن لوڈ", delBtn: "حذف کریں"
+      },
+      hi: {
+        lblTheme: "थीम:", lblLang: "भाषा (64):", tDark: "डार्क", tLight: "लाइट", tCyber: "साइबर",
+        channelBtn: "📢 चैनल", groupBtn: "💬 चैनल ग्रुप", videoTitle: "🎬 साइट के बारे में वीडियो",
+        authTitle: "लॉग इन करें", tabLogin: "लॉग इन", tabRegister: "रजिस्टर करें",
+        logout: "लॉग आउट", navExplore: "📦 रिपॉजिटरी", navCreate: "+ नया ऐप / स्क्रिप्ट",
+        navProfile: "👤 मेरी प्रोफ़ाइल", publishBtn: "प्रकाशित करें", dlBtn: "⬇ डाउनलोड", delBtn: "हटाएं"
+      },
+      zh: {
+        lblTheme: "主题：", lblLang: "语言 (64)：", tDark: "深色", tLight: "浅色", tCyber: "赛博",
+        channelBtn: "📢 频道", groupBtn: "💬 频道群组", videoTitle: "🎬 网站介绍视频",
+        authTitle: "账户登录", tabLogin: "登录", tabRegister: "注册",
+        logout: "退出", navExplore: "📦 仓库列表", navCreate: "+ 新建应用/脚本",
+        navProfile: "👤 个人主页", publishBtn: "发布", dlBtn: "⬇ 下载", delBtn: "删除"
+      },
+      ja: {
+        lblTheme: "テーマ:", lblLang: "言語 (64):", tDark: "ダーク", tLight: "ライト", tCyber: "サイバー",
+        channelBtn: "📢 チャンネル", groupBtn: "💬 グループ", videoTitle: "🎬 サイト紹介動画",
+        authTitle: "ログイン", tabLogin: "ログイン", tabRegister: "新規登録",
+        logout: "ログアウト", navExplore: "📦 リポジトリ", navCreate: "+ 新規アプリ/スクリプト",
+        navProfile: "👤 プロフィール", publishBtn: "公開する", dlBtn: "⬇ ダウンロード", delBtn: "削除"
+      },
+      ko: {
+        lblTheme: "테마:", lblLang: "언어 (64):", tDark: "다크", tLight: "라이트", tCyber: "사이버",
+        channelBtn: "📢 채널", groupBtn: "💬 채널 그룹", videoTitle: "🎬 사이트 소개 영상",
+        authTitle: "계정 로그인", tabLogin: "로그인", tabRegister: "회원가입",
+        logout: "로그아웃", navExplore: "📦 저장소", navCreate: "+ 새 앱 / 스크립트",
+        navProfile: "👤 내 프로필", publishBtn: "게시하기", dlBtn: "⬇ 다운로드", delBtn: "삭제"
+      },
+      id: {
+        lblTheme: "Tema:", lblLang: "Bahasa (64):", tDark: "Gelap", tLight: "Terang", tCyber: "Siber",
+        channelBtn: "📢 Saluran", groupBtn: "💬 Grup Saluran", videoTitle: "🎬 Video Tentang Situs",
+        authTitle: "Masuk Akun", tabLogin: "Masuk", tabRegister: "Daftar",
+        logout: "Keluar", navExplore: "📦 Repositori", navCreate: "+ Aplikasi / Skrip",
+        navProfile: "👤 Profil Saya", publishBtn: "Terbitkan", dlBtn: "⬇ Unduh", delBtn: "Hapus"
+      },
+      ms: {
+        lblTheme: "Tema:", lblLang: "Bahasa (64):", tDark: "Gelap", tLight: "Cerah", tCyber: "Siber",
+        channelBtn: "📢 Saluran", groupBtn: "💬 Kumpulan", videoTitle: "🎬 Video Mengenai Laman",
+        authTitle: "Log Masuk", tabLogin: "Masuk", tabRegister: "Daftar",
+        logout: "Log Keluar", navExplore: "📦 Repositori", navCreate: "+ Aplikasi / Skrip",
+        navProfile: "👤 Profil Saya", publishBtn: "Terbitkan", dlBtn: "⬇ Muat Turun", delBtn: "Padam"
+      },
+      vi: {
+        lblTheme: "Giao diện:", lblLang: "Ngôn ngữ (64):", tDark: "Tối", tLight: "Sáng", tCyber: "Cyber",
+        channelBtn: "📢 Kênh", groupBtn: "💬 Nhóm kênh", videoTitle: "🎬 Video giới thiệu",
+        authTitle: "Đăng nhập", tabLogin: "Đăng nhập", tabRegister: "Đăng ký",
+        logout: "Đăng xuất", navExplore: "📦 Kho lưu trữ", navCreate: "+ Ứng dụng / Script",
+        navProfile: "👤 Hồ sơ", publishBtn: "Xuất bản", dlBtn: "⬇ Tải xuống", delBtn: "Xóa"
+      },
+      th: {
+        lblTheme: "ธีม:", lblLang: "ภาษา (64):", tDark: "มืด", tLight: "สว่าง", tCyber: "ไซเบอร์",
+        channelBtn: "📢 ช่อง", groupBtn: "💬 กลุ่มช่อง", videoTitle: "🎬 วิดีโอเกี่ยวกับเว็บไซต์",
+        authTitle: "เข้าสู่ระบบ", tabLogin: "เข้าสู่ระบบ", tabRegister: "สมัครสมาชิก",
+        logout: "ออกจากระบบ", navExplore: "📦 คลังไฟล์", navCreate: "+ สร้างแอป / สคริปต์",
+        navProfile: "👤 โปรไฟล์ของฉัน", publishBtn: "เผยแพร่", dlBtn: "⬇ ดาวน์โหลด", delBtn: "ลบ"
+      },
+      pl: {
+        lblTheme: "Motyw:", lblLang: "Język (64):", tDark: "Ciemny", tLight: "Jasny", tCyber: "Cyber",
+        channelBtn: "📢 Kanał", groupBtn: "💬 Grupa", videoTitle: "🎬 Wideo o stronie",
+        authTitle: "Logowanie", tabLogin: "Zaloguj się", tabRegister: "Rejestracja",
+        logout: "Wyloguj", navExplore: "📦 Repozytoria", navCreate: "+ Nowa Aplikacja / Skrypt",
+        navProfile: "👤 Mój Profil", publishBtn: "Opublikuj", dlBtn: "⬇ Pobierz", delBtn: "Usuń"
+      },
+      uk: {
+        lblTheme: "Тема:", lblLang: "Мова (64):", tDark: "Темна", tLight: "Світла", tCyber: "Кібер",
+        channelBtn: "📢 Канал", groupBtn: "💬 Група каналу", videoTitle: "🎬 Відео про сайт",
+        authTitle: "Вхід в акаунт", tabLogin: "Увійти", tabRegister: "Реєстрація",
+        logout: "Вийти", navExplore: "📦 Репозиторії", navCreate: "+ Додаток / Скрипт",
+        navProfile: "👤 Мій профіль", publishBtn: "Опублікувати", dlBtn: "⬇ Завантажити", delBtn: "Видалити"
+      },
+      nl: {
+        lblTheme: "Thema:", lblLang: "Taal (64):", tDark: "Donker", tLight: "Licht", tCyber: "Cyber",
+        channelBtn: "📢 Kanaal", groupBtn: "💬 Groep", videoTitle: "🎬 Video over de site",
+        authTitle: "Inloggen", tabLogin: "Inloggen", tabRegister: "Registreren",
+        logout: "Uitloggen", navExplore: "📦 Repositories", navCreate: "+ App / Script",
+        navProfile: "👤 Mijn Profiel", publishBtn: "Publiceren", dlBtn: "⬇ Downloaden", delBtn: "Verwijderen"
+      },
+      sv: {
+        lblTheme: "Tema:", lblLang: "Språk (64):", tDark: "Mörkt", tLight: "Ljust", tCyber: "Cyber",
+        channelBtn: "📢 Kanal", groupBtn: "💬 Grupp", videoTitle: "🎬 Video om webbplatsen",
+        authTitle: "Logga in", tabLogin: "Logga in", tabRegister: "Registrera",
+        logout: "Logga ut", navExplore: "📦 Arkiv", navCreate: "+ Ny App / Skript",
+        navProfile: "👤 Min Profil", publishBtn: "Publicera", dlBtn: "⬇ Ladda ner", delBtn: "Ta bort"
+      },
+      el: {
+        lblTheme: "Θέμα:", lblLang: "Γλώσσα (64):", tDark: "Σκοτεινό", tLight: "Φωτεινό", tCyber: "Cyber",
+        channelBtn: "📢 Κανάλι", groupBtn: "💬 Ομάδα", videoTitle: "🎬 Βίντεο σχετικά με τον ιστότοπο",
+        authTitle: "Σύνδεση", tabLogin: "Είσοδος", tabRegister: "Εγγραφή",
+        logout: "Αποσύνδεση", navExplore: "📦 Αποθετήρια", navCreate: "+ Νέα Εφαρμογή / Script",
+        navProfile: "👤 Το Προφίλ μου", publishBtn: "Δημοσίευση", dlBtn: "⬇ Λήψη", delBtn: "Διαγραφή"
       }
     };
 
+    const i18n = {};
+    LANGUAGES_64.forEach((l) => {
+      i18n[l.code] = { ...baseEn, ...(customOverrides[l.code] || {}) };
+    });
+
+    const langSelect = document.getElementById("lang-select");
+    LANGUAGES_64.forEach((l) => {
+      const opt = document.createElement("option");
+      opt.value = l.code;
+      opt.textContent = l.name;
+      langSelect.appendChild(opt);
+    });
+
     const loginScreen = document.getElementById("login-screen");
     const mainScreen = document.getElementById("main-screen");
+    const registerDisplayNameInput = document.getElementById("register-display-name");
+    const registerAvatarUrlInput = document.getElementById("register-avatar-url");
     const loginEmailInput = document.getElementById("login-email");
     const loginPasswordInput = document.getElementById("login-password");
     const registerPasswordConfirmInput = document.getElementById("register-password-confirm");
@@ -1142,12 +1669,16 @@
     const loginInfo = document.getElementById("login-info");
     const loginError = document.getElementById("login-error");
     const currentEmailEl = document.getElementById("current-email");
+    const currentDisplayNameEl = document.getElementById("current-display-name");
+    const currentUserAvatarEl = document.getElementById("current-user-avatar");
     const adminBadge = document.getElementById("admin-badge");
     const mutedBadge = document.getElementById("muted-badge");
     const adminPanel = document.getElementById("admin-panel");
     const logoutBtn = document.getElementById("logout-btn");
     const apkListEl = document.getElementById("apk-list");
     const addApkBtn = document.getElementById("add-apk-btn");
+    const repoCreateInfo = document.getElementById("repo-create-info");
+    const repoCreateError = document.getElementById("repo-create-error");
     const adminInfo = document.getElementById("admin-info");
     const adminError = document.getElementById("admin-error");
     const dropZone = document.getElementById("drop-zone");
@@ -1161,6 +1692,7 @@
     const siteVideoPlayer = document.getElementById("site-video-player");
     const siteVideoEmpty = document.getElementById("site-video-empty");
     const usersListEl = document.getElementById("users-list");
+    const communityDevsListEl = document.getElementById("community-devs-list");
     const feedbackInput = document.getElementById("feedback-input");
     const sendFeedbackBtn = document.getElementById("send-feedback-btn");
     const feedbackInfo = document.getElementById("feedback-info");
@@ -1179,6 +1711,26 @@
     const sendSmsBtn = document.getElementById("send-sms-btn");
     const smsCodeInput = document.getElementById("sms-code-input");
     const verifySmsBtn = document.getElementById("verify-sms-btn");
+
+    const exploreView = document.getElementById("explore-view");
+    const createRepoBox = document.getElementById("create-repo-box");
+    const profileBox = document.getElementById("profile-box");
+    const repoTypeSelect = document.getElementById("repo-type-select");
+    const repoCategorySelect = document.getElementById("repo-category-select");
+    const appFileInputs = document.getElementById("app-file-inputs");
+    const scriptCodeInputs = document.getElementById("script-code-inputs");
+    const searchRepoInput = document.getElementById("search-repo-input");
+    const filterCategorySelect = document.getElementById("filter-category-select");
+    const sortRepoSelect = document.getElementById("sort-repo-select");
+    const authorFilterBanner = document.getElementById("author-filter-banner");
+    const authorFilterText = document.getElementById("author-filter-text");
+    const clearAuthorFilterBtn = document.getElementById("clear-author-filter-btn");
+
+    const profNameInput = document.getElementById("prof-name-input");
+    const profAvatarInput = document.getElementById("prof-avatar-input");
+    const profBioInput = document.getElementById("prof-bio-input");
+    const saveProfileBtn = document.getElementById("save-profile-btn");
+    const profileInfo = document.getElementById("profile-info");
 
     channelLinkEl.href = CHANNEL_URL;
     groupLinkEl.href = GROUP_URL;
@@ -1206,6 +1758,39 @@
       if (!normalized || isSuperAdmin(normalized)) return false;
       return usersCache.some((u) => normalizeEmail(u.email) === normalized && u.isMuted === true);
     }
+
+    function getUserProfile(email) {
+      const norm = normalizeEmail(email);
+      const found = usersCache.find((u) => normalizeEmail(u.email) === norm);
+      const fallbackName = norm ? norm.split("@")[0] : "User";
+      return {
+        email: norm,
+        displayName: (found?.displayName || "").trim() || fallbackName,
+        avatarUrl: (found?.avatarUrl || "").trim() || DEFAULT_DEV_AVATAR,
+        bio: (found?.bio || "").trim(),
+        followers: Array.isArray(found?.followers) ? found.followers : []
+      };
+    }
+
+    function setActiveView(view) {
+      activeView = view;
+      document.querySelectorAll("[data-view]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.view === view);
+      });
+      exploreView.classList.toggle("hidden", view !== "explore");
+      createRepoBox.classList.toggle("hidden", view !== "create");
+      profileBox.classList.toggle("hidden", view !== "profile");
+    }
+
+    document.querySelectorAll("[data-view]").forEach((btn) => {
+      btn.addEventListener("click", () => setActiveView(btn.dataset.view));
+    });
+
+    repoTypeSelect.addEventListener("change", () => {
+      const isScript = repoTypeSelect.value === "script";
+      appFileInputs.classList.toggle("hidden", isScript);
+      scriptCodeInputs.classList.toggle("hidden", !isScript);
+    });
 
     function renderSiteVideo() {
       const t = i18n[currentLang];
@@ -1247,9 +1832,9 @@
       currentLang = i18n[lang] ? lang : "uz";
       localStorage.setItem("site_lang", currentLang);
       document.documentElement.lang = currentLang;
-      document.querySelectorAll("[data-lang]").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.lang === currentLang);
-      });
+      const langMeta = LANGUAGES_64.find((l) => l.code === currentLang);
+      document.documentElement.dir = langMeta?.rtl ? "rtl" : "ltr";
+      langSelect.value = currentLang;
 
       const t = i18n[currentLang];
       document.getElementById("lbl-theme").textContent = t.lblTheme;
@@ -1277,6 +1862,11 @@
       emailLinkBtn.textContent = t.emailLinkBtn;
       document.getElementById("or-text").textContent = t.orText;
       logoutBtn.textContent = t.logout;
+      document.getElementById("nav-explore").textContent = t.navExplore;
+      document.getElementById("nav-create").textContent = t.navCreate;
+      document.getElementById("nav-profile").textContent = t.navProfile;
+      document.getElementById("create-repo-title").textContent = t.createRepoTitle;
+      addApkBtn.textContent = t.publishBtn;
       document.getElementById("admin-title").textContent = t.adminTitle;
       devPhotoInput.placeholder = t.phDevPhoto;
       saveDevPhotoBtn.textContent = t.saveBtn;
@@ -1286,7 +1876,6 @@
       document.getElementById("new-desc").placeholder = t.phDesc;
       document.getElementById("new-ver").placeholder = t.phVer;
       document.getElementById("new-file").placeholder = t.phFile;
-      addApkBtn.textContent = t.addBtn;
       document.getElementById("users-heading").textContent = t.usersHeading;
       document.getElementById("admin-msgs-heading").textContent = t.adminMsgsHeading;
       document.getElementById("feedback-title").textContent = t.feedbackTitle;
@@ -1299,8 +1888,11 @@
       renderSiteVideo();
       renderApps();
       renderUsers();
+      renderProfileUI();
       renderMessages();
     }
+
+    langSelect.addEventListener("change", () => applyLang(langSelect.value));
 
     function setAuthMode(mode) {
       authMode = mode;
@@ -1308,6 +1900,8 @@
       tabLoginBtn.classList.toggle("active", mode === "login");
       tabRegisterBtn.classList.toggle("active", mode === "register");
       registerPasswordConfirmInput.classList.toggle("hidden", mode !== "register");
+      registerDisplayNameInput.classList.toggle("hidden", mode !== "register");
+      registerAvatarUrlInput.classList.toggle("hidden", mode !== "register");
       passAuthBtn.textContent = mode === "login" ? t.tabLogin : t.tabRegister;
       loginInfo.classList.add("hidden");
       loginError.classList.add("hidden");
@@ -1320,10 +1914,6 @@
       btn.addEventListener("click", () => applyTheme(btn.dataset.theme));
     });
 
-    document.querySelectorAll("[data-lang]").forEach((btn) => {
-      btn.addEventListener("click", () => applyLang(btn.dataset.lang));
-    });
-
     function showLoginError(msg) {
       loginInfo.classList.add("hidden");
       loginError.textContent = msg;
@@ -1334,6 +1924,18 @@
       loginError.classList.add("hidden");
       loginInfo.textContent = msg;
       loginInfo.classList.remove("hidden");
+    }
+
+    function showRepoCreateError(msg) {
+      repoCreateInfo.classList.add("hidden");
+      repoCreateError.textContent = msg;
+      repoCreateError.classList.remove("hidden");
+    }
+
+    function showRepoCreateInfo(msg) {
+      repoCreateError.classList.add("hidden");
+      repoCreateInfo.textContent = msg;
+      repoCreateInfo.classList.remove("hidden");
     }
 
     function showAdminError(msg) {
@@ -1360,20 +1962,19 @@
       feedbackInfo.classList.remove("hidden");
     }
 
-    async function recordUserInFirestore(email, uid) {
+    async function recordUserInFirestore(email, uid, extra = {}) {
       const normalized = normalizeEmail(email);
       if (!normalized) return;
       const safeId = encodeURIComponent(normalized);
       const userRef = doc(db, "users", safeId);
-      await setDoc(
-        userRef,
-        {
-          email: normalized,
-          uid: uid || "",
-          lastLoginAt: serverTimestamp()
-        },
-        { merge: true }
-      );
+      const payload = {
+        email: normalized,
+        uid: uid || "",
+        lastLoginAt: serverTimestamp()
+      };
+      if (extra.displayName) payload.displayName = extra.displayName;
+      if (extra.avatarUrl) payload.avatarUrl = extra.avatarUrl;
+      await setDoc(userRef, payload, { merge: true });
     }
 
     passAuthBtn.addEventListener("click", async () => {
@@ -1397,8 +1998,10 @@
             showLoginError(t.passMismatchErr);
             return;
           }
+          const displayName = registerDisplayNameInput.value.trim();
+          const avatarUrl = registerAvatarUrlInput.value.trim();
           const cred = await createUserWithEmailAndPassword(auth, email, password);
-          await recordUserInFirestore(cred.user.email, cred.user.uid);
+          await recordUserInFirestore(cred.user.email, cred.user.uid, { displayName, avatarUrl });
           showLoginInfo(t.regSuccess);
         } else {
           const cred = await signInWithEmailAndPassword(auth, email, password);
@@ -1438,7 +2041,14 @@
           if (providerName === "google") {
             const provider = new GoogleAuthProvider();
             const cred = await signInWithPopup(auth, provider);
-            await recordUserInFirestore(cred.user.email || `google_${cred.user.uid}@user.local`, cred.user.uid);
+            await recordUserInFirestore(
+              cred.user.email || `google_${cred.user.uid}@user.local`,
+              cred.user.uid,
+              {
+                displayName: cred.user.displayName || "",
+                avatarUrl: cred.user.photoURL || ""
+              }
+            );
           } else if (providerName === "apple") {
             const provider = new OAuthProvider("apple.com");
             const cred = await signInWithPopup(auth, provider);
@@ -1488,7 +2098,7 @@
     if (isSignInWithEmailLink(auth, window.location.href)) {
       let email = window.localStorage.getItem("emailForSignIn");
       if (!email) {
-        email = window.prompt("Email manzilingizni kiriting:");
+        email = window.prompt("Email:");
       }
       if (email) {
         signInWithEmailLink(auth, email, window.location.href)
@@ -1503,6 +2113,98 @@
     logoutBtn.addEventListener("click", async () => {
       await signOut(auth);
     });
+
+    saveProfileBtn.addEventListener("click", async () => {
+      if (!verifiedEmail) return;
+      const safeId = encodeURIComponent(verifiedEmail);
+      try {
+        await setDoc(
+          doc(db, "users", safeId),
+          {
+            email: verifiedEmail,
+            displayName: profNameInput.value.trim(),
+            avatarUrl: profAvatarInput.value.trim(),
+            bio: profBioInput.value.trim()
+          },
+          { merge: true }
+        );
+        profileInfo.textContent = "✓";
+        profileInfo.classList.remove("hidden");
+        setTimeout(() => profileInfo.classList.add("hidden"), 2500);
+      } catch (err) {
+        profileInfo.textContent = err.message;
+        profileInfo.classList.remove("hidden");
+      }
+    });
+
+    function renderProfileUI() {
+      if (!verifiedEmail) return;
+      const me = getUserProfile(verifiedEmail);
+      const myRepos = appsCache.filter((a) => normalizeEmail(a.authorEmail) === verifiedEmail);
+
+      currentDisplayNameEl.textContent = me.displayName;
+      currentUserAvatarEl.src = me.avatarUrl;
+      currentUserAvatarEl.onerror = () => { currentUserAvatarEl.src = DEFAULT_DEV_AVATAR; };
+
+      document.getElementById("profile-big-avatar").src = me.avatarUrl;
+      document.getElementById("profile-big-avatar").onerror = (e) => { e.target.src = DEFAULT_DEV_AVATAR; };
+      document.getElementById("profile-big-name").textContent = me.displayName;
+      document.getElementById("profile-big-bio").textContent = me.bio || verifiedEmail;
+      document.getElementById("profile-stats-line").textContent = `${myRepos.length} repo • ${me.followers.length} followers`;
+
+      if (document.activeElement !== profNameInput) profNameInput.value = me.displayName;
+      if (document.activeElement !== profAvatarInput) profAvatarInput.value = me.avatarUrl === DEFAULT_DEV_AVATAR ? "" : me.avatarUrl;
+      if (document.activeElement !== profBioInput) profBioInput.value = me.bio;
+
+      const t = i18n[currentLang];
+      const others = usersCache.filter((u) => normalizeEmail(u.email) && normalizeEmail(u.email) !== verifiedEmail);
+      if (!others.length) {
+        communityDevsListEl.innerHTML = `<p class="user-row-meta">${t.emptyUsers}</p>`;
+        return;
+      }
+
+      communityDevsListEl.innerHTML = others
+        .map((u) => {
+          const prof = getUserProfile(u.email);
+          const isFollowing = prof.followers.includes(verifiedEmail);
+          const countRepos = appsCache.filter((a) => normalizeEmail(a.authorEmail) === prof.email).length;
+          return `
+            <div class="user-row">
+              <div style="display:flex; align-items:center; gap:9px;">
+                <img src="${escapeAttr(prof.avatarUrl)}" onerror="this.src='${DEFAULT_DEV_AVATAR}'" class="mini-avatar" alt="Avatar" />
+                <div>
+                  <div class="user-row-email">${escapeHtml(prof.displayName)}</div>
+                  <div class="user-row-meta">${countRepos} repo • ${prof.followers.length} followers</div>
+                </div>
+              </div>
+              <div class="user-row-actions">
+                <button type="button" class="btn-ghost" data-filter-user="${escapeAttr(prof.email)}">📦</button>
+                <button type="button" class="btn-sm" data-follow-id="${u.id}" data-following="${isFollowing}">
+                  ${isFollowing ? t.followingBtn : t.followBtn}
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      communityDevsListEl.querySelectorAll("[data-follow-id]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const following = btn.dataset.following === "true";
+          await updateDoc(doc(db, "users", btn.dataset.followId), {
+            followers: following ? arrayRemove(verifiedEmail) : arrayUnion(verifiedEmail)
+          });
+        });
+      });
+
+      communityDevsListEl.querySelectorAll("[data-filter-user]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          authorFilterEmail = btn.dataset.filterUser;
+          setActiveView("explore");
+          renderApps();
+        });
+      });
+    }
 
     saveTgStatsBtn.addEventListener("click", async () => {
       const t = i18n[currentLang];
@@ -1575,60 +2277,333 @@
     });
 
     addApkBtn.addEventListener("click", async () => {
+      const t = i18n[currentLang];
+      if (isUserMuted(verifiedEmail)) {
+        showRepoCreateError(t.userMutedErr);
+        return;
+      }
+
+      const repoType = repoTypeSelect.value;
+      const category = repoCategorySelect.value;
       const name = document.getElementById("new-name").value.trim();
       const desc = document.getElementById("new-desc").value.trim();
       const ver = document.getElementById("new-ver").value.trim() || "v1.0";
-      const file = document.getElementById("new-file").value.trim();
+      const changelog = document.getElementById("new-changelog").value.trim();
+      const tags = document
+        .getElementById("new-tags")
+        .value.split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
 
-      if (!name || !file) {
-        showAdminError("Ilova nomi va fayl/havola majburiy.");
+      const file = document.getElementById("new-file").value.trim();
+      const scriptFilename = document.getElementById("script-filename").value.trim() || "script.py";
+      const scriptCode = document.getElementById("script-code-area").value;
+
+      if (!name) {
+        showRepoCreateError(t.phName);
+        return;
+      }
+      if (repoType === "app" && !file) {
+        showRepoCreateError(t.phFile);
+        return;
+      }
+      if (repoType === "script" && !scriptCode.trim()) {
+        showRepoCreateError("Code required.");
         return;
       }
 
       try {
         await addDoc(collection(db, "apps"), {
+          type: repoType,
+          category,
           name,
           desc,
           ver,
-          file,
+          tags,
+          changelog,
+          file: repoType === "script" ? scriptFilename : file,
+          code: repoType === "script" ? scriptCode : "",
+          authorEmail: verifiedEmail,
+          verified: isAdminEmail(verifiedEmail),
+          stars: [],
+          downloads: 0,
+          comments: [],
           createdAt: serverTimestamp()
         });
+
         document.getElementById("new-name").value = "";
         document.getElementById("new-desc").value = "";
         document.getElementById("new-ver").value = "";
+        document.getElementById("new-tags").value = "";
+        document.getElementById("new-changelog").value = "";
         document.getElementById("new-file").value = "";
+        document.getElementById("script-filename").value = "";
+        document.getElementById("script-code-area").value = "";
         selectedFilePill.classList.add("hidden");
-        showAdminInfo("Saqlandi!");
+
+        showRepoCreateInfo(t.repoPublished);
+        setTimeout(() => {
+          repoCreateInfo.classList.add("hidden");
+          setActiveView("explore");
+        }, 900);
       } catch (err) {
-        showAdminError(err.message);
+        showRepoCreateError(err.message);
       }
+    });
+
+    searchRepoInput.addEventListener("input", renderApps);
+    filterCategorySelect.addEventListener("change", renderApps);
+    sortRepoSelect.addEventListener("change", renderApps);
+    clearAuthorFilterBtn.addEventListener("click", () => {
+      authorFilterEmail = "";
+      renderApps();
     });
 
     function renderApps() {
       const t = i18n[currentLang];
       const isAdmin = isAdminEmail(verifiedEmail);
-      if (!appsCache.length) {
+      const qText = searchRepoInput.value.trim().toLowerCase();
+      const catFilter = filterCategorySelect.value;
+      const sortMode = sortRepoSelect.value;
+
+      if (authorFilterEmail) {
+        const prof = getUserProfile(authorFilterEmail);
+        authorFilterText.textContent = `👤 ${prof.displayName} (${authorFilterEmail})`;
+        authorFilterBanner.classList.remove("hidden");
+      } else {
+        authorFilterBanner.classList.add("hidden");
+      }
+
+      let filtered = appsCache.filter((item) => {
+        const itemType = item.type || "app";
+        const itemCat = item.category || "Android";
+        if (authorFilterEmail && normalizeEmail(item.authorEmail) !== normalizeEmail(authorFilterEmail)) {
+          return false;
+        }
+        if (catFilter === "app" && itemType !== "app") return false;
+        if (catFilter === "script" && itemType !== "script") return false;
+        if (catFilter !== "ALL" && catFilter !== "app" && catFilter !== "script" && itemCat !== catFilter) {
+          return false;
+        }
+        if (qText) {
+          const hay = [
+            item.name,
+            item.desc,
+            item.category,
+            item.authorEmail,
+            ...(Array.isArray(item.tags) ? item.tags : [])
+          ]
+            .join(" ")
+            .toLowerCase();
+          if (!hay.includes(qText)) return false;
+        }
+        return true;
+      });
+
+      if (sortMode === "stars") {
+        filtered.sort((a, b) => (b.stars?.length || 0) - (a.stars?.length || 0));
+      } else if (sortMode === "downloads") {
+        filtered.sort((a, b) => (b.downloads || 0) - (a.downloads || 0));
+      }
+
+      if (!filtered.length) {
         apkListEl.innerHTML = `<p class="subtitle">${t.emptyList}</p>`;
         return;
       }
-      apkListEl.innerHTML = appsCache
+
+      apkListEl.innerHTML = filtered
         .map((appItem) => {
-          const href = /^https?:\/\//i.test(appItem.file) ? appItem.file : appItem.file;
+          const itemType = appItem.type || "app";
+          const authorEmail = normalizeEmail(appItem.authorEmail || SUPER_ADMIN_EMAIL);
+          const authorProf = getUserProfile(authorEmail);
+          const canManage = isAdmin || (verifiedEmail && authorEmail === verifiedEmail);
+          const starsArr = Array.isArray(appItem.stars) ? appItem.stars : [];
+          const hasStarred = verifiedEmail && starsArr.includes(verifiedEmail);
+          const dlCount = Number(appItem.downloads) || 0;
+          const commentsArr = Array.isArray(appItem.comments) ? appItem.comments : [];
+          const issuesOpen = Boolean(openIssuesMap[appItem.id]);
+          const tagsHtml = (Array.isArray(appItem.tags) ? appItem.tags : [])
+            .map((tg) => `<span class="tag-pill">#${escapeHtml(tg)}</span>`)
+            .join("");
+
+          const actionHtml =
+            itemType === "script"
+              ? `
+                <button type="button" class="btn-sm" data-copy-script="${appItem.id}">${t.copyBtn}</button>
+                <button type="button" class="btn-ghost" data-dl-script="${appItem.id}">${t.dlScriptBtn} (${dlCount})</button>
+              `
+              : `
+                <a class="btn-sm" data-dl-app="${appItem.id}" href="${escapeAttr(appItem.file)}" download>${t.dlBtn} (${dlCount})</a>
+              `;
+
           return `
             <div class="apk-item">
-              <div class="apk-info">
-                <h3>${escapeHtml(appItem.name)} <small>(${escapeHtml(appItem.ver || "v1.0")})</small></h3>
-                <p>${escapeHtml(appItem.desc || "")}</p>
-                <small>${escapeHtml(appItem.file)}</small>
+              <div class="repo-head">
+                <div class="repo-author" data-filter-author="${escapeAttr(authorEmail)}">
+                  <img src="${escapeAttr(authorProf.avatarUrl)}" onerror="this.src='${DEFAULT_DEV_AVATAR}'" class="mini-avatar" alt="Avatar" />
+                  <div>
+                    <strong>${escapeHtml(authorProf.displayName)}</strong>
+                    <span style="margin-left:6px;">• ${escapeHtml(appItem.category || "Android")}</span>
+                  </div>
+                </div>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span class="badge-type">${itemType === "script" ? "SCRIPT" : "APP"}</span>
+                  ${appItem.verified ? `<span class="badge-verified">✓ Verified</span>` : ""}
+                </div>
               </div>
-              <div class="apk-actions">
-                <a class="btn" href="${escapeAttr(href)}" download>${t.dlBtn}</a>
-                ${isAdmin ? `<button type="button" class="btn-danger" data-del-app="${appItem.id}">${t.delBtn}</button>` : ""}
+
+              <div class="repo-title-row">
+                <h3>${escapeHtml(appItem.name)}</h3>
+                <small style="color:var(--muted);">(${escapeHtml(appItem.ver || "v1.0")})</small>
+              </div>
+
+              ${appItem.desc ? `<p style="margin:0; font-size:13.5px; color:var(--muted);">${escapeHtml(appItem.desc)}</p>` : ""}
+
+              ${tagsHtml ? `<div class="tag-row">${tagsHtml}</div>` : ""}
+
+              ${
+                appItem.changelog
+                  ? `<div class="changelog-box"><strong>Changelog:</strong> ${escapeHtml(appItem.changelog)}</div>`
+                  : ""
+              }
+
+              ${
+                itemType === "script"
+                  ? `<pre class="script-preview">${escapeHtml(appItem.code || "")}</pre>`
+                  : `<small style="color:var(--muted);">📄 ${escapeHtml(appItem.file)}</small>`
+              }
+
+              <div class="repo-actions">
+                ${actionHtml}
+                <button type="button" class="btn-ghost" data-star-app="${appItem.id}" data-starred="${hasStarred}">
+                  ${hasStarred ? "⭐" : "☆"} Star (${starsArr.length})
+                </button>
+                <button type="button" class="btn-ghost" data-toggle-issues="${appItem.id}">
+                  ${t.issuesBtn} (${commentsArr.length})
+                </button>
+                ${
+                  isAdmin
+                    ? `<button type="button" class="btn-ghost" data-verify-app="${appItem.id}" data-verified="${Boolean(appItem.verified)}">
+                        ${appItem.verified ? t.unverifyBtn : t.verifyBtn}
+                      </button>`
+                    : ""
+                }
+                ${canManage ? `<button type="button" class="btn-danger-sm" data-del-app="${appItem.id}">${t.delBtn}</button>` : ""}
+              </div>
+
+              <div class="issues-panel ${issuesOpen ? "" : "hidden"}" id="issues-${appItem.id}">
+                ${
+                  commentsArr.length
+                    ? commentsArr
+                        .map(
+                          (c) => `
+                            <div class="issue-item">
+                              <strong style="color:var(--accent);">${escapeHtml(c.authorName || c.email)}:</strong>
+                              <span>${escapeHtml(c.text)}</span>
+                            </div>
+                          `
+                        )
+                        .join("")
+                    : `<div class="user-row-meta">—</div>`
+                }
+                <div style="display:flex; gap:6px; margin-top:4px;">
+                  <input type="text" data-comment-input="${appItem.id}" placeholder="${escapeAttr(t.addCommentPh)}" style="padding:7px 10px; font-size:12.5px;" />
+                  <button type="button" class="btn-sm" data-send-comment="${appItem.id}">${t.sendCommentBtn}</button>
+                </div>
               </div>
             </div>
           `;
         })
         .join("");
+
+      apkListEl.querySelectorAll("[data-filter-author]").forEach((el) => {
+        el.addEventListener("click", () => {
+          authorFilterEmail = el.dataset.filterAuthor;
+          renderApps();
+        });
+      });
+
+      apkListEl.querySelectorAll("[data-star-app]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          if (!verifiedEmail) return;
+          const starred = btn.dataset.starred === "true";
+          await updateDoc(doc(db, "apps", btn.dataset.starApp), {
+            stars: starred ? arrayRemove(verifiedEmail) : arrayUnion(verifiedEmail)
+          });
+        });
+      });
+
+      apkListEl.querySelectorAll("[data-dl-app]").forEach((link) => {
+        link.addEventListener("click", async () => {
+          await updateDoc(doc(db, "apps", link.dataset.dlApp), {
+            downloads: increment(1)
+          });
+        });
+      });
+
+      apkListEl.querySelectorAll("[data-copy-script]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const item = appsCache.find((a) => a.id === btn.dataset.copyScript);
+          if (!item) return;
+          try {
+            await navigator.clipboard.writeText(item.code || "");
+            btn.textContent = t.copiedBtn;
+            setTimeout(() => { btn.textContent = t.copyBtn; }, 1600);
+          } catch (e) {}
+        });
+      });
+
+      apkListEl.querySelectorAll("[data-dl-script]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const item = appsCache.find((a) => a.id === btn.dataset.dlScript);
+          if (!item) return;
+          const blob = new Blob([item.code || ""], { type: "text/plain;charset=utf-8" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = item.file || `${item.name || "script"}.txt`;
+          a.click();
+          await updateDoc(doc(db, "apps", item.id), { downloads: increment(1) });
+        });
+      });
+
+      apkListEl.querySelectorAll("[data-verify-app]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const nextVal = btn.dataset.verified !== "true";
+          await updateDoc(doc(db, "apps", btn.dataset.verifyApp), { verified: nextVal });
+        });
+      });
+
+      apkListEl.querySelectorAll("[data-toggle-issues]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.toggleIssues;
+          openIssuesMap[id] = !openIssuesMap[id];
+          const panel = document.getElementById(`issues-${id}`);
+          if (panel) panel.classList.toggle("hidden", !openIssuesMap[id]);
+        });
+      });
+
+      apkListEl.querySelectorAll("[data-send-comment]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          if (isUserMuted(verifiedEmail)) {
+            alert(t.userMutedErr);
+            return;
+          }
+          const id = btn.dataset.sendComment;
+          const inp = apkListEl.querySelector(`[data-comment-input="${id}"]`);
+          const text = inp ? inp.value.trim() : "";
+          if (!text) return;
+          const me = getUserProfile(verifiedEmail);
+          openIssuesMap[id] = true;
+          await updateDoc(doc(db, "apps", id), {
+            comments: arrayUnion({
+              email: verifiedEmail,
+              authorName: me.displayName,
+              text,
+              createdAt: Date.now()
+            })
+          });
+        });
+      });
 
       apkListEl.querySelectorAll("[data-del-app]").forEach((btn) => {
         btn.addEventListener("click", async () => {
@@ -1650,11 +2625,15 @@
           const uIsAdmin = mainAdmin || u.isAdmin === true;
           const uIsMuted = !mainAdmin && u.isMuted === true;
           const roleLabel = mainAdmin ? t.superAdminTag : uIsAdmin ? "ADMIN" : "USER";
+          const prof = getUserProfile(u.email);
           return `
             <div class="user-row">
-              <div>
-                <div class="user-row-email">${escapeHtml(u.email)}</div>
-                <div class="user-row-meta">${roleLabel}${uIsMuted ? ` • ${t.mutedStatusText}` : ""}</div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <img src="${escapeAttr(prof.avatarUrl)}" onerror="this.src='${DEFAULT_DEV_AVATAR}'" class="mini-avatar" alt="Avatar" />
+                <div>
+                  <div class="user-row-email">${escapeHtml(prof.displayName)} (${escapeHtml(u.email)})</div>
+                  <div class="user-row-meta">${roleLabel}${uIsMuted ? ` • ${t.mutedStatusText}` : ""}</div>
+                </div>
               </div>
               <div class="user-row-actions">
                 ${
@@ -1801,6 +2780,7 @@
       adminPanel.classList.toggle("hidden", !admin);
       feedbackInput.disabled = muted;
       sendFeedbackBtn.disabled = muted;
+      renderProfileUI();
       renderApps();
       renderUsers();
       renderMessages();
@@ -1809,6 +2789,7 @@
     onSnapshot(query(collection(db, "apps"), orderBy("createdAt", "desc")), (snap) => {
       appsCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
       renderApps();
+      renderProfileUI();
     });
 
     onSnapshot(collection(db, "users"), (snap) => {
@@ -1847,12 +2828,14 @@
       }
     });
 
-    onAuthStateChanged(auth, (user) => {
+    onAuthStateChanged(auth, async (user) => {
       if (user) {
         verifiedEmail = normalizeEmail(user.email || user.phoneNumber || `user_${user.uid.slice(0, 6)}`);
         currentEmailEl.textContent = verifiedEmail;
+        await recordUserInFirestore(verifiedEmail, user.uid);
         loginScreen.classList.add("hidden");
         mainScreen.classList.remove("hidden");
+        setActiveView(activeView);
         syncRoleUI();
       } else {
         verifiedEmail = "";
