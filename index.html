@@ -422,6 +422,16 @@
       line-height: 1.45;
     }
 
+    .rule-note {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 11px;
+      line-height: 1.4;
+    }
+
     .mute-banner {
       background: rgba(245, 158, 11, 0.14);
       border: 1px solid var(--warn);
@@ -862,6 +872,9 @@
       <div class="feedback-box" id="user-feedback-box">
         <h2 id="feedback-title">Adminga xabar / so‘rov yuborish</h2>
         <div class="grid-inputs">
+          <div class="rule-note" id="chat-rule-note">
+            Qoida: so‘kinish, 18+ va taqiqlangan so‘zlar taqiqlangan. 3 marta ogohlantirish olinsa — 7 kunga mute bo‘lasiz.
+          </div>
           <div class="mute-banner hidden" id="user-mute-banner"></div>
           <textarea
             id="feedback-input"
@@ -916,6 +929,67 @@
     const DEFAULT_DEV_AVATAR =
       "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><rect width='80' height='80' rx='40' fill='%231e293b'/><circle cx='40' cy='31' r='14' fill='%2322c55e'/><path d='M16 68c2-13 12-21 24-21s22 8 24 21' fill='%2322c55e'/></svg>";
 
+    const MAX_VIOLATIONS_BEFORE_MUTE = 3;
+    const AUTO_MUTE_DURATION_MS = 7 * 24 * 60 * 60 * 1000;
+
+    // So'kinish, 18+ va taqiqlangan so'z/ibora naqshlari
+    const FORBIDDEN_PATTERNS = [
+      /\b18\s*\+\b/i,
+      /\bporno\b/i,
+      /\bporn\b/i,
+      /\bxxx\b/i,
+      /\bsex\b/i,
+      /\bseks\b/i,
+      /\berotik\b/i,
+      /\berotica\b/i,
+      /\bnude\b/i,
+      /\bnudes\b/i,
+      /\bhentai\b/i,
+      /\bonanizm\b/i,
+      /\bfuck\b/i,
+      /\bfucker\b/i,
+      /\bshit\b/i,
+      /\bbitch\b/i,
+      /\basshole\b/i,
+      /\bdick\b/i,
+      /\bpussy\b/i,
+      /\bcock\b/i,
+      /\bwhore\b/i,
+      /\bslut\b/i,
+      /\bбля\w*/iu,
+      /\bсук\w*/iu,
+      /\bху[йяеёюи]\w*/iu,
+      /\bпизд\w*/iu,
+      /\bеба\w*/iu,
+      /\bёба\w*/iu,
+      /\bшлюх\w*/iu,
+      /\bгандон\w*/iu,
+      /\bдолбо[её]б\w*/iu,
+      /\bмудак\w*/iu,
+      /\bмраз\w*/iu,
+      /\bск[ао]тин\w*/iu,
+      /\bдалба[её]б\w*/iu,
+      /\bифлос\w*/iu,
+      /\bharomi\w*/iu,
+      /\bfohisha\w*/iu,
+      /\baxmoq\w*/iu,
+      /\btentak\w*/iu,
+      /\bjalab\w*/iu,
+      /\bdayus\w*/iu,
+      /\bkot\b/iu,
+      /\bgot\b/iu,
+      /\bqu[tт][aаoоiі]q\w*/iu,
+      /\bsik\w*\s*(sen|uni|mani|siz)/iu,
+      /\bami\w*\s*(sike|sik)/iu
+    ];
+
+    function hasForbiddenContent(text) {
+      const normalized = String(text || "")
+        .replace(/[\u200B-\u200D\uFEFF]/g, "")
+        .replace(/[*@#$._+-]+(?=\w)/g, "");
+      return FORBIDDEN_PATTERNS.some((rx) => rx.test(normalized));
+    }
+
     const firebaseConfig = {
       apiKey: "AIzaSyAyDbKMx869VCknIBB0SgI49bvE0uVB5gE",
       authDomain: "appsinstall-4a0b5.firebaseapp.com",
@@ -931,6 +1005,7 @@
     const db = getFirestore(app);
 
     let verifiedEmail = "";
+    let currentUid = "";
     let authMode = "login";
     let appsCache = [];
     let usersCache = [];
@@ -989,10 +1064,14 @@
       mutedUntilPrefix: "Xabar yuborish cheklangan. Tugash vaqti:",
       mutedForeverText: "Siz admin tomonidan doimiy mute qilingansiz (xabar yuborish mumkin emas).",
       muteSavedText: "Mute holati yangilandi!",
+      violationsLabel: "Qoidabuzarlik",
       dur1h: "1 soat",
       dur24h: "24 soat",
       dur7d: "7 kun",
       durForever: "Doimiy",
+      chatRuleNote: "Qoida: so‘kinish, 18+ va taqiqlangan so‘zlar taqiqlangan. 3 marta ogohlantirish olinsa — 7 kunga mute bo‘lasiz.",
+      ruleWarningMsg: "Qoida buzildi! So‘kinish yoki 18+ so‘z ishlatildi. Ogohlantirish:",
+      autoMuted7dMsg: "3 marta qoida buzilgani uchun 7 kunga mute qilindingiz!",
       adminMsgsHeading: "Foydalanuvchilardan kelgan xabarlar",
       emptyMsgs: "Hozircha xabar kelmagan.",
       phReply: "Foydalanuvchiga javob yozing...",
@@ -1044,6 +1123,7 @@
     const devPhotoInput = document.getElementById("dev-photo-input");
     const saveDevPhotoBtn = document.getElementById("save-dev-photo-btn");
     const usersListEl = document.getElementById("users-list");
+    const chatRuleNoteEl = document.getElementById("chat-rule-note");
     const userMuteBannerEl = document.getElementById("user-mute-banner");
     const feedbackInput = document.getElementById("feedback-input");
     const sendFeedbackBtn = document.getElementById("send-feedback-btn");
@@ -1266,6 +1346,7 @@
       document.getElementById("users-heading").textContent = t.usersHeading;
       document.getElementById("admin-msgs-heading").textContent = t.adminMsgsHeading;
       document.getElementById("feedback-title").textContent = t.feedbackTitle;
+      chatRuleNoteEl.textContent = t.chatRuleNote;
       feedbackInput.placeholder = t.phFeedback;
       sendFeedbackBtn.textContent = t.sendFeedbackBtn;
       document.getElementById("my-msgs-heading").textContent = t.myMsgsHeading;
@@ -1613,6 +1694,7 @@
           const mainAdmin = isSuperAdmin(u.email);
           const uIsAdmin = mainAdmin || u.isAdmin === true;
           const muteInfo = getMuteStatus(u);
+          const violations = Number(u.ruleViolations) || 0;
           const muteStatusLabel = muteInfo.muted
             ? muteInfo.forever
               ? `${t.mutedTag} (${t.durForever})`
@@ -1625,6 +1707,7 @@
                 <div class="user-row-email">${escapeHtml(u.email)}</div>
                 <div class="user-row-meta">
                   ${mainAdmin ? escapeHtml(t.superAdminTag) : uIsAdmin ? "ADMIN" : "USER"}
+                  • ${escapeHtml(t.violationsLabel)}: ${violations}/${MAX_VIOLATIONS_BEFORE_MUTE}
                   ${muteStatusLabel ? ` • <span style="color:var(--warn)">${escapeHtml(muteStatusLabel)}</span>` : ""}
                 </div>
               </div>
@@ -1636,7 +1719,7 @@
                       <select class="mute-duration-select" data-mute-dur="${u.id}">
                         <option value="1h">${escapeHtml(t.dur1h)}</option>
                         <option value="24h">${escapeHtml(t.dur24h)}</option>
-                        <option value="7d">${escapeHtml(t.dur7d)}</option>
+                        <option value="7d" selected>${escapeHtml(t.dur7d)}</option>
                         <option value="forever">${escapeHtml(t.durForever)}</option>
                       </select>
                       <button type="button" class="${muteInfo.muted ? "btn-sm" : "btn-warn-sm"}" data-toggle-mute="${u.id}" data-currently-muted="${muteInfo.muted}">
@@ -1659,19 +1742,20 @@
           const userId = btn.dataset.toggleMute;
           const currentlyMuted = btn.dataset.currentlyMuted === "true";
           const durSelect = usersListEl.querySelector(`[data-mute-dur="${userId}"]`);
-          const dur = durSelect ? durSelect.value : "24h";
+          const dur = durSelect ? durSelect.value : "7d";
 
           if (currentlyMuted) {
             await updateDoc(doc(db, "users", userId), {
               isMuted: false,
-              mutedUntil: null
+              mutedUntil: null,
+              ruleViolations: 0
             });
           } else {
             let mutedUntil = null;
             const now = Date.now();
             if (dur === "1h") mutedUntil = now + 60 * 60 * 1000;
             else if (dur === "24h") mutedUntil = now + 24 * 60 * 60 * 1000;
-            else if (dur === "7d") mutedUntil = now + 7 * 24 * 60 * 60 * 1000;
+            else if (dur === "7d") mutedUntil = now + AUTO_MUTE_DURATION_MS;
             else mutedUntil = null;
 
             await updateDoc(doc(db, "users", userId), {
@@ -1695,8 +1779,14 @@
       const t = getT();
       const rec = getUserRecord(verifiedEmail);
       const muteInfo = getMuteStatus(rec);
-      if (!isAdminEmail(verifiedEmail) && muteInfo.muted) {
-        showFeedbackError(muteInfo.forever ? t.mutedForeverText : `${t.mutedUntilPrefix} ${new Date(muteInfo.untilMs).toLocaleString()}`);
+      const adminUser = isAdminEmail(verifiedEmail);
+
+      if (!adminUser && muteInfo.muted) {
+        showFeedbackError(
+          muteInfo.forever
+            ? t.mutedForeverText
+            : `${t.mutedUntilPrefix} ${new Date(muteInfo.untilMs).toLocaleString()}`
+        );
         return;
       }
 
@@ -1705,6 +1795,47 @@
         showFeedbackError(t.feedbackEmpty);
         return;
       }
+
+      if (!adminUser && hasForbiddenContent(text)) {
+        const nextViolations = (Number(rec?.ruleViolations) || 0) + 1;
+        const safeId = encodeURIComponent(normalizeEmail(verifiedEmail));
+        const userRef = doc(db, "users", safeId);
+
+        try {
+          if (nextViolations >= MAX_VIOLATIONS_BEFORE_MUTE) {
+            const untilMs = Date.now() + AUTO_MUTE_DURATION_MS;
+            await setDoc(
+              userRef,
+              {
+                email: normalizeEmail(verifiedEmail),
+                uid: currentUid || "",
+                ruleViolations: nextViolations,
+                isMuted: true,
+                mutedUntil: untilMs
+              },
+              { merge: true }
+            );
+            showFeedbackError(t.autoMuted7dMsg);
+          } else {
+            await setDoc(
+              userRef,
+              {
+                email: normalizeEmail(verifiedEmail),
+                uid: currentUid || "",
+                ruleViolations: nextViolations
+              },
+              { merge: true }
+            );
+            showFeedbackError(
+              `${t.ruleWarningMsg} ${nextViolations}/${MAX_VIOLATIONS_BEFORE_MUTE}`
+            );
+          }
+        } catch (err) {
+          showFeedbackError(err.message);
+        }
+        return;
+      }
+
       try {
         await addDoc(collection(db, "messages"), {
           email: verifiedEmail,
@@ -1840,12 +1971,14 @@
 
     onAuthStateChanged(auth, (user) => {
       if (user) {
+        currentUid = user.uid || "";
         verifiedEmail = normalizeEmail(user.email || user.phoneNumber || `user_${user.uid.slice(0, 6)}`);
         currentEmailEl.textContent = verifiedEmail;
         loginScreen.classList.add("hidden");
         mainScreen.classList.remove("hidden");
         syncRoleUI();
       } else {
+        currentUid = "";
         verifiedEmail = "";
         loginScreen.classList.remove("hidden");
         mainScreen.classList.add("hidden");
