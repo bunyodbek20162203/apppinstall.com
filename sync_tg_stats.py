@@ -10,7 +10,7 @@ BOT_TOKEN = os.environ["TG_BOT_TOKEN"].strip()
 CHANNEL_ID = os.environ["TG_CHANNEL_ID"].strip()
 GROUP_ID = (os.environ.get("TG_GROUP_ID") or CHANNEL_ID).strip()
 ADMIN_CHAT_ID = os.environ["ADMIN_CHAT_ID"].strip()
-DEFAULT_SITE_URL = "https://t.me/apppinstall"
+DEFAULT_SITE_URL = "https://bunyodbek20162203.github.io/apppinstall.com/"
 APPS_COLLECTION = "apps"
 
 
@@ -115,7 +115,7 @@ def check_and_post_new_apps(db: firestore.Client) -> None:
             + (f"📦 <b>Hajmi:</b> {safe_size}\n" if safe_size else "")
             + (f"⚙️ <b>Nima qiladi:</b> {what_uz}\n" if what_uz else "")
             + (f"📝 <b>Ma’lumot:</b> {desc_uz}\n" if desc_uz else "")
-            + f"🔗 <b>Havola:</b> {safe_link}"
+            + f"🔗 <b>Sayt havolasi:</b> {safe_link}"
         )
 
         en_block = (
@@ -126,7 +126,7 @@ def check_and_post_new_apps(db: firestore.Client) -> None:
             + (f"📦 <b>Size:</b> {safe_size}\n" if safe_size else "")
             + (f"⚙️ <b>What it does:</b> {what_en}\n" if what_en else "")
             + (f"📝 <b>Description:</b> {desc_en}\n" if desc_en else "")
-            + f"🔗 <b>Link:</b> {safe_link}"
+            + f"🔗 <b>Site link:</b> {safe_link}"
         )
 
         full_post = (
